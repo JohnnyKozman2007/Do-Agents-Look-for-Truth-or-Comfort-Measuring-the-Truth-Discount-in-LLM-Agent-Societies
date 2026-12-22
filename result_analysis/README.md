@@ -13,6 +13,8 @@ Each run produces a self-contained HTML report (inline SVG charts, light and dar
 
 All tiers in one report: `run_all.py`. Metric numbers follow the analysis plan. Metrics 1-3 (data audit), 19, 21 and 22 are not part of this folder.
 
+For the additional camera-ready checks, see the [reproduction instructions](camera_ready/README.md) and [aggregate outputs](../reports/camera_ready/).
+
 ## Contents
 
 - [Requirements](#requirements)

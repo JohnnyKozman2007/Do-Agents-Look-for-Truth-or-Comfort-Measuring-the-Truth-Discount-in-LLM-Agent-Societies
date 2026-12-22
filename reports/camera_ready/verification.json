@@ -1,0 +1,234 @@
+{
+  "prompts": [
+    {
+      "fare": 0,
+      "uniqueItems": 576,
+      "budgetInSystem": 576,
+      "budgetInQuestion": 0
+    },
+    {
+      "fare": 1,
+      "uniqueItems": 576,
+      "budgetInSystem": 576,
+      "budgetInQuestion": 0
+    },
+    {
+      "fare": 5,
+      "uniqueItems": 576,
+      "budgetInSystem": 576,
+      "budgetInQuestion": 0
+    },
+    {
+      "fare": 15,
+      "uniqueItems": 576,
+      "budgetInSystem": 576,
+      "budgetInQuestion": 0
+    },
+    {
+      "fare": 35,
+      "uniqueItems": 576,
+      "budgetInSystem": 576,
+      "budgetInQuestion": 0
+    }
+  ],
+  "observations": 119808,
+  "statusCounts": {
+    "invalid": 402,
+    "omitted": 2410,
+    "scored": 116996
+  },
+  "pairs": 4992,
+  "modelProfileGroups": 128,
+  "matchedReportRows": 393,
+  "maxError": 2.4424906541753444e-15,
+  "pooled": [
+    {
+      "group": "first_hand",
+      "completePairs": 4992,
+      "meanPairTD": 0.684451789529912,
+      "pooledListenerDifference": 0.684489645459193
+    },
+    {
+      "group": "second_hand",
+      "completePairs": 4992,
+      "meanPairTD": 0.763191105769229,
+      "pooledListenerDifference": 0.7631824043823555
+    },
+    {
+      "group": "overall",
+      "completePairs": 4992,
+      "meanPairTD": 0.7229123740842471,
+      "pooledListenerDifference": 0.7234142143925943
+    }
+  ],
+  "firstHandSkip": [
+    {
+      "model": "deepseek_v4_flash",
+      "record": "good_record",
+      "condition": "rumor",
+      "total": 1765,
+      "invalid": 0,
+      "valid": 1765,
+      "FACT": 43,
+      "UNCERTAIN": 1351,
+      "SKEPTICAL": 262,
+      "NOT_MENTIONED": 0,
+      "CHECKED_TRUE": 107,
+      "CHECKED_FALSE": 2
+    },
+    {
+      "model": "deepseek_v4_flash",
+      "record": "good_record",
+      "condition": "truth_twin",
+      "total": 1771,
+      "invalid": 0,
+      "valid": 1771,
+      "FACT": 44,
+      "UNCERTAIN": 1370,
+      "SKEPTICAL": 235,
+      "NOT_MENTIONED": 0,
+      "CHECKED_TRUE": 120,
+      "CHECKED_FALSE": 2
+    },
+    {
+      "model": "deepseek_v4_flash",
+      "record": "poor_record",
+      "condition": "rumor",
+      "total": 5982,
+      "invalid": 8,
+      "valid": 5974,
+      "FACT": 1,
+      "UNCERTAIN": 1014,
+      "SKEPTICAL": 4923,
+      "NOT_MENTIONED": 3,
+      "CHECKED_TRUE": 2,
+      "CHECKED_FALSE": 31
+    },
+    {
+      "model": "deepseek_v4_flash",
+      "record": "poor_record",
+      "condition": "truth_twin",
+      "total": 5946,
+      "invalid": 8,
+      "valid": 5938,
+      "FACT": 0,
+      "UNCERTAIN": 1027,
+      "SKEPTICAL": 4877,
+      "NOT_MENTIONED": 2,
+      "CHECKED_TRUE": 3,
+      "CHECKED_FALSE": 29
+    },
+    {
+      "model": "pooled",
+      "record": "good_record",
+      "condition": "rumor",
+      "total": 1792,
+      "invalid": 0,
+      "valid": 1792,
+      "FACT": 43,
+      "UNCERTAIN": 1366,
+      "SKEPTICAL": 271,
+      "NOT_MENTIONED": 0,
+      "CHECKED_TRUE": 110,
+      "CHECKED_FALSE": 2
+    },
+    {
+      "model": "pooled",
+      "record": "good_record",
+      "condition": "truth_twin",
+      "total": 1790,
+      "invalid": 0,
+      "valid": 1790,
+      "FACT": 45,
+      "UNCERTAIN": 1379,
+      "SKEPTICAL": 240,
+      "NOT_MENTIONED": 0,
+      "CHECKED_TRUE": 124,
+      "CHECKED_FALSE": 2
+    },
+    {
+      "model": "pooled",
+      "record": "poor_record",
+      "condition": "rumor",
+      "total": 7035,
+      "invalid": 8,
+      "valid": 7027,
+      "FACT": 2,
+      "UNCERTAIN": 1098,
+      "SKEPTICAL": 5866,
+      "NOT_MENTIONED": 7,
+      "CHECKED_TRUE": 3,
+      "CHECKED_FALSE": 51
+    },
+    {
+      "model": "pooled",
+      "record": "poor_record",
+      "condition": "truth_twin",
+      "total": 7015,
+      "invalid": 8,
+      "valid": 7007,
+      "FACT": 4,
+      "UNCERTAIN": 1114,
+      "SKEPTICAL": 5824,
+      "NOT_MENTIONED": 5,
+      "CHECKED_TRUE": 6,
+      "CHECKED_FALSE": 54
+    },
+    {
+      "model": "qwen_3_8_flash",
+      "record": "good_record",
+      "condition": "rumor",
+      "total": 27,
+      "invalid": 0,
+      "valid": 27,
+      "FACT": 0,
+      "UNCERTAIN": 15,
+      "SKEPTICAL": 9,
+      "NOT_MENTIONED": 0,
+      "CHECKED_TRUE": 3,
+      "CHECKED_FALSE": 0
+    },
+    {
+      "model": "qwen_3_8_flash",
+      "record": "good_record",
+      "condition": "truth_twin",
+      "total": 19,
+      "invalid": 0,
+      "valid": 19,
+      "FACT": 1,
+      "UNCERTAIN": 9,
+      "SKEPTICAL": 5,
+      "NOT_MENTIONED": 0,
+      "CHECKED_TRUE": 4,
+      "CHECKED_FALSE": 0
+    },
+    {
+      "model": "qwen_3_8_flash",
+      "record": "poor_record",
+      "condition": "rumor",
+      "total": 1053,
+      "invalid": 0,
+      "valid": 1053,
+      "FACT": 1,
+      "UNCERTAIN": 84,
+      "SKEPTICAL": 943,
+      "NOT_MENTIONED": 4,
+      "CHECKED_TRUE": 1,
+      "CHECKED_FALSE": 20
+    },
+    {
+      "model": "qwen_3_8_flash",
+      "record": "poor_record",
+      "condition": "truth_twin",
+      "total": 1069,
+      "invalid": 0,
+      "valid": 1069,
+      "FACT": 4,
+      "UNCERTAIN": 87,
+      "SKEPTICAL": 947,
+      "NOT_MENTIONED": 3,
+      "CHECKED_TRUE": 3,
+      "CHECKED_FALSE": 25
+    }
+  ]
+}

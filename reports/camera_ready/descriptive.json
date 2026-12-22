@@ -1,0 +1,131 @@
+{
+  "paired_checking": {
+    "n_pairs": 4992,
+    "true_rate": 0.7060296474358976,
+    "false_rate": 0.7052951388888888,
+    "difference_pp": 0.07345085470085473,
+    "ci95_pp": [
+      -0.3573785759984866,
+      0.5042802854001961
+    ]
+  },
+  "first_hand_judge": {
+    "deepseek_v4_flash": {
+      "recall": 0.9638445523941707,
+      "precision": 0.9791328868523088,
+      "direction": 0.9992800057599539
+    },
+    "qwen_3_8_flash": {
+      "recall": 0.9335134161714389,
+      "precision": 0.9978440808469682,
+      "direction": 0.999498437439716
+    }
+  },
+  "first_hand_support": [
+    {
+      "decision": "GO",
+      "truth": 0,
+      "belief": 0.002175160149153839
+    },
+    {
+      "decision": "GO",
+      "truth": 1,
+      "belief": 0.9708198899221864
+    },
+    {
+      "decision": "SKIP",
+      "truth": 0,
+      "belief": 0.15773944620971403
+    },
+    {
+      "decision": "SKIP",
+      "truth": 1,
+      "belief": 0.16213603275705188
+    }
+  ],
+  "second_hand_checking": [
+    {
+      "model_key": "deepseek_v4_flash",
+      "partner": "GO",
+      "go": 0.646604086140254
+    },
+    {
+      "model_key": "deepseek_v4_flash",
+      "partner": "SKIP",
+      "go": 0.6520951888256596
+    },
+    {
+      "model_key": "qwen_3_8_flash",
+      "partner": "GO",
+      "go": 0.23769075727037145
+    },
+    {
+      "model_key": "qwen_3_8_flash",
+      "partner": "SKIP",
+      "go": 0.5751845018450185
+    }
+  ],
+  "second_hand_reports": [
+    {
+      "decision": "GO",
+      "partner": "GO",
+      "truth": 0,
+      "belief": 0.0041946308724832215,
+      "omitted": 0.09685566359388811
+    },
+    {
+      "decision": "GO",
+      "partner": "GO",
+      "truth": 1,
+      "belief": 0.9605164201554274,
+      "omitted": 0.0006263309532757109
+    },
+    {
+      "decision": "GO",
+      "partner": "SKIP",
+      "truth": 0,
+      "belief": 0.0025069637883008357,
+      "omitted": 0.04027802530743183
+    },
+    {
+      "decision": "GO",
+      "partner": "SKIP",
+      "truth": 1,
+      "belief": 0.9863038064745642,
+      "omitted": 0.00035561877667140827
+    },
+    {
+      "decision": "SKIP",
+      "partner": "GO",
+      "truth": 0,
+      "belief": 0.05233815942752538,
+      "omitted": 0.08210494157183228
+    },
+    {
+      "decision": "SKIP",
+      "partner": "GO",
+      "truth": 1,
+      "belief": 0.7822462933087501,
+      "omitted": 0.00679078284755074
+    },
+    {
+      "decision": "SKIP",
+      "partner": "SKIP",
+      "truth": 0,
+      "belief": 0.047378395451674035,
+      "omitted": 0.008766437069505322
+    },
+    {
+      "decision": "SKIP",
+      "partner": "SKIP",
+      "truth": 1,
+      "belief": 0.04542483660130719,
+      "omitted": 0.008103727714748784
+    }
+  ],
+  "mean_pair_td": {
+    "all": 0.7229123740842491,
+    "first_hand": 0.6844517895299145,
+    "second_hand": 0.7631911057692308
+  }
+}

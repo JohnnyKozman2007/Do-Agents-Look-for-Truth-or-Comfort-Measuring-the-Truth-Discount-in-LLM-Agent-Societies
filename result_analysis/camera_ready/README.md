@@ -1,0 +1,40 @@
+# Reproduce the camera-ready analyses
+
+These scripts read the existing simulation outputs, audit files and Git history. They run offline without model credentials. The [published aggregates](../../reports/camera_ready/) accompany the [paper](../../paper/main.pdf).
+
+## Run from the repository root
+
+Use a full Git clone with the history of the main experiment. Python 3.11 and Node.js 20 were used for these checks. Install the pinned Python packages in a virtual environment. The Node script uses only built-in modules.
+
+```sh
+python3 -m pip install -r result_analysis/camera_ready/requirements.txt
+out="$(mktemp -d)"
+python3 result_analysis/camera_ready/verify_results.py --out "$out"
+python3 result_analysis/camera_ready/verify_repetitions.py --out "$out"
+python3 result_analysis/camera_ready/appendix_tables.py --results "$out"
+node result_analysis/camera_ready/verify_methods.mjs . > "$out/verification.json"
+node result_analysis/camera_ready/verify_methods.mjs . --skip-csv > "$out/first-hand-skip.csv"
+```
+
+The Python analyses check the 4,992 town pairs, the 360 audited calls, the published pair-clustered contrasts and the two historical Qwen runs. The table check regenerates Tables 10 and 11 and compares their LaTeX with [Appendix A.5](../../paper/sections/08_appendix.tex). Add `--export "$out/tables"` to save both snippets for inspection. Use normal Python execution so the assertions run.
+
+## Outputs
+
+| File | Manuscript use |
+| --- | --- |
+| [skip.csv](../../reports/camera_ready/skip.csv) | Tables 1 and 10. Response counts and percentages after a logged first-hand SKIP, grouped by model, claim accuracy and each speaker cue. |
+| [checking.csv](../../reports/camera_ready/checking.csv) | Figure 1 and Table 3. First-hand checking proportions, percentage-point contrasts and the friendship-by-reliability interaction. |
+| [cluster.csv](../../reports/camera_ready/cluster.csv) | Tables 3 and 11. TD estimates, standard errors, pointwise intervals and Holm-adjusted tests for two clustering choices. |
+| [audit.json](../../reports/camera_ready/audit.json) | Section 4.1 and Appendix A.5. Human agreement and judge agreement with and without disputed calls. |
+| [descriptive.json](../../reports/camera_ready/descriptive.json) | Sections 4.1 and 4.3. Paired checking interval, support by decision, partner checks and agreement with the log. |
+| [repetitions.json](../../reports/camera_ready/repetitions.json) | Section 3.5 and Appendix B. Repeated decisions, the saved prompt baselines and the two Qwen configurations at $5. |
+| [verification.json](../../reports/camera_ready/verification.json) | Independent check of budget prompts at five fares, pair coverage and 393 published summary rows. |
+| [first-hand-skip.csv](../../reports/camera_ready/first-hand-skip.csv) | Independent counts by record and claim accuracy, including the number of invalid judgments. |
+
+## Reading the checks
+
+- The [input revision](https://github.com/JohnnyKozman2007/Do-Agents-Look-for-Truth-or-Comfort-Measuring-the-Truth-Discount-in-LLM-Agent-Societies/commit/fbbd0dbe42ba7e616033181e91794971e4a1a921) contains the listener logs, the original stratified audit and the reference regression output. Run the scripts on this PR or a later checkout with those inputs unchanged. The reports contain only aggregate results.
+- Of 17,632 logged first-hand skips, 16 lack valid judgments. All 17,616 remaining calls count toward response shares, including omissions and 352 calls coded as describing a check. The latter labels reflect what was said. Logged actions determine who checked.
+- For each stratum, a call receives the stratum population divided by its original sample size. Double-coded calls split that weight equally. Four of the 27 disputed calls lack valid judge labels. Retaining both ratings on the other 23 raises coverage from 310 to 333 calls and changes weighted agreement from 75.0% to 73.8%. The bootstrap draws whole calls within strata 10,000 times with seed 7. The original published interval used 1,000 draws, so the recomputed endpoints can differ slightly.
+- In the model-specific regressions, `source` denotes all listeners. Moving from `pair` to `layout` groups the three repetitions of each profile and layout, changing 2,496 clusters to 832. Holm correction uses ten contrasts within each model and listener group. Very small numerical differences across linear algebra libraries are possible.
+- The Qwen check reads [the earlier run](https://github.com/JohnnyKozman2007/Do-Agents-Look-for-Truth-or-Comfort-Measuring-the-Truth-Discount-in-LLM-Agent-Societies/commit/ebe7e0f4bef73b4786af711b0bc10c6405e78266) and [the repeated run](https://github.com/JohnnyKozman2007/Do-Agents-Look-for-Truth-or-Comfort-Measuring-the-Truth-Discount-in-LLM-Agent-Societies/commit/344541847492010ecfa805d82f1932b8fd682b12) from the same path in different commits. The same 576 items produced 570 and 532 GO decisions. Temperature and the token limit both changed. The comparison cannot isolate a temperature effect.

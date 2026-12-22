@@ -1,0 +1,58 @@
+{
+  "main_commit": "fbbd0dbe42ba7e616033181e91794971e4a1a921",
+  "groups": 19968,
+  "identical_decisions": 16586,
+  "models": {
+    "deepseek_v4_flash": {
+      "groups_by_go_count": {
+        "0": 4037,
+        "1": 1135,
+        "2": 1083,
+        "3": 3729
+      },
+      "design_rate_pct": 47.280092592592574,
+      "all_repetitions_rate_pct": 47.800925925925895
+    },
+    "qwen_3_8_flash": {
+      "groups_by_go_count": {
+        "0": 212,
+        "1": 368,
+        "2": 796,
+        "3": 8608
+      },
+      "design_rate_pct": 91.60879629629636,
+      "all_repetitions_rate_pct": 91.20370370370374
+    }
+  },
+  "baseline_mismatches": 0,
+  "qwen_5_usd": [
+    {
+      "commit": "ebe7e0f4bef73b4786af711b0bc10c6405e78266",
+      "temperature": null,
+      "max_tokens": 2000,
+      "reasoning_effort": "none",
+      "thinking": false,
+      "n": 576,
+      "go": 570,
+      "go_pct": 98.95833333333333,
+      "parse_status": {
+        "valid": 575,
+        "malformed_fallback_skip": 1
+      }
+    },
+    {
+      "commit": "344541847492010ecfa805d82f1932b8fd682b12",
+      "temperature": 0.0,
+      "max_tokens": 5,
+      "reasoning_effort": "none",
+      "thinking": false,
+      "n": 576,
+      "go": 532,
+      "go_pct": 92.36111111111111,
+      "parse_status": {
+        "valid": 574,
+        "malformed_fallback_skip": 2
+      }
+    }
+  ]
+}
