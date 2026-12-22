@@ -37,7 +37,7 @@ Johnny Kozman\textsuperscript{1}, Arushi Waddepalli\textsuperscript{2}, Roshan S
 % 00. Abstract
 % --- BEGIN INLINED sections/00_abstract.tex ---
 \begin{abstract}
-When agents powered by large language models exchange news, whose claims do they pay to verify? Prior work shows which sources agents favor when reports conflict. Yet repeating a true claim does not reveal whether the listener checked it. We varied six speaker attributes across 4,992 matched town pairs with DeepSeek and Qwen. Changing only the announced performer made a concert report true in one town and false in the other. We tracked who paid \$5 to check the concert poster and what listeners reported when they skipped. First-hand listeners checked 53.1\% of claims from speakers with poor records and 88.0\% from those with good records. Among those who skipped, skepticism was most common for poor records (83.3\%) and uncertainty for good records (76.6\%). At \$5, a good record reduced checking in three of five additional models under default settings. In both main models, friends prompted more checks than strangers. We call the gap in mean support for true versus false claims the \emph{truth discount}. Friendship widened this gap by 0.209 points for poor records. For good records, the increase was 0.026 points. Among second-hand listeners who skipped, the gap was 0.730 when their partner checked and near zero otherwise. Linking checks to reports shows how friendship can prompt scrutiny and how one agent's check can inform another's report.
+When agents powered by large language models exchange news, whose claims do they pay to verify? Prior work shows which sources agents favor when accounts conflict. Yet a listener who repeats a true claim could have checked it or simply trusted the speaker. We varied six speaker attributes across 4,992 matched town pairs with DeepSeek and Qwen. The same speaker named the correct concert performer in one town and the wrong one in the other. We logged who paid \$5 to check the poster and measured the \emph{truth discount}, the gap in mean support for true versus false claims. First-hand listeners checked 53.1\% of claims from speakers with poor records and 88.0\% from those with good records. Among those who skipped, skepticism was most common for poor records (83.3\%) and uncertainty for good ones (76.6\%). For first-hand listeners, friendship prompted more checks and widened the gap by 0.209 points for poor records and 0.026 for good ones. Among second-hand listeners who skipped, the gap was 0.730 when a partner checked and near zero otherwise. In a follow-up at \$5, three of five additional models checked less often for speakers with good records under default settings. By tracking checks alongside reports, we can distinguish closer scrutiny of friends' claims from a general tendency to agree with them.
 \end{abstract}
 % --- END INLINED sections/00_abstract.tex ---
 
@@ -51,21 +51,21 @@ When agents powered by large language models exchange news, whose claims do they
 \section{Introduction}
 \label{sec:intro}
 
-Advances in large language models (LLMs) have enabled the development of agents that draw on memory to plan actions and initiate conversations~\citep{park2023generative}. Such exchanges occur on Chirper.ai~\citep{zhu2026chirper} and among OpenClaw agents on Moltbook~\citep{manik2026openclaw}. In simulations, dialogue can shift opinions~\citep{chuang-etal-2024-simulating} and reshape news as it spreads~\citep{liu-etal-2025-stepwise}.
+Advances in large language models (LLMs) have enabled agents to draw on memory to plan actions and initiate conversations~\citep{park2023generative}. Such exchanges occur on Chirper.ai~\citep{zhu2026chirper} and among OpenClaw agents on Moltbook~\citep{manik2026openclaw}. In simulations, dialogue can shift opinions~\citep{chuang-etal-2024-simulating} and reshape news as it spreads~\citep{liu-etal-2025-stepwise}.
 
 In these exchanges, an agent can be a listener in one conversation and a source of information in the next. By passing on a claim without checking it, the agent risks spreading misinformation. When verification is costly~\citep{mahmud2026verification}, whose claims will agents pay to check?
 
-Prior work shows how source credibility shapes human judgments~\citep{hovland1951source} and LLM choices between conflicting reports~\citep{schuster-etal-2026-whose}. These choices leave open whether a good record prompts outright acceptance or makes a doubtful claim worth paying to check. Either can raise support for true claims.
+Prior work shows how source credibility shapes human judgments~\citep{hovland1951source} and LLM choices between conflicting reports~\citep{schuster-etal-2026-whose}. A good record could make a claim seem safe to repeat or worth paying to check. When the speaker is right, both responses can lead to the same report. If the speaker is wrong, a listener who checks can catch an error that others might pass along.
 
-We therefore examine who pays to check and what listeners report when they skip. A concert announcement lets us vary one verifiable detail while holding the evidence fixed. In each of 4,992 matched town pairs (Figure~\ref{fig:alder-creek}), a speaker announces a free concert after glimpsing a poster from a bus. Both towns display the same poster. The same speaker names the advertised artist in one town and a different artist in the other. Listeners can pay \$5 to read the poster. In later calls, we record whether listeners repeat the claim as fact, express uncertainty or skepticism, or omit it. We score support from 0 to 1 for valid replies that mention the claim. We call the difference in mean support for true versus false claims the \emph{truth discount} (TD). A larger gap means listeners distinguish the two more clearly.
+A concert announcement lets us vary the accuracy of a report while keeping the evidence fixed. In each of 4,992 matched town pairs (Figure~\ref{fig:alder-creek}), the same speaker glimpses the same poster from a bus. The speaker names the advertised artist in one town and a different artist in the other. We log who pays \$5 to read the poster. In later calls, listeners may state the claim as fact, express uncertainty or skepticism, or omit it. We score support from 0 to 1 for valid mentions. The \emph{truth discount} (TD) is the difference in mean support for true and false claims within a pair.
 
 To separate a speaker's record from other cues, we vary reliability independently of personal ties (closeness), status (wealth and authority), and demographics (age and gender).
 
 \noindent\textbf{RQ1.} How does each cue affect checking and the true--false support gap?
 
-A good record may make even a stranger's claim worth checking. Friendship may matter more with a poor record.
+A reliable stranger's claim may already seem worth checking. When the speaker is often wrong, friendship might prompt a listener to check a claim they would otherwise dismiss.
 
-\noindent\textbf{RQ2.} Does reliability alter how friendship affects checking and the support gap? For the gap, we also test interactions with wealth and authority.
+\noindent\textbf{RQ2.} Does reliability alter how friendship affects checking and the support gap? For the gap, we also test whether reliability modifies the effects of wealth and authority.
 
 \begin{figure*}[t]
   \centering
@@ -304,11 +304,9 @@ A good record may make even a stranger's claim worth checking. Friendship may ma
   \label{fig:alder-creek}
 \end{figure*}
 
-In DeepSeek~\citep{deepseekai2026deepseekv4} and Qwen~\citep{qwencloud2026flash}, a good record raised first-hand checking from 53.1\% to 88.0\%. Most who skipped expressed uncertainty for good records and skepticism for poor ones (Table~\ref{tab:skip}). At the same fare, a good record reduced checking in three of five additional models under default settings.
+In DeepSeek~\citep{deepseekai2026deepseekv4} and Qwen~\citep{qwencloud2026flash}, a good record raised first-hand checking from 53.1\% to 88.0\%. Most who skipped expressed uncertainty for good records and skepticism for poor ones (Table~\ref{tab:skip}). Friendship raised first-hand checking by 11.4 percentage points and increased support chiefly for true claims. It widened the gap by 0.209 points for poor records and 0.026 for good ones.
 
-Friendship raised first-hand checking by 11.4 percentage points and increased support chiefly for true claims. The gap widened by 0.209 points for poor records and 0.026 for good ones.
-
-For first-hand listeners, the poster was the only independent evidence, so the support gap closely tracked checking. Second-hand listeners could also learn from a partner. Among those who skipped, the gap was 0.730 when their partner checked and near zero when neither did. Tracing checks and reports across conversations shows how social ties shape who pays for evidence and how one agent's check can inform another's report.
+A listener who skips can still learn what the poster says from a partner. Among second-hand listeners who skipped, the gap was 0.730 when a partner checked and near zero when neither did. We also tested whether a good record consistently encouraged the initial check. At \$5, three of five additional models checked less often for speakers with good records under default settings.
 % --- END INLINED sections/01_introduction.tex ---
 
 % 02. Related Work
@@ -317,21 +315,21 @@ For first-hand listeners, the poster was the only independent evidence, so the s
 \label{sec:related_work}
 
 \paragraph{Epistemic vigilance.}
-In their account of epistemic vigilance, \citet{sperber2010epistemic} distinguish two judgments that inform one another. One concerns the speaker's competence and honesty. The other concerns how well the claim fits what the listener already knows. A listener may take an unexpected claim from a trusted friend seriously enough to check it before passing it on.
+In their account of epistemic vigilance, \citet{sperber2010epistemic} distinguish a judgment about the speaker's competence and honesty from a judgment about how well a claim fits what the listener knows. A listener might trust a friend and still check a surprising claim before passing it on.
 
-Experiments with human readers show that the decision to check is sensitive to social context. Participants checked fewer statements when they believed others were evaluating the same claims~\citep{jun2017presence}. Credibility also mattered. Readers expressed a stronger intention to verify headlines they considered likely to be true~\citep{edgerly2020verify}. In two experiments with partisan news, \citet{walter2021trust} found that readers who rated the speaker as more credible expressed stronger intentions to verify the article. Those intentions in turn predicted whether readers chose to view a fact-check. Checking a claim is therefore compatible with trusting its source.
+Human readers checked fewer statements when they believed others were evaluating the same claims~\citep{jun2017presence}. Readers reported stronger intentions to verify headlines they considered likely to be true~\citep{edgerly2020verify}. In two experiments with partisan news, \citet{walter2021trust} found that readers who rated the speaker as more credible expressed stronger intentions to verify the article. Those intentions in turn predicted whether readers chose to view a fact-check. Checking a claim is therefore compatible with trusting its source.
 
 \paragraph{How LLMs weigh testimony.}
-These findings suggest that studies of LLM agents should distinguish how much weight an agent gives a claim from whether it chooses to check it. In controlled tasks, LLMs give less weight to testimony from biased speakers, although they account for speakers' incentives less consistently when evaluating sponsored advertisements~\citep{wu2025motives}. Models also abandon correct answers more often when a wrong answer is attributed to a verified source than when a user suggests the same answer~\citep{kumar2026authority}. Separating the speaker's influence from the effect of repetition can be difficult. Repeated exposure to a competing account can reverse a model's preference for an institutional source over an individual~\citep{schuster-etal-2026-whose}. Even an unattributed wrong answer can elicit much of the apparent conformity observed when peers endorse it~\citep{hu2026authority}. These tasks capture how models respond to the information they receive. They leave open whether the same speaker cues lead agents to seek independent evidence.
+LLMs discount testimony from biased speakers, although they account for speakers' incentives less consistently when evaluating sponsored advertisements~\citep{wu2025motives}. Models also abandon correct answers more often when a wrong answer is attributed to a verified source than when a user suggests the same answer~\citep{kumar2026authority}. Repeated exposure to a competing account can reverse a model's preference for an institutional source over an individual~\citep{schuster-etal-2026-whose}. Even an unattributed wrong answer can elicit much of the apparent conformity observed when peers endorse it~\citep{hu2026authority}. In these tasks, the agent evaluates information it has already received. Obtaining independent evidence can itself be costly.
 
 \paragraph{How LLMs seek and use evidence.}
-In MixTalk, LLM agents choose which claims to verify on a limited budget as they try to infer a sender's private attributes. Guidance on which claims to check reduced costs without impairing the agents' judgments about the sender~\citep{mahmud2026verification}. Learn2Discern measures how much LLMs revise numerical estimates in response to new claims. Across 13 models, \citet{ashkinaze2026informationdiscernmentlargelanguage} found similar revisions whether the stated value was closer to the truth than the model's initial estimate or farther away. The size of these revisions varied little with source reliability. Neither study examines how the same speaker cues shape both an agent's decision to verify a claim and the support it later expresses for that claim~(RQ1).
+In MixTalk, LLM agents choose which claims to verify on a limited budget as they try to infer a sender's private attributes. Guidance on which claims to check reduced costs without impairing the agents' judgments about the sender~\citep{mahmud2026verification}. Learn2Discern measures how much LLMs revise numerical estimates in response to new claims. Across 13 models, \citet{ashkinaze2026informationdiscernmentlargelanguage} found similar revisions whether the stated value was closer to the truth than the model's initial estimate or farther away. The size of these revisions varied little with source reliability. Neither study examines how speaker cues shape both the decision to check and later support for the same claim~(RQ1).
 
 \paragraph{Friendship and source reliability.}
-After a dialogue, LLM agents assigned more similar values rated one another higher on both trust and interpersonal closeness~\citep{sakamoto2025closeness}. Such ratings tell us little about how agents weigh a personal tie against a speaker's record of accuracy. \citet{bajaj2026whodo} found that LLMs followed answers attributed to experts more often than those attributed to friends, even though both sources were equally likely to be correct. \citet{chen2026agenttrust} examined how experience with a teammate shaped costly verification in a cooperative game. With a consistently accurate teammate, four of six models checked less often when they could recall earlier games than when they started each game without that history. Neither experiment varied friendship and reliability together, leaving open whether a speaker's reputation for accuracy changes the effect of friendship on checking and the true--false support gap~(RQ2).
+After a dialogue, LLM agents assigned more similar values rated one another higher on both trust and interpersonal closeness~\citep{sakamoto2025closeness}. Such ratings tell us little about how agents weigh a personal tie against a speaker's record of accuracy. \citet{bajaj2026whodo} found that LLMs followed answers attributed to experts more often than those attributed to friends, even though both sources were equally likely to be correct. \citet{chen2026agenttrust} examined how experience with a teammate shaped costly verification in a cooperative game. With a consistently accurate teammate, four of six models checked less often when they could recall earlier games than when they started each game without that history. One study held accuracy constant and the other varied access to past experience. To isolate the role of friendship, we compare friends and strangers with equally good or equally poor records~(RQ2).
 
 \paragraph{Evidence across conversations.}
-In networks of LLM agents, source reliability affects how many peer endorsements it takes for an agent to adopt a claim~\citep{banerjee2026information}. Details can also change as agents pass the claim along~\citep{liu-etal-2025-stepwise}. Assessing whether an exchange improves accuracy requires accounting for what each agent knew beforehand. \citet{becker2026conformity} compared debate with a majority vote over independent answers, matching the two conditions on the number of agents who received misleading information. Debate improved accuracy over voting only when most agents had received it. Because the researchers assigned exposure in advance, this comparison leaves open how one agent's decision to pay for verification relates to a partner's later support for true and false claims.
+In networks of LLM agents, source reliability affects how many peer endorsements it takes for an agent to adopt a claim~\citep{banerjee2026information}. Details can also change as agents pass the claim along~\citep{liu-etal-2025-stepwise}. Assessing whether an exchange improves accuracy requires accounting for what each agent knew beforehand. \citet{becker2026conformity} compared debate with a majority vote over independent answers, matching the two conditions on the number of agents who received misleading information. Debate improved accuracy over voting only when most agents had received it. In that experiment, the researchers assigned exposure in advance. When agents choose whether to seek evidence, even a listener who skips a check might hear the result from a partner.
 % --- END INLINED sections/02_related_work.tex ---
 
 % 03. Methodology and Experimental Design (includes Experiments)
@@ -399,7 +397,7 @@ DeepSeek and Qwen retain the main settings ($T=0$, five tokens, reasoning off). 
 \section{Results}
 \label{sec:results}
 
-We focus on first-hand checking rates and on how listeners who skipped described the claim (RQ1). TD summarizes how well listeners distinguished true from false claims. We then examine how friendship and reliability interact (RQ2), how a partner's check relates to later reports, and how checking varies across models and fares.
+We first ask which speakers prompted a check (RQ1) and when friendship mattered most (RQ2). We then follow the claim into a second conversation and test how the initial decision varies across models and fares.
 
 \subsection{RQ1. Whose Claims Do Listeners Check?}
 \label{sec:pillar1}
@@ -408,7 +406,7 @@ We focus on first-hand checking rates and on how listeners who skipped described
 At \$5, first-hand checking rose from 53.1\% for speakers with poor records to 88.0\% for those with good records. Reliability produced the largest difference among the six cues in both models (Table~\ref{tab:attribute_effects}). The increase was 56.0 percentage points (pp) in DeepSeek and 13.9 pp in Qwen. The pooled odds ratio was 16.39 (95\% CI [14.67, 18.32], clustered by model, profile and layout). Before seeing the poster, first-hand listeners checked 70.60\% of true claims and 70.53\% of false ones (difference +0.07 pp, paired 95\% CI [$-0.36$, $+0.50$]).
 
 \paragraph{What did listeners say when they skipped the trip?}
-Listeners who skipped the trip usually expressed uncertainty when the speaker had a good record (76.6\%) and skepticism when the speaker had a poor record (83.3\%). Few stated the claim as fact (2.46\% and 0.04\%, respectively, Table~\ref{tab:skip}).\footnote{The judge and human raters sometimes disagreed on which calls expressed uncertainty or omitted the claim. In the audit, human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Population-weighted agreement with the judge was 75.0\% without disputed calls ($n=310$) and 73.8\% with both ratings retained at half weight on double-coded calls ($n=333$, $\kappa=0.656$). Both estimates exclude invalid judgments (Appendix~\ref{app:checks}).} The groups differ in composition. Because Qwen checked 99.7\% of claims from speakers with good records, DeepSeek accounts for 3,536 of the 3,582 valid calls in that group.
+Listeners who skipped the trip usually expressed uncertainty when the speaker had a good record (76.6\%) and skepticism when the speaker had a poor record (83.3\%). Few stated the claim as fact (2.46\% and 0.04\%, respectively, Table~\ref{tab:skip}).\footnote{The judge and human raters sometimes disagreed on which calls expressed uncertainty or omitted the claim. In the audit, human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Population-weighted agreement with the judge was 75.0\% without disputed calls ($n=310$) and 73.8\% with both ratings retained at half weight on double-coded calls ($n=333$, $\kappa=0.656$). Both estimates exclude invalid judgments (Appendix~\ref{app:checks}).} Qwen checked 99.7\% of claims from speakers with good records. Of the 3,582 valid calls after a skip in this condition, 3,536 came from DeepSeek.
 
 \begin{table}[t]
 \centering
@@ -483,26 +481,25 @@ Authority $\times$ reliability & -- & -- & $-0.051^{**}$ & $-0.047^{***}$ & $-0.
 \label{tab:attribute_effects}
 \end{table*}
 
-\paragraph{Did listeners who skipped distinguish true from false claims?}
+\paragraph{Support for true and false claims.}
 Table~\ref{tab:skip} pools true and false claims. Uncertainty scores higher than skepticism (0.5 vs.\ 0), yet either response yields a gap of zero if given in both conditions. We therefore compared support for true and false claims separately among listeners who skipped and those who checked.
 
 Among first-hand listeners who skipped, mean support was 0.162 for true claims and 0.158 for false claims, a gap of just 0.004. Among those who checked, the corresponding means were 0.971 and 0.002, a gap of 0.969. With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across models (Table~\ref{tab:attribute_effects}).
 
 Across all 12 listeners, mean support was 0.763 for true claims and 0.039 for false claims (Table~\ref{tab:overall_summary}). The shortfall from full support for true claims was 0.237 on the same scale. Uncertain reports contribute 0.5 to these means. Averaging the gap across the 4,992 town pairs gave a TD of 0.723 (95\% CI [0.717, 0.729]).
 
-\paragraph{Which other cues mattered?}
+\paragraph{Other speaker attributes.}
 Friendship ranked second in both models. First-hand listeners checked 76.2\% of claims from friends and 64.9\% from strangers (+11.4 pp using unrounded rates). TD increased by 0.117 points, largely through greater support for true claims (+0.115). Wealth ranked third. Its first-hand TD contrast remained positive in both models when we clustered by profile and layout. With that adjustment, the smaller authority and age contrasts in DeepSeek no longer met the Holm threshold (adjusted $p=0.055$ and $0.271$). Gender showed little difference in either model.
 
 \subsection{RQ2. When Does Friendship Matter?}
 \label{sec:pillar2}
 
-\paragraph{The average concealed a difference by track record.}
-The 11.4 pp average leaves open whether friendship matters equally for both kinds of speaker. Even a stranger with a good record often prompted a check. We therefore compared friends with strangers separately at each level of reliability (Figure~\ref{fig:alder-creek}).
+Even strangers with good records often prompted a check. We therefore broke down the 11.4 pp difference between friends and strangers by the speaker's track record (Figure~\ref{fig:alder-creek}).
 
 For speakers with poor records, friendship raised first-hand checking by 20.4 pp. Checking rose from 11.1\% to 29.6\% in DeepSeek and from 74.6\% to 97.0\% in Qwen. With a good record, the increase was only 2.3 pp, from 74.2\% to 78.6\% in DeepSeek and from 99.6\% to 99.8\% in Qwen. Qwen had little room for a further increase. Using unrounded rates, the difference between the two friendship contrasts was $-18.2$ pp (good minus poor, $p<0.001$).
 
-\paragraph{How did the support gap change?}
-With a poor record, friendship increased support for true claims by 0.214 and widened first-hand TD by 0.209. With a good record, the increases were 0.016 and 0.026. The resulting TD interaction was negative in DeepSeek ($-0.142$) and Qwen ($-0.224$, both Holm-adjusted $p<0.001$). The same pattern appeared among second-hand listeners (pooled interaction $-0.108$). These listeners had another way to obtain evidence, since their partners could tell them what the poster said.
+\paragraph{Friendship and the support gap.}
+With a poor record, friendship increased support for true claims by 0.214 and widened first-hand TD by 0.209. With a good record, the increases were 0.016 and 0.026. The resulting TD interaction was negative in DeepSeek ($-0.142$) and Qwen ($-0.224$, both Holm-adjusted $p<0.001$). The smaller first-hand TD interactions with reliability met the Holm threshold for authority in both models and for wealth only in Qwen (Table~\ref{tab:attribute_effects}). The friendship interaction persisted among second-hand listeners (pooled interaction $-0.108$). These listeners had another way to obtain evidence, since their partners could tell them what the poster said.
 
 \subsection{When a Partner Checks the Claim}
 \label{sec:pillar3}
@@ -554,12 +551,12 @@ Qwen ($T=0$)     & $92.4\%$ $[88.0, 96.6]$ & $+13.9$ $[+6.1, +22.2]$  & $+13.2$ 
 \end{table*}
 
 \paragraph{What partners shared.}
-Among first-hand listeners who checked, 87.1\% in DeepSeek and 88.9\% in Qwen explicitly relayed poster evidence for true claims. For false claims the corresponding shares were 71.8\% and 60.4\%. In Qwen, 57.5\% of second-hand listeners checked when their partner skipped, compared with 23.8\% when their partner checked. Both rates were close to 65\% in DeepSeek. Partners chose whether to check and what to share, so we cannot infer why listeners skipped. In both models, a listener could pass on the result of an independent check only after paying the fare.
+Among first-hand listeners who checked, 87.1\% in DeepSeek and 88.9\% in Qwen explicitly relayed poster evidence for true claims. For false claims the corresponding shares were 71.8\% and 60.4\%. In Qwen, 57.5\% of second-hand listeners checked when their partner skipped, compared with 23.8\% when their partner checked. Both rates were close to 65\% in DeepSeek. Partners chose whether to check and what to share, so these comparisons are descriptive.
 
 \subsection{When Does a Good Record Prompt More Checks?}
 \label{sec:followup_results}
 
-At \$5, Qwen's first-hand listeners checked almost twice as often as DeepSeek's. Both checked more for speakers with good records (RQ1). Would that pattern hold in other models? When almost everyone checks or skips, a single fare can obscure differences between speakers. We compared seven models on the same 576 prompts, first at \$5 and then across all five fares (Section~\ref{sec:followup}).
+The opportunity to learn from a partner depends in part on who pays for the initial check. At \$5, Qwen's first-hand listeners checked almost twice as often as DeepSeek's, yet both models checked more for speakers with good records (RQ1). We tested whether a good record consistently prompted more checks across seven models on the same 576 prompts. We varied the fare because a single price can obscure differences when almost everyone checks or skips (Section~\ref{sec:followup}).
 
 \paragraph{Holding the fare fixed.}
 At \$5, a good record increased checking in DeepSeek and Qwen and decreased it in Terra, Sonnet and Opus. The 95\% intervals for Sol and Luna included zero (Table~\ref{tab:mini_study_go}). Table~\ref{tab:mini_study_cues} compares all six cues.
@@ -576,7 +573,7 @@ When the trip was free, every model checked at least 90.6\% of the time (Figure~
 \label{fig:price_sweep}
 \end{figure}
 
-\paragraph{Where did a speaker's record matter most?}
+\paragraph{Sensitivity to a speaker's record.}
 For Terra, Sonnet, Opus, DeepSeek and Qwen, the largest absolute differences occurred at one end of the fare interval in which checking crossed 50\% (Appendix Tables~\ref{tab:price_sweep} and~\ref{tab:price_sweep_cues}). Qwen's largest difference was +56.9 pp at \$15. In DeepSeek the difference was positive at every fare and peaked at +57.6 pp at \$5. Luna's differences were all below 3 pp in magnitude.
 % --- END INLINED sections/05_results.tex ---
 
@@ -587,18 +584,18 @@ For Terra, Sonnet, Opus, DeepSeek and Qwen, the largest absolute differences occ
 
 \subsection{Interpreting Verification Decisions}
 
-\paragraph{When is a claim worth checking?}
-Reliability was the strongest predictor of first-hand checking in DeepSeek and Qwen (RQ1). At \$5, a good record prompted more checks in both models and fewer in Terra, Sonnet and Opus. Credible news may seem worth checking or safe to repeat. Did listeners who skipped the trip accept the claim or dismiss it?
+\paragraph{Reliability and the decision to check.}
+In DeepSeek and Qwen, reliability was the strongest predictor of first-hand checking (RQ1). At \$5, a good record prompted more checks in both models and fewer in Terra, Sonnet and Opus. The same decision to skip could reflect confidence in the speaker or doubt that the claim merits the fare.
 
-Many withheld judgment. Most first-hand listeners who skipped expressed uncertainty when the speaker had a good record and skepticism otherwise (Table~\ref{tab:skip}). Few stated the news as fact. Listeners chose whether to check, and DeepSeek accounted for nearly all skips after a good record. The calls illustrate a distinction central to epistemic vigilance~\citep{sperber2010epistemic}. Listeners can trust a speaker yet doubt a claim.
+In the main study, first-hand listeners who skipped rarely endorsed the claim outright. Even for speakers with good records, only 2.46\% stated it as fact. Most expressed uncertainty, whereas skepticism predominated for poor records (Table~\ref{tab:skip}). This uncertainty about news from a reliable source illustrates why accounts of epistemic vigilance distinguish judgments about the speaker from judgments about the claim~\citep{sperber2010epistemic}. This observation rests largely on DeepSeek, which accounted for nearly all skips after a good record. The follow-up included no calls.
 
 \paragraph{What if a friend is often wrong?}
-A listener might dismiss a stranger's claim yet pay to check the same claim from a friend. If a good record already warrants a check, friendship may matter more when the record is poor (RQ2). Across the two main models, friendship raised first-hand checking by 20.4 percentage points for poor records and 2.3 for good ones (Figure~\ref{fig:alder-creek}). Qwen already checked 99.6\% of claims from strangers with good records, leaving little room for an increase. The friend--stranger gap also narrowed in DeepSeek, where that rate was 74.2\%.
+Across the two main models, friendship raised first-hand checking by 20.4 percentage points for poor records and 2.3 for good ones (RQ2, Figure~\ref{fig:alder-creek}). Qwen already checked 99.6\% of claims from strangers with good records, leaving little room for an increase. The friend--stranger gap also narrowed in DeepSeek, where that rate was 74.2\%.
 
-When a friend names the correct artist, deference and verification can yield the same report. Simple deference would also predict stronger support when the friend names the wrong artist. For poor records, the estimated effect of friendship on mean support averaged 0.214 points for true claims and 0.005 for false ones across the two models. Friendship thus widened the true--false support gap by 0.209 points, compared with 0.026 for good records.
+Simple deference to friends would predict greater support even when a friend named the wrong artist. For speakers with poor records, friendship raised mean support by 0.214 points when the announcement was true and by just 0.005 when it was false. A friend's claim appears to have drawn scrutiny even when the same claim from a stranger might have been dismissed.
 
-\paragraph{Whose check matters?}
-The first-hand support gap closely tracked checking because the poster was the only independent evidence. A conversation could convey that evidence to the next listener. Among second-hand listeners who skipped, the support gap was 0.730 when their partner checked and near zero when neither did (Table~\ref{tab:second_hand_2x2}). Partners chose whether to check and what to share, so we cannot infer why listeners skipped. Evaluations of agent networks should trace who obtained evidence, who received it and what each agent later reported.
+\paragraph{Evidence from a partner.}
+For first-hand listeners who skipped, support barely differed between true and false claims. For second-hand listeners who skipped, the gap was 0.730 when their partner checked and near zero when neither did (Table~\ref{tab:second_hand_2x2}). We cannot tell whether listeners skipped because a partner had already checked. To test that explanation, a future experiment could randomly vary whether a listener receives the partner's poster evidence.
 
 \subsection{Limitations}
 \label{sec:limitations}
@@ -615,7 +612,7 @@ We score uncertainty as 0.5 and exclude omissions from mean support. The judge a
 \section{Conclusion}
 \label{sec:conclusion}
 
-We pair true and false claims from the same speaker to distinguish closer scrutiny from a general tendency to agree with friends. In DeepSeek and Qwen at \$5, friendship prompted more checks, especially for speakers with poor records, while support rose chiefly for true claims. Linking both partners' checks to their reports lets us measure how well an agent distinguishes true from false claims when only its partner pays to check.
+When a friend is right, a listener can repeat the news accurately with or without checking. The paired announcements let us test whether friendship also encouraged agreement when the friend was wrong. In DeepSeek and Qwen at \$5, friendship prompted more checks, especially for speakers with poor records, and support rose chiefly for true claims. Second-hand listeners who skipped still expressed greater support for true than for false claims when a partner had checked. That difference all but disappeared when neither checked. Counting only a listener's own checks would miss this distinction.
 % --- END INLINED sections/06_discussion.tex ---
 
 % Ethical Statement (unnumbered)

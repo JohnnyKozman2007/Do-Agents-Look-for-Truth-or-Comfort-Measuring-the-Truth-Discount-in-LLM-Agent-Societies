@@ -1,21 +1,21 @@
 \section{Introduction}
 \label{sec:intro}
 
-Advances in large language models (LLMs) have enabled the development of agents that draw on memory to plan actions and initiate conversations~\citep{park2023generative}. Such exchanges occur on Chirper.ai~\citep{zhu2026chirper} and among OpenClaw agents on Moltbook~\citep{manik2026openclaw}. In simulations, dialogue can shift opinions~\citep{chuang-etal-2024-simulating} and reshape news as it spreads~\citep{liu-etal-2025-stepwise}.
+Advances in large language models (LLMs) have enabled agents to draw on memory to plan actions and initiate conversations~\citep{park2023generative}. Such exchanges occur on Chirper.ai~\citep{zhu2026chirper} and among OpenClaw agents on Moltbook~\citep{manik2026openclaw}. In simulations, dialogue can shift opinions~\citep{chuang-etal-2024-simulating} and reshape news as it spreads~\citep{liu-etal-2025-stepwise}.
 
 In these exchanges, an agent can be a listener in one conversation and a source of information in the next. By passing on a claim without checking it, the agent risks spreading misinformation. When verification is costly~\citep{mahmud2026verification}, whose claims will agents pay to check?
 
-Prior work shows how source credibility shapes human judgments~\citep{hovland1951source} and LLM choices between conflicting reports~\citep{schuster-etal-2026-whose}. These choices leave open whether a good record prompts outright acceptance or makes a doubtful claim worth paying to check. Either can raise support for true claims.
+Prior work shows how source credibility shapes human judgments~\citep{hovland1951source} and LLM choices between conflicting reports~\citep{schuster-etal-2026-whose}. A good record could make a claim seem safe to repeat or worth paying to check. When the speaker is right, both responses can lead to the same report. If the speaker is wrong, a listener who checks can catch an error that others might pass along.
 
-We therefore examine who pays to check and what listeners report when they skip. A concert announcement lets us vary one verifiable detail while holding the evidence fixed. In each of 4,992 matched town pairs (Figure~\ref{fig:alder-creek}), a speaker announces a free concert after glimpsing a poster from a bus. Both towns display the same poster. The same speaker names the advertised artist in one town and a different artist in the other. Listeners can pay \$5 to read the poster. In later calls, we record whether listeners repeat the claim as fact, express uncertainty or skepticism, or omit it. We score support from 0 to 1 for valid replies that mention the claim. We call the difference in mean support for true versus false claims the \emph{truth discount} (TD). A larger gap means listeners distinguish the two more clearly.
+A concert announcement lets us vary the accuracy of a report while keeping the evidence fixed. In each of 4,992 matched town pairs (Figure~\ref{fig:alder-creek}), the same speaker glimpses the same poster from a bus. The speaker names the advertised artist in one town and a different artist in the other. We log who pays \$5 to read the poster. In later calls, listeners may state the claim as fact, express uncertainty or skepticism, or omit it. We score support from 0 to 1 for valid mentions. The \emph{truth discount} (TD) is the difference in mean support for true and false claims within a pair.
 
 To separate a speaker's record from other cues, we vary reliability independently of personal ties (closeness), status (wealth and authority), and demographics (age and gender).
 
 \noindent\textbf{RQ1.} How does each cue affect checking and the true--false support gap?
 
-A good record may make even a stranger's claim worth checking. Friendship may matter more with a poor record.
+A reliable stranger's claim may already seem worth checking. When the speaker is often wrong, friendship might prompt a listener to check a claim they would otherwise dismiss.
 
-\noindent\textbf{RQ2.} Does reliability alter how friendship affects checking and the support gap? For the gap, we also test interactions with wealth and authority.
+\noindent\textbf{RQ2.} Does reliability alter how friendship affects checking and the support gap? For the gap, we also test whether reliability modifies the effects of wealth and authority.
 
 \begin{figure*}[t]
   \centering
@@ -24,8 +24,6 @@ A good record may make even a stranger's claim worth checking. Friendship may ma
   \label{fig:alder-creek}
 \end{figure*}
 
-In DeepSeek~\citep{deepseekai2026deepseekv4} and Qwen~\citep{qwencloud2026flash}, a good record raised first-hand checking from 53.1\% to 88.0\%. Most who skipped expressed uncertainty for good records and skepticism for poor ones (Table~\ref{tab:skip}). At the same fare, a good record reduced checking in three of five additional models under default settings.
+In DeepSeek~\citep{deepseekai2026deepseekv4} and Qwen~\citep{qwencloud2026flash}, a good record raised first-hand checking from 53.1\% to 88.0\%. Most who skipped expressed uncertainty for good records and skepticism for poor ones (Table~\ref{tab:skip}). Friendship raised first-hand checking by 11.4 percentage points and increased support chiefly for true claims. It widened the gap by 0.209 points for poor records and 0.026 for good ones.
 
-Friendship raised first-hand checking by 11.4 percentage points and increased support chiefly for true claims. The gap widened by 0.209 points for poor records and 0.026 for good ones.
-
-For first-hand listeners, the poster was the only independent evidence, so the support gap closely tracked checking. Second-hand listeners could also learn from a partner. Among those who skipped, the gap was 0.730 when their partner checked and near zero when neither did. Tracing checks and reports across conversations shows how social ties shape who pays for evidence and how one agent's check can inform another's report.
+A listener who skips can still learn what the poster says from a partner. Among second-hand listeners who skipped, the gap was 0.730 when a partner checked and near zero when neither did. We also tested whether a good record consistently encouraged the initial check. At \$5, three of five additional models checked less often for speakers with good records under default settings.

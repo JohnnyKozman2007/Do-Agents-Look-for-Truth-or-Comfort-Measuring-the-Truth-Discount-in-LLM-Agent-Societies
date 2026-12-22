@@ -3,18 +3,18 @@
 
 \subsection{Interpreting Verification Decisions}
 
-\paragraph{When is a claim worth checking?}
-Reliability was the strongest predictor of first-hand checking in DeepSeek and Qwen (RQ1). At \$5, a good record prompted more checks in both models and fewer in Terra, Sonnet and Opus. Credible news may seem worth checking or safe to repeat. Did listeners who skipped the trip accept the claim or dismiss it?
+\paragraph{Reliability and the decision to check.}
+In DeepSeek and Qwen, reliability was the strongest predictor of first-hand checking (RQ1). At \$5, a good record prompted more checks in both models and fewer in Terra, Sonnet and Opus. The same decision to skip could reflect confidence in the speaker or doubt that the claim merits the fare.
 
-Many withheld judgment. Most first-hand listeners who skipped expressed uncertainty when the speaker had a good record and skepticism otherwise (Table~\ref{tab:skip}). Few stated the news as fact. Listeners chose whether to check, and DeepSeek accounted for nearly all skips after a good record. The calls illustrate a distinction central to epistemic vigilance~\citep{sperber2010epistemic}. Listeners can trust a speaker yet doubt a claim.
+In the main study, first-hand listeners who skipped rarely endorsed the claim outright. Even for speakers with good records, only 2.46\% stated it as fact. Most expressed uncertainty, whereas skepticism predominated for poor records (Table~\ref{tab:skip}). This uncertainty about news from a reliable source illustrates why accounts of epistemic vigilance distinguish judgments about the speaker from judgments about the claim~\citep{sperber2010epistemic}. This observation rests largely on DeepSeek, which accounted for nearly all skips after a good record. The follow-up included no calls.
 
 \paragraph{What if a friend is often wrong?}
-A listener might dismiss a stranger's claim yet pay to check the same claim from a friend. If a good record already warrants a check, friendship may matter more when the record is poor (RQ2). Across the two main models, friendship raised first-hand checking by 20.4 percentage points for poor records and 2.3 for good ones (Figure~\ref{fig:alder-creek}). Qwen already checked 99.6\% of claims from strangers with good records, leaving little room for an increase. The friend--stranger gap also narrowed in DeepSeek, where that rate was 74.2\%.
+Across the two main models, friendship raised first-hand checking by 20.4 percentage points for poor records and 2.3 for good ones (RQ2, Figure~\ref{fig:alder-creek}). Qwen already checked 99.6\% of claims from strangers with good records, leaving little room for an increase. The friend--stranger gap also narrowed in DeepSeek, where that rate was 74.2\%.
 
-When a friend names the correct artist, deference and verification can yield the same report. Simple deference would also predict stronger support when the friend names the wrong artist. For poor records, the estimated effect of friendship on mean support averaged 0.214 points for true claims and 0.005 for false ones across the two models. Friendship thus widened the true--false support gap by 0.209 points, compared with 0.026 for good records.
+Simple deference to friends would predict greater support even when a friend named the wrong artist. For speakers with poor records, friendship raised mean support by 0.214 points when the announcement was true and by just 0.005 when it was false. A friend's claim appears to have drawn scrutiny even when the same claim from a stranger might have been dismissed.
 
-\paragraph{Whose check matters?}
-The first-hand support gap closely tracked checking because the poster was the only independent evidence. A conversation could convey that evidence to the next listener. Among second-hand listeners who skipped, the support gap was 0.730 when their partner checked and near zero when neither did (Table~\ref{tab:second_hand_2x2}). Partners chose whether to check and what to share, so we cannot infer why listeners skipped. Evaluations of agent networks should trace who obtained evidence, who received it and what each agent later reported.
+\paragraph{Evidence from a partner.}
+For first-hand listeners who skipped, support barely differed between true and false claims. For second-hand listeners who skipped, the gap was 0.730 when their partner checked and near zero when neither did (Table~\ref{tab:second_hand_2x2}). We cannot tell whether listeners skipped because a partner had already checked. To test that explanation, a future experiment could randomly vary whether a listener receives the partner's poster evidence.
 
 \subsection{Limitations}
 \label{sec:limitations}
@@ -31,4 +31,4 @@ We score uncertainty as 0.5 and exclude omissions from mean support. The judge a
 \section{Conclusion}
 \label{sec:conclusion}
 
-We pair true and false claims from the same speaker to distinguish closer scrutiny from a general tendency to agree with friends. In DeepSeek and Qwen at \$5, friendship prompted more checks, especially for speakers with poor records, while support rose chiefly for true claims. Linking both partners' checks to their reports lets us measure how well an agent distinguishes true from false claims when only its partner pays to check.
+When a friend is right, a listener can repeat the news accurately with or without checking. The paired announcements let us test whether friendship also encouraged agreement when the friend was wrong. In DeepSeek and Qwen at \$5, friendship prompted more checks, especially for speakers with poor records, and support rose chiefly for true claims. Second-hand listeners who skipped still expressed greater support for true than for false claims when a partner had checked. That difference all but disappeared when neither checked. Counting only a listener's own checks would miss this distinction.

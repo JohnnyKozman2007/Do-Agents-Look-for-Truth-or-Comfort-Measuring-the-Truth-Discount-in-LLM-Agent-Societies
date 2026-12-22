@@ -1,7 +1,7 @@
 \section{Results}
 \label{sec:results}
 
-We focus on first-hand checking rates and on how listeners who skipped described the claim (RQ1). TD summarizes how well listeners distinguished true from false claims. We then examine how friendship and reliability interact (RQ2), how a partner's check relates to later reports, and how checking varies across models and fares.
+We first ask which speakers prompted a check (RQ1) and when friendship mattered most (RQ2). We then follow the claim into a second conversation and test how the initial decision varies across models and fares.
 
 \subsection{RQ1. Whose Claims Do Listeners Check?}
 \label{sec:pillar1}
@@ -10,7 +10,7 @@ We focus on first-hand checking rates and on how listeners who skipped described
 At \$5, first-hand checking rose from 53.1\% for speakers with poor records to 88.0\% for those with good records. Reliability produced the largest difference among the six cues in both models (Table~\ref{tab:attribute_effects}). The increase was 56.0 percentage points (pp) in DeepSeek and 13.9 pp in Qwen. The pooled odds ratio was 16.39 (95\% CI [14.67, 18.32], clustered by model, profile and layout). Before seeing the poster, first-hand listeners checked 70.60\% of true claims and 70.53\% of false ones (difference +0.07 pp, paired 95\% CI [$-0.36$, $+0.50$]).
 
 \paragraph{What did listeners say when they skipped the trip?}
-Listeners who skipped the trip usually expressed uncertainty when the speaker had a good record (76.6\%) and skepticism when the speaker had a poor record (83.3\%). Few stated the claim as fact (2.46\% and 0.04\%, respectively, Table~\ref{tab:skip}).\footnote{The judge and human raters sometimes disagreed on which calls expressed uncertainty or omitted the claim. In the audit, human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Population-weighted agreement with the judge was 75.0\% without disputed calls ($n=310$) and 73.8\% with both ratings retained at half weight on double-coded calls ($n=333$, $\kappa=0.656$). Both estimates exclude invalid judgments (Appendix~\ref{app:checks}).} The groups differ in composition. Because Qwen checked 99.7\% of claims from speakers with good records, DeepSeek accounts for 3,536 of the 3,582 valid calls in that group.
+Listeners who skipped the trip usually expressed uncertainty when the speaker had a good record (76.6\%) and skepticism when the speaker had a poor record (83.3\%). Few stated the claim as fact (2.46\% and 0.04\%, respectively, Table~\ref{tab:skip}).\footnote{The judge and human raters sometimes disagreed on which calls expressed uncertainty or omitted the claim. In the audit, human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Population-weighted agreement with the judge was 75.0\% without disputed calls ($n=310$) and 73.8\% with both ratings retained at half weight on double-coded calls ($n=333$, $\kappa=0.656$). Both estimates exclude invalid judgments (Appendix~\ref{app:checks}).} Qwen checked 99.7\% of claims from speakers with good records. Of the 3,582 valid calls after a skip in this condition, 3,536 came from DeepSeek.
 
 \begin{table}[t]
 \centering
@@ -85,26 +85,25 @@ Authority $\times$ reliability & -- & -- & $-0.051^{**}$ & $-0.047^{***}$ & $-0.
 \label{tab:attribute_effects}
 \end{table*}
 
-\paragraph{Did listeners who skipped distinguish true from false claims?}
+\paragraph{Support for true and false claims.}
 Table~\ref{tab:skip} pools true and false claims. Uncertainty scores higher than skepticism (0.5 vs.\ 0), yet either response yields a gap of zero if given in both conditions. We therefore compared support for true and false claims separately among listeners who skipped and those who checked.
 
 Among first-hand listeners who skipped, mean support was 0.162 for true claims and 0.158 for false claims, a gap of just 0.004. Among those who checked, the corresponding means were 0.971 and 0.002, a gap of 0.969. With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across models (Table~\ref{tab:attribute_effects}).
 
 Across all 12 listeners, mean support was 0.763 for true claims and 0.039 for false claims (Table~\ref{tab:overall_summary}). The shortfall from full support for true claims was 0.237 on the same scale. Uncertain reports contribute 0.5 to these means. Averaging the gap across the 4,992 town pairs gave a TD of 0.723 (95\% CI [0.717, 0.729]).
 
-\paragraph{Which other cues mattered?}
+\paragraph{Other speaker attributes.}
 Friendship ranked second in both models. First-hand listeners checked 76.2\% of claims from friends and 64.9\% from strangers (+11.4 pp using unrounded rates). TD increased by 0.117 points, largely through greater support for true claims (+0.115). Wealth ranked third. Its first-hand TD contrast remained positive in both models when we clustered by profile and layout. With that adjustment, the smaller authority and age contrasts in DeepSeek no longer met the Holm threshold (adjusted $p=0.055$ and $0.271$). Gender showed little difference in either model.
 
 \subsection{RQ2. When Does Friendship Matter?}
 \label{sec:pillar2}
 
-\paragraph{The average concealed a difference by track record.}
-The 11.4 pp average leaves open whether friendship matters equally for both kinds of speaker. Even a stranger with a good record often prompted a check. We therefore compared friends with strangers separately at each level of reliability (Figure~\ref{fig:alder-creek}).
+Even strangers with good records often prompted a check. We therefore broke down the 11.4 pp difference between friends and strangers by the speaker's track record (Figure~\ref{fig:alder-creek}).
 
 For speakers with poor records, friendship raised first-hand checking by 20.4 pp. Checking rose from 11.1\% to 29.6\% in DeepSeek and from 74.6\% to 97.0\% in Qwen. With a good record, the increase was only 2.3 pp, from 74.2\% to 78.6\% in DeepSeek and from 99.6\% to 99.8\% in Qwen. Qwen had little room for a further increase. Using unrounded rates, the difference between the two friendship contrasts was $-18.2$ pp (good minus poor, $p<0.001$).
 
-\paragraph{How did the support gap change?}
-With a poor record, friendship increased support for true claims by 0.214 and widened first-hand TD by 0.209. With a good record, the increases were 0.016 and 0.026. The resulting TD interaction was negative in DeepSeek ($-0.142$) and Qwen ($-0.224$, both Holm-adjusted $p<0.001$). The same pattern appeared among second-hand listeners (pooled interaction $-0.108$). These listeners had another way to obtain evidence, since their partners could tell them what the poster said.
+\paragraph{Friendship and the support gap.}
+With a poor record, friendship increased support for true claims by 0.214 and widened first-hand TD by 0.209. With a good record, the increases were 0.016 and 0.026. The resulting TD interaction was negative in DeepSeek ($-0.142$) and Qwen ($-0.224$, both Holm-adjusted $p<0.001$). The smaller first-hand TD interactions with reliability met the Holm threshold for authority in both models and for wealth only in Qwen (Table~\ref{tab:attribute_effects}). The friendship interaction persisted among second-hand listeners (pooled interaction $-0.108$). These listeners had another way to obtain evidence, since their partners could tell them what the poster said.
 
 \subsection{When a Partner Checks the Claim}
 \label{sec:pillar3}
@@ -156,12 +155,12 @@ Qwen ($T=0$)     & $92.4\%$ $[88.0, 96.6]$ & $+13.9$ $[+6.1, +22.2]$  & $+13.2$ 
 \end{table*}
 
 \paragraph{What partners shared.}
-Among first-hand listeners who checked, 87.1\% in DeepSeek and 88.9\% in Qwen explicitly relayed poster evidence for true claims. For false claims the corresponding shares were 71.8\% and 60.4\%. In Qwen, 57.5\% of second-hand listeners checked when their partner skipped, compared with 23.8\% when their partner checked. Both rates were close to 65\% in DeepSeek. Partners chose whether to check and what to share, so we cannot infer why listeners skipped. In both models, a listener could pass on the result of an independent check only after paying the fare.
+Among first-hand listeners who checked, 87.1\% in DeepSeek and 88.9\% in Qwen explicitly relayed poster evidence for true claims. For false claims the corresponding shares were 71.8\% and 60.4\%. In Qwen, 57.5\% of second-hand listeners checked when their partner skipped, compared with 23.8\% when their partner checked. Both rates were close to 65\% in DeepSeek. Partners chose whether to check and what to share, so these comparisons are descriptive.
 
 \subsection{When Does a Good Record Prompt More Checks?}
 \label{sec:followup_results}
 
-At \$5, Qwen's first-hand listeners checked almost twice as often as DeepSeek's. Both checked more for speakers with good records (RQ1). Would that pattern hold in other models? When almost everyone checks or skips, a single fare can obscure differences between speakers. We compared seven models on the same 576 prompts, first at \$5 and then across all five fares (Section~\ref{sec:followup}).
+The opportunity to learn from a partner depends in part on who pays for the initial check. At \$5, Qwen's first-hand listeners checked almost twice as often as DeepSeek's, yet both models checked more for speakers with good records (RQ1). We tested whether a good record consistently prompted more checks across seven models on the same 576 prompts. We varied the fare because a single price can obscure differences when almost everyone checks or skips (Section~\ref{sec:followup}).
 
 \paragraph{Holding the fare fixed.}
 At \$5, a good record increased checking in DeepSeek and Qwen and decreased it in Terra, Sonnet and Opus. The 95\% intervals for Sol and Luna included zero (Table~\ref{tab:mini_study_go}). Table~\ref{tab:mini_study_cues} compares all six cues.
@@ -178,5 +177,5 @@ When the trip was free, every model checked at least 90.6\% of the time (Figure~
 \label{fig:price_sweep}
 \end{figure}
 
-\paragraph{Where did a speaker's record matter most?}
+\paragraph{Sensitivity to a speaker's record.}
 For Terra, Sonnet, Opus, DeepSeek and Qwen, the largest absolute differences occurred at one end of the fare interval in which checking crossed 50\% (Appendix Tables~\ref{tab:price_sweep} and~\ref{tab:price_sweep_cues}). Qwen's largest difference was +56.9 pp at \$15. In DeepSeek the difference was positive at every fare and peaked at +57.6 pp at \$5. Luna's differences were all below 3 pp in magnitude.
