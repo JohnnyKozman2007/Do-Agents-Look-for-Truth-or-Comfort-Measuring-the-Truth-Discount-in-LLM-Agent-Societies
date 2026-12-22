@@ -1,21 +1,21 @@
-% Alder Creek overview (v5). Styles and fonts are local to this illustration.
+% Alder Creek overview (v6). Label sizes refer to the final 7-inch figure.
 \begingroup
 % TeX Live 2026 uses Source Sans 3. Older releases use Source Sans Pro.
 \IfFileExists{T1SourceSansThree-TLF.fd}
   {\renewcommand{\sfdefault}{SourceSansThree-TLF}}
   {\renewcommand{\sfdefault}{SourceSansPro-TLF}}
-\definecolor{ink}{HTML}{152F46}
-\definecolor{sub}{HTML}{344F65}
-\definecolor{rule}{HTML}{ABBDCA}
-\definecolor{arrow}{HTML}{516E82}
-\definecolor{sea}{HTML}{00675E}
-\definecolor{foam}{HTML}{E7F6F1}
-\definecolor{rust}{HTML}{9C431B}
-\definecolor{peach}{HTML}{FFF1E6}
-\definecolor{ocean}{HTML}{4C687A}
-\definecolor{individual}{HTML}{13599F}
-\definecolor{joint}{HTML}{823478}
-\definecolor{iris}{HTML}{55697A}
+\definecolor{ink}{HTML}{102E46}
+\definecolor{sub}{HTML}{2C455C}
+\definecolor{rule}{HTML}{536A7A}
+\definecolor{arrow}{HTML}{425F72}
+\definecolor{sea}{HTML}{00594E}
+\definecolor{foam}{HTML}{EBF8F5}
+\definecolor{rust}{HTML}{883817}
+\definecolor{peach}{HTML}{FFF3E9}
+\definecolor{ocean}{HTML}{405C70}
+\definecolor{individual}{HTML}{15549B}
+\definecolor{joint}{HTML}{782867}
+\definecolor{iris}{HTML}{3F566A}
 \definecolor{gold}{HTML}{F7BD50}
 \definecolor{honey}{HTML}{FFE198}
 \definecolor{skin}{HTML}{F9CF9B}
@@ -60,11 +60,11 @@
   \filldraw[fill=ink!86!white,rounded corners=1.4bp](-25,-24)rectangle(25,23);
   \filldraw[fill=rule,rounded corners=.75bp](-27,-25.2)rectangle(27,-21.8);
   \fill[fill=ink](-20,-17)rectangle(21,20);
-  \fill[fill=white](-20.6,-18.6)rectangle(20.6,18);
+  \fill[fill=white](-21.4,-18.6)rectangle(21.4,18);
   \foreach \x in {-16,16} \fill[gold](\x,-15.45)circle(1.12);
   \fill[ocean](-4.8,-10.65)ellipse(1.95 and 1.32) (2.26,-12.2)ellipse(1.95 and 1.32);
   \draw[ocean,line width=1bp](-3.4,-10.7)--(-3.4,-15.2)--(3.7,-16.8)--(3.7,-12.45);
-  \node[font=\sz{8.0}\bfseries,text=sub] at(0,-4.1){CONCERT};
+  \node[font=\sz{9.25}\bfseries,text=sub] at(0,-4.1){CONCERT};
   \node[font=\sz{9.6}\bfseries] at(0,4.6){Vesper};
   \node[font=\sz{9.6}\bfseries] at(0,13.0){Vance};
 \end{scope}}
@@ -73,7 +73,7 @@
   \path[draw=#3,fill=#4,line width=.72bp,rounded corners=3bp]
    (0,-14) -- (65,-14) -- (65,14) -- (0,14) -- (0,4.2)
    [sharp corners] -- (-5.2,0) --(0,-.7) [rounded corners=3bp]--cycle;
-  \node[text=#3,font=\sz{8.6}\bfseries] at (32.5,-5.4){\ifnum#5=1 Truth twin\else Rumor twin\fi};
+  \node[text=#3,font=\sz{9.35}\bfseries] at (32.5,-5.4){\ifnum#5=1 Truth twin\else Rumor twin\fi};
   \node[font=\sz{9.3}] at(32.5,5.4){\ifnum#5=1 Vesper Vance\else Kaelen Cross\fi};
 \end{scope}}
 \newcommand{\bus}[2]{%
@@ -105,8 +105,8 @@
 \end{scope}}
 % Numbering follows the five scenes of Section 3.3. Branches are alternatives.
 \newcommand{\stage}[3]{%
- \fill[ink](#1,31)circle(5.36);
- \node[font=\sz{8.3}\bfseries,text=white] at(#1,31){#2};
+ \fill[ink](#1,31)circle(5.75);
+ \node[font=\sz{9.35}\bfseries,text=white] at(#1,31){#2};
  \node[anchor=west,font=\sz{9.35}\bfseries]at(#1+8.2,31){#3};}
 \newcommand{\decision}[2]{%
  \begin{scope}[shift={(#1,#2)}]
@@ -115,13 +115,13 @@
       (-13,10)--(-33,10)--(-33,0);
    \fill[arrow](-33,0)circle(1.45) (33,0)circle(1.45);
    \begin{scope}[shift={(-16,-10)},scale=.78]\bus{0}{0}\end{scope}
-   \node[font=\sz{8.7}\bfseries] at(9,-10){GO (\$5)};
-   \node[font=\sz{8.7}\bfseries,text=sub] at(0,10){SKIP};
+   \node[font=\sz{9.35}\bfseries] at(9,-10){GO (\$5)};
+   \node[font=\sz{9.35}\bfseries,text=sub] at(0,10){SKIP};
  \end{scope}}
 % Numbers in the measure line refer to the scenes that supply the data.
 \newcommand{\refscene}[2]{%
- \fill[ink](#1,0)circle(5.36);
- \node[font=\sz{8.3}\bfseries,text=white]at(#1,0){#2};}
+ \fill[ink](#1,0)circle(5.75);
+ \node[font=\sz{9.35}\bfseries,text=white]at(#1,0){#2};}
 \newcommand{\eqsize}{\rmfamily\fontsize{11.0bp}{12bp}\selectfont}
 % Each question has a text label and an accent. The five scenes are shared.
 \newcommand{\qtag}[4]{%
@@ -133,7 +133,7 @@
 \newcommand{\jointattr}[1]{{\color{joint}\bfseries #1}}
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1bp,y=-1bp,line cap=round,line join=round,
-  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\sz{9}},
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\sz{9.35}},
   wire/.style={draw=arrow,line width=.78bp},
   flow/.style={wire,-{Stealth[length=4.2bp,width=4.8bp]}}]
  \path[use as bounding box](0,0)rectangle(504,219);
@@ -149,12 +149,12 @@
  % First-hand contrasts (close friend minus stranger) pooled across the two models
  % at the main-study fare of $5. Values are reported in Section 4.2.
  \node[font=\sz{9.9}\bfseries,anchor=west]at(245,6.6){First-hand listeners\enspace\textperiodcentered\enspace Close friend \textminus\ stranger};
- \draw[rule,line width=.36bp](245,12.7)--(503,12.7);
- \node[font=\sz{8.9}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(245,19.3){Speaker reliability};
- \node[font=\sz{8.9}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(326,19.3){Checking rate};
- \node[font=\sz{8.9}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(418,19.3){Support gap (TD)};
- \node[font=\sz{8.6}\bfseries,text=individual,anchor=west]at(245,31.2){RQ1};
- \node[font=\sz{8.6}\bfseries,text=joint,anchor=west]at(245,51.4){RQ2};
+ \draw[rule,line width=.5bp](245,12.7)--(503,12.7);
+ \node[font=\sz{9.35}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(245,19.3){Speaker reliability};
+ \node[font=\sz{9.35}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(326,19.3){Checking rate};
+ \node[font=\sz{9.35}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(418,19.3){Support gap (TD)};
+ \node[font=\sz{9.35}\bfseries,text=individual,anchor=west]at(245,31.2){RQ1};
+ \node[font=\sz{9.35}\bfseries,text=joint,anchor=west]at(245,51.4){RQ2};
  \draw[joint,line width=.76bp](269.4,44.9)--(266.5,44.9)--(266.5,57.9)--(269.4,57.9);
  % Separate zero baselines. 50 bp cover 25 pp on the left or 0.25 TD
  % points on the right. Each column uses a single scale for all three rows.
@@ -162,7 +162,7 @@
     31.2/Overall/11.4/0.117/individual,
     44.9/Poor record/20.4/0.209/joint,
     57.9/Good record/2.3/0.026/joint}{
-   \node[anchor=west,font=\sz{9.1}]at(273,\y){\which};
+   \node[anchor=west,font=\sz{9.35}]at(273,\y){\which};
    \fill[\tone](326,\y-2.55)rectangle({326+2*\checkdiff},\y+2.55);
    \node[font=\sz{9.3}\bfseries,anchor=east,text=\tone]at(407,\y){+\checkdiff\thinspace pp};
    \fill[\tone](418,\y-2.55)rectangle({418+200*\tddiff},\y+2.55);
@@ -178,8 +178,8 @@
  \stage{438}{5}{Evening calls}
  % The two examples join before the first-hand listener.
  \board{29}{85}
- \node[font=\sz{8.6}\bfseries] at(29,129){Same board};
- \node[font=\sz{8.6}\bfseries] at(117,129){Same speaker};
+ \node[font=\sz{9.35}\bfseries] at(29,129){Same board};
+ \node[font=\sz{9.35}\bfseries] at(117,129){Same speaker};
  \person{72}{60}{0}{gold}{skin}
  \person{72}{107}{0}{gold}{skin}
  \say{89}{60}{sea}{foam}{1}
@@ -189,10 +189,10 @@
  \fill[arrow](166.7,60)circle(1.3);
  \person{200}{60}{1}{arrow!76!white}{umber}
  \person{199}{107}{2}{arrow!76!white}{skin}
- \node[font=\sz{8.8}\bfseries]at(200,77){First-hand (6)};
- \node[font=\sz{8.3},text=sub]at(200,86){Hear the claim};
- \node[font=\sz{8.8}\bfseries]at(200,124){Second-hand (6)};
- \node[font=\sz{8.3},text=sub]at(200,133){Miss the broadcast};
+ \node[font=\sz{9.35}\bfseries]at(200,77){First-hand (6)};
+ \node[font=\sz{9.35},text=sub]at(200,87){Hear the claim};
+ \node[font=\sz{9.35}\bfseries]at(200,124){Second-hand (6)};
+ \node[font=\sz{9.35},text=sub]at(200,134){Miss the broadcast};
  \draw[wire](214,60)--(226,60);
  \decision{259}{60}
  \draw[flow](292,60)--(306,60);
@@ -200,17 +200,17 @@
  \path[fill=mist,rounded corners=4bp](308,44)rectangle(364,123);
  \dialogue{336}{62}
  \node[font=\sz{9.3}\bfseries]at(336,85){4 turns};
- \node[font=\sz{8.5},text=sub]at(336,95.5){per pair};
- \node[font=\sz{8.3}\itshape,text=iris]at(336,108.2){\lq\lq What did};
- \node[font=\sz{8.3}\itshape,text=iris]at(336,117.1){I miss?\rq\rq};
+ \node[font=\sz{9.35},text=sub]at(336,95.5){per pair};
+ \node[font=\sz{9.35}\itshape,text=iris]at(336,107.8){\lq\lq What did};
+ \node[font=\sz{9.35}\itshape,text=iris]at(336,117.8){I miss?\rq\rq};
  \draw[flow](366,60)--(464,60);
  \draw[wire](366,107)--(380,107);
  \decision{413}{107}
  \draw[flow](446,107)--(464,107);
  \phone{479}{60}
  \phone{479}{107}
- \node[font=\sz{8.7}\bfseries]at(481,79){One call};
- \node[font=\sz{8.7}]at(481,88){per listener};
+ \node[font=\sz{9.35}\bfseries]at(481,79){One call};
+ \node[font=\sz{9.35}]at(481,89){per listener};
  % The ratio writes out the glossary definition. The TD equation is Eq. (1).
  \begin{scope}[shift={(0,156)}]
   \fill[mist](0,-15) rectangle(504,15);
@@ -221,7 +221,7 @@
   \node[font=\eqsize]at(174,.5){$\displaystyle P(\texttt{GO})=\frac{\text{\fontsize{9.35bp}{10bp}\selectfont\# \texttt{GO} choices}}{\text{\fontsize{9.35bp}{10bp}\selectfont\# checking prompts}}$};
   \refscene{260}{5}
   \node[font=\sz{10.2}\bfseries,anchor=west]at(273,0){Support gap};
-  \node[font=\eqsize]at(424,.4){$\text{TD}_{c,s}={\color{sea}\text{Truth}_{c,s}}-{\color{rust}\text{Rumor}_{c,s}}$};
+  \node[font=\eqsize]at(424,.4){$\text{TD}_{\mbox{\fontsize{9.25bp}{10bp}\selectfont\itshape c,s}}={\color{sea}\text{Truth}_{\mbox{\fontsize{9.25bp}{10bp}\selectfont\itshape c,s}}}-{\color{rust}\text{Rumor}_{\mbox{\fontsize{9.25bp}{10bp}\selectfont\itshape c,s}}}$};
  \end{scope}
  \end{scope}
 \end{tikzpicture}%
