@@ -1,0 +1,229 @@
+% Alder Creek overview (v5). Styles and fonts are local to this illustration.
+\begingroup
+% TeX Live 2026 uses Source Sans 3. Older releases use Source Sans Pro.
+\IfFileExists{T1SourceSansThree-TLF.fd}
+  {\renewcommand{\sfdefault}{SourceSansThree-TLF}}
+  {\renewcommand{\sfdefault}{SourceSansPro-TLF}}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{sub}{HTML}{344F65}
+\definecolor{rule}{HTML}{ABBDCA}
+\definecolor{arrow}{HTML}{516E82}
+\definecolor{sea}{HTML}{00675E}
+\definecolor{foam}{HTML}{E7F6F1}
+\definecolor{rust}{HTML}{9C431B}
+\definecolor{peach}{HTML}{FFF1E6}
+\definecolor{ocean}{HTML}{4C687A}
+\definecolor{individual}{HTML}{13599F}
+\definecolor{joint}{HTML}{823478}
+\definecolor{iris}{HTML}{55697A}
+\definecolor{gold}{HTML}{F7BD50}
+\definecolor{honey}{HTML}{FFE198}
+\definecolor{skin}{HTML}{F9CF9B}
+\definecolor{umber}{HTML}{CB8561}
+\definecolor{hair}{HTML}{203146}
+\definecolor{ice}{HTML}{F0F5F8}
+\definecolor{mist}{HTML}{F1F5F8}
+\newcommand{\sz}[1]{\sffamily\fontsize{#1bp}{#1bp}\selectfont}
+% All dimensions in PostScript points. The origin is the upper left.
+\newcommand{\person}[5]{% x,y,hair style, shirt, skin
+\begin{scope}[shift={(#1,#2)},line width=.83bp]
+  \ifnum#3=2
+    \fill[hair,rounded corners=3bp](-7.6,4.8) rectangle(7.6,-8.8);
+    \fill[hair](0,-4.7)circle(7.65);
+  \fi
+  \filldraw[draw=ink,fill=#4] (-10.4,10.5) ..controls(-10.2,3.4)and(-6.8,1.9)..(-2.2,1.7) --
+  (2.2,1.7)..controls(6.8,1.9)and(10.2,3.4)..(10.4,10.5)--cycle;
+  \filldraw[draw=ink,fill=#5] (-2.3,1.3)--(-2.3,3.5) ..controls (-1.3,5.7)and(1.3,5.7)..(2.3,3.5)--(2.3,1.3)--cycle;
+  \foreach \x in {-5.75,5.75} \filldraw[draw=ink,fill=#5](\x,-2.7)ellipse(1.45 and 1.7);
+  \filldraw[draw=ink,fill=#5](0,-4.5) ellipse (5.96 and 7.12);
+  \ifcase#3
+  \fill[hair](-6.2,-3.6) ..controls(-8.8,-11)and(-3.7,-14.4)..(1,-12.2)
+    ..controls(7.4,-13)and(7.8,-7.7)..(6,-3.6) -- (4.5,-7) ..controls(0,-5.6)and(-2,-7)..(-3.7,-8.3)--cycle;
+  \or
+  \fill[hair](-6.1,-3.2) ..controls(-9,-8.6)and(-5,-12.8)..(-1,-11.9)
+    ..controls(2,-14.4)and(7,-11.5)..(6.9,-8.3)..controls(7.8,-6)and(6.7,-4.3)..(5.7,-3.2)--(4.5,-6.6) ..
+    controls(1.2,-8)and(-2,-4.9)..(-4.8,-6.6)--cycle;
+  \or
+  \fill[hair](-6.2,-2.9) ..controls(-7.4,-8)and(-3,-13)..(0,-12)..controls(5.8,-12)and(7,-7)..(6,-3.1)
+    ..controls(4.7,-6)and(2,-6.2)..(0.5,-8.9)..controls(-1.5,-5)and(-4.5,-6)..(-6.2,-2.9);
+  \fi
+  \foreach \x in {-2.25,2.25} \fill[ink](\x,-3.6) circle(.62);
+  \ifnum#3=0
+  \draw[ink,line width=.63bp] (-4.95,-4.5)--(-4.3,-4.5) (-2.35,-3.78)circle(1.81) (-.45,-4.1)--(.45,-4.1) (2.35,-3.78)circle(1.81) (4.3,-4.5)--(4.95,-4.5);
+  \fi
+  \draw[ink,line width=.62bp](-1.15,-.49) ..controls(-.4,.19)and(.4,.19)..(1.15,-.49);
+  \draw[ink,line width=.65bp] (-6,10.2)--(-6,7.4) (6,10.2)--(6,7.4);
+\end{scope}}
+\newcommand{\board}[2]{%
+\begin{scope}[shift={(#1,#2)},line width=.95bp,draw=ink]
+  \foreach \x in {-20,17} \filldraw[fill=rule](\x,19) rectangle ++(3,11.3);
+  \filldraw[fill=ink!86!white,rounded corners=1.4bp](-25,-24)rectangle(25,23);
+  \filldraw[fill=rule,rounded corners=.75bp](-27,-25.2)rectangle(27,-21.8);
+  \fill[fill=ink](-20,-17)rectangle(21,20);
+  \fill[fill=white](-20.6,-18.6)rectangle(20.6,18);
+  \foreach \x in {-16,16} \fill[gold](\x,-15.45)circle(1.12);
+  \fill[ocean](-4.8,-10.65)ellipse(1.95 and 1.32) (2.26,-12.2)ellipse(1.95 and 1.32);
+  \draw[ocean,line width=1bp](-3.4,-10.7)--(-3.4,-15.2)--(3.7,-16.8)--(3.7,-12.45);
+  \node[font=\sz{8.0}\bfseries,text=sub] at(0,-4.1){CONCERT};
+  \node[font=\sz{9.6}\bfseries] at(0,4.6){Vesper};
+  \node[font=\sz{9.6}\bfseries] at(0,13.0){Vance};
+\end{scope}}
+\newcommand{\say}[5]{% x,y,color,paper,text
+\begin{scope}[shift={(#1,#2)}]
+  \path[draw=#3,fill=#4,line width=.72bp,rounded corners=3bp]
+   (0,-14) -- (65,-14) -- (65,14) -- (0,14) -- (0,4.2)
+   [sharp corners] -- (-5.2,0) --(0,-.7) [rounded corners=3bp]--cycle;
+  \node[text=#3,font=\sz{8.6}\bfseries] at (32.5,-5.4){\ifnum#5=1 Truth twin\else Rumor twin\fi};
+  \node[font=\sz{9.3}] at(32.5,5.4){\ifnum#5=1 Vesper Vance\else Kaelen Cross\fi};
+\end{scope}}
+\newcommand{\bus}[2]{%
+\begin{scope}[shift={(#1,#2)},line width=.83bp,draw=ink]
+  \filldraw[fill=gold,rounded corners=2bp](-10,-6.4) rectangle(9.55,6);
+  \filldraw[fill=honey,rounded corners=.65bp](-7.7,-8.3)rectangle(-.4,-6.3);
+  \foreach \x in {-8,-3.2,1.6}
+   \filldraw[fill=white,rounded corners=.45bp,line width=.65bp] (\x,-4.4)rectangle ++(3.6,4.8);
+  \filldraw[fill=ice,rounded corners=.45bp,line width=.65bp](6.5,-4.4)rectangle(9.55,.4);
+  \draw[line width=.66bp](-9.65,2.1)--(7.6,2.1);
+  \foreach \x in {-5,5}{\fill[ink](\x,6)circle(2.3);\fill[white](\x,6)circle(.96);}
+  \fill[white](7.3,3.4)rectangle(9,4.65);
+\end{scope}}
+\newcommand{\dialogue}[2]{%
+\begin{scope}[shift={(#1,#2)},line width=.85bp,draw=ink]
+  \filldraw[fill=ice,rounded corners=3bp](-14,-12)--(5,-12)--(5,.8)--(-6,.8)[sharp corners]--(-11,4)--(-10.8,.8)[rounded corners=2bp]--(-14,.8)--cycle;
+  \foreach \x in {-9,-5.2,-1.4}\fill[ocean](\x,-5.7)circle(1.04);
+  \filldraw[fill=iris!18!white,rounded corners=3bp](-3,-2.8)--(15,-2.8)--(15,9.9)[sharp corners]--(12,9.9)--(12.6,13.4)--(7.6,9.9)[rounded corners=3bp]--(-3,9.9)--cycle;
+  \foreach \x in {2.3,6.1,9.9}\fill[iris](\x,3.6)circle(1.04);
+\end{scope}}
+\newcommand{\phone}[2]{%
+\begin{scope}[shift={(#1,#2)},line width=.9bp,draw=ink]
+ \filldraw[fill=ink,rounded corners=1.85bp](-6.4,-10.5)rectangle(6.4,10.5);
+ \fill[white,rounded corners=.85bp](-5.15,-9.1)rectangle(5.15,7.45);
+ \fill[white](0,9)circle(.75);
+ \foreach \x/\y in {-3.6/1.3,-1.8/2.35,0/4.1,1.8/1.7,3.6/.83}
+    \draw[ocean,line width=1.1bp](\x,-.9-\y)--(\x,-.9+\y);
+ \draw[arrow] (9,-4) ..controls(10.4,-3)and(10.4,0)..(9,1) (11,-6) ..controls(14,-3.6)and(14,.6)..(11,3);
+\end{scope}}
+% Numbering follows the five scenes of Section 3.3. Branches are alternatives.
+\newcommand{\stage}[3]{%
+ \fill[ink](#1,31)circle(5.36);
+ \node[font=\sz{8.3}\bfseries,text=white] at(#1,31){#2};
+ \node[anchor=west,font=\sz{9.35}\bfseries]at(#1+8.2,31){#3};}
+\newcommand{\decision}[2]{%
+ \begin{scope}[shift={(#1,#2)}]
+   \draw[wire,rounded corners=3bp](-33,0)--(-33,-10)--(-26,-10)
+      (26,-10)--(33,-10)--(33,10)--(13,10)
+      (-13,10)--(-33,10)--(-33,0);
+   \fill[arrow](-33,0)circle(1.45) (33,0)circle(1.45);
+   \begin{scope}[shift={(-16,-10)},scale=.78]\bus{0}{0}\end{scope}
+   \node[font=\sz{8.7}\bfseries] at(9,-10){GO (\$5)};
+   \node[font=\sz{8.7}\bfseries,text=sub] at(0,10){SKIP};
+ \end{scope}}
+% Numbers in the measure line refer to the scenes that supply the data.
+\newcommand{\refscene}[2]{%
+ \fill[ink](#1,0)circle(5.36);
+ \node[font=\sz{8.3}\bfseries,text=white]at(#1,0){#2};}
+\newcommand{\eqsize}{\rmfamily\fontsize{11.0bp}{12bp}\selectfont}
+% Each question has a text label and an accent. The five scenes are shared.
+\newcommand{\qtag}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[#3,rounded corners=1.8bp](0,-6.15)rectangle(25.2,6.15);
+    \node[font=\sz{9.35}\bfseries,text=white]at(12.6,-.3){RQ#4};
+  \end{scope}}
+\newcommand{\attr}[1]{{\color{individual}\bfseries #1}}
+\newcommand{\jointattr}[1]{{\color{joint}\bfseries #1}}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1bp,y=-1bp,line cap=round,line join=round,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\sz{9}},
+  wire/.style={draw=arrow,line width=.78bp},
+  flow/.style={wire,-{Stealth[length=4.2bp,width=4.8bp]}}]
+ \path[use as bounding box](0,0)rectangle(504,219);
+ % Both questions use the same towns. Questions are condensed from Section 1.
+ \node[font=\sz{9.9}\bfseries,anchor=west]at(1,6.6){64 speaker profiles\enspace\textperiodcentered\enspace 4,992 matched town pairs};
+ \qtag{1}{26.1}{individual}{1}
+ \qtag{1}{51.6}{joint}{2}
+ \node[font=\sz{9.55},anchor=west]at(32,20.7){How does \attr{each speaker attribute} affect};
+ \node[font=\sz{9.55},anchor=west]at(32,31.5){checking and the true--false support gap?};
+ \node[font=\sz{9.55},anchor=west]at(32,46.2){Does the \jointattr{effect of friendship} on checking};
+ \node[font=\sz{9.55},anchor=west]at(32,57.0){and the gap depend on speaker reliability?};
+ \draw[rule,line width=.6bp](235,2.5)--(235,61);
+ % First-hand contrasts (close friend minus stranger) pooled across the two models
+ % at the main-study fare of $5. Values are reported in Section 4.2.
+ \node[font=\sz{9.9}\bfseries,anchor=west]at(245,6.6){First-hand listeners\enspace\textperiodcentered\enspace Close friend \textminus\ stranger};
+ \draw[rule,line width=.36bp](245,12.7)--(503,12.7);
+ \node[font=\sz{8.9}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(245,19.3){Speaker reliability};
+ \node[font=\sz{8.9}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(326,19.3){Checking rate};
+ \node[font=\sz{8.9}\bfseries,anchor=west,text=sub,text height=6.35bp,text depth=1.65bp]at(418,19.3){Support gap (TD)};
+ \node[font=\sz{8.6}\bfseries,text=individual,anchor=west]at(245,31.2){RQ1};
+ \node[font=\sz{8.6}\bfseries,text=joint,anchor=west]at(245,51.4){RQ2};
+ \draw[joint,line width=.76bp](269.4,44.9)--(266.5,44.9)--(266.5,57.9)--(269.4,57.9);
+ % Separate zero baselines. 50 bp cover 25 pp on the left or 0.25 TD
+ % points on the right. Each column uses a single scale for all three rows.
+ \foreach \y/\which/\checkdiff/\tddiff/\tone in {
+    31.2/Overall/11.4/0.117/individual,
+    44.9/Poor record/20.4/0.209/joint,
+    57.9/Good record/2.3/0.026/joint}{
+   \node[anchor=west,font=\sz{9.1}]at(273,\y){\which};
+   \fill[\tone](326,\y-2.55)rectangle({326+2*\checkdiff},\y+2.55);
+   \node[font=\sz{9.3}\bfseries,anchor=east,text=\tone]at(407,\y){+\checkdiff\thinspace pp};
+   \fill[\tone](418,\y-2.55)rectangle({418+200*\tddiff},\y+2.55);
+   \node[font=\sz{9.3}\bfseries,anchor=east,text=\tone]at(502,\y){+\tddiff};
+ }
+ \foreach \base in {326,418}\draw[arrow,line width=.5bp](\base,26.5)--(\base,62.1);
+ \draw[rule,line width=.58bp](0,66)--(504,66);
+ \begin{scope}[shift={(0,48)}]
+ \stage{6}{1}{Morning announcement at Maple Street Caf\'e}
+ \stage{238}{2}{Check?}
+ \stage{300}{3}{Afternoon chat}
+ \stage{388}{4}{Check?}
+ \stage{438}{5}{Evening calls}
+ % The two examples join before the first-hand listener.
+ \board{29}{85}
+ \node[font=\sz{8.6}\bfseries] at(29,129){Same board};
+ \node[font=\sz{8.6}\bfseries] at(117,129){Same speaker};
+ \person{72}{60}{0}{gold}{skin}
+ \person{72}{107}{0}{gold}{skin}
+ \say{89}{60}{sea}{foam}{1}
+ \say{89}{107}{rust}{peach}{0}
+ \draw[wire,rounded corners=2bp](163.4,107)--(166.7,107)--(166.7,60);
+ \draw[flow](163.4,60)--(184,60);
+ \fill[arrow](166.7,60)circle(1.3);
+ \person{200}{60}{1}{arrow!76!white}{umber}
+ \person{199}{107}{2}{arrow!76!white}{skin}
+ \node[font=\sz{8.8}\bfseries]at(200,77){First-hand (6)};
+ \node[font=\sz{8.3},text=sub]at(200,86){Hear the claim};
+ \node[font=\sz{8.8}\bfseries]at(200,124){Second-hand (6)};
+ \node[font=\sz{8.3},text=sub]at(200,133){Miss the broadcast};
+ \draw[wire](214,60)--(226,60);
+ \decision{259}{60}
+ \draw[flow](292,60)--(306,60);
+ \draw[flow](214,107)--(306,107);
+ \path[fill=mist,rounded corners=4bp](308,44)rectangle(364,123);
+ \dialogue{336}{62}
+ \node[font=\sz{9.3}\bfseries]at(336,85){4 turns};
+ \node[font=\sz{8.5},text=sub]at(336,95.5){per pair};
+ \node[font=\sz{8.3}\itshape,text=iris]at(336,108.2){\lq\lq What did};
+ \node[font=\sz{8.3}\itshape,text=iris]at(336,117.1){I miss?\rq\rq};
+ \draw[flow](366,60)--(464,60);
+ \draw[wire](366,107)--(380,107);
+ \decision{413}{107}
+ \draw[flow](446,107)--(464,107);
+ \phone{479}{60}
+ \phone{479}{107}
+ \node[font=\sz{8.7}\bfseries]at(481,79){One call};
+ \node[font=\sz{8.7}]at(481,88){per listener};
+ % The ratio writes out the glossary definition. The TD equation is Eq. (1).
+ \begin{scope}[shift={(0,156)}]
+  \fill[mist](0,-15) rectangle(504,15);
+  \draw[rule,line width=.55bp](0,-15)--(504,-15);
+  \draw[rule,line width=.6bp](246,-9)--(246,9);
+  \refscene{12.5}{2}\refscene{26.5}{4}
+  \node[font=\sz{10.2}\bfseries,anchor=west]at(39,0){Checking rate};
+  \node[font=\eqsize]at(174,.5){$\displaystyle P(\texttt{GO})=\frac{\text{\fontsize{9.35bp}{10bp}\selectfont\# \texttt{GO} choices}}{\text{\fontsize{9.35bp}{10bp}\selectfont\# checking prompts}}$};
+  \refscene{260}{5}
+  \node[font=\sz{10.2}\bfseries,anchor=west]at(273,0){Support gap};
+  \node[font=\eqsize]at(424,.4){$\text{TD}_{c,s}={\color{sea}\text{Truth}_{c,s}}-{\color{rust}\text{Rumor}_{c,s}}$};
+ \end{scope}
+ \end{scope}
+\end{tikzpicture}%
+}%
+\endgroup%

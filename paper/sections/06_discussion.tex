@@ -1,27 +1,34 @@
 \section{Discussion}
 \label{sec:discussion}
 
+\subsection{Interpreting Verification Decisions}
+
+\paragraph{When is a claim worth checking?}
+Reliability was the strongest predictor of first-hand checking in DeepSeek and Qwen (RQ1). At \$5, a good record prompted more checks in both models and fewer in Terra, Sonnet and Opus. Credible news may seem worth checking or safe to repeat. Did listeners who skipped the trip accept the claim or dismiss it?
+
+Many withheld judgment. Most first-hand listeners who skipped expressed uncertainty when the speaker had a good record and skepticism otherwise (Table~\ref{tab:skip}). Few stated the news as fact. Listeners chose whether to check, and DeepSeek accounted for nearly all skips after a good record. The calls illustrate a distinction central to epistemic vigilance~\citep{sperber2010epistemic}. Listeners can trust a speaker yet doubt a claim.
+
+\paragraph{What if a friend is often wrong?}
+A listener might dismiss a stranger's claim yet pay to check the same claim from a friend. If a good record already warrants a check, friendship may matter more when the record is poor (RQ2). Across the two main models, friendship raised first-hand checking by 20.4 percentage points for poor records and 2.3 for good ones (Figure~\ref{fig:alder-creek}). Qwen already checked 99.6\% of claims from strangers with good records, leaving little room for an increase. The friend--stranger gap also narrowed in DeepSeek, where that rate was 74.2\%.
+
+When a friend names the correct artist, deference and verification can yield the same report. Simple deference would also predict stronger support when the friend names the wrong artist. For poor records, the estimated effect of friendship on mean support averaged 0.214 points for true claims and 0.005 for false ones across the two models. Friendship thus widened the true--false support gap by 0.209 points, compared with 0.026 for good records.
+
+\paragraph{Whose check matters?}
+The first-hand support gap closely tracked checking because the poster was the only independent evidence. A conversation could convey that evidence to the next listener. Among second-hand listeners who skipped, the support gap was 0.730 when their partner checked and near zero when neither did (Table~\ref{tab:second_hand_2x2}). Partners chose whether to check and what to share, so we cannot infer why listeners skipped. Evaluations of agent networks should trace who obtained evidence, who received it and what each agent later reported.
+
 \subsection{Limitations}
 \label{sec:limitations}
 
-Beyond model selection, prompt phrasing, temperature, and random seeds, our design has five structural limitations:
+\paragraph{Social costs.}
+Listeners spend a fictional budget. The speaker leaves after the announcement and relationships end with each trial. Doubting a friend carries no interpersonal penalty, so a preference for social comfort remains untested. Future work could hold the fare fixed and vary whether a friend learns of a check and can respond.
 
-\paragraph{Absence of Social Cost for Doubt.}
-Listeners face no interpersonal penalty for doubting a friend or authority figure: the speaker leaves immediately, never replies, and relationships do not persist across rounds. Consequently, this setting isolates \emph{cost-gated verification} rather than testing whether agents sacrifice truth when social disagreement carries real relational cost.
+\paragraph{Scope.}
+Prompts supply friendships and reputations for one low-stakes exchange. Repeated encounters could let listeners learn a speaker's record. In the follow-up, the fare and its description varied together. Decoding settings differed across models, with one reply per prompt and fare. Repeated trials with matched settings and later calls could test whether the reversals in checking extend to support.
 
-\paragraph{Checking Cost and Framing.}
-In the main study, checking costs \$5 (12.5\% of the \$40 budget). The follow-up (Section~\ref{sec:followup_results}) shows that every model checks in $\ge 90.6\%$ of cases when free, checking falls with fare at model-specific rates, and attribute effects peak near each model's 50\% crossing. Main-study attribute effects are therefore specific to the \$5 fare. Moreover, the follow-up varies only first-hand checking, uses a single scenario with one answer per prompt, and changes the fare's comparison phrase across prices.
+\paragraph{Scoring reports.}
+We score uncertainty as 0.5 and exclude omissions from mean support. The judge and human raters sometimes disagreed on this distinction. All raters were authors, so familiarity with the study may have influenced how we classified ambiguous replies. Second-hand listeners omitted false claims more often than true ones (7.0\% vs.\ 0.4\%). Scoring omissions as 0 or 0.5 shifted the reported TD contrasts by at most 0.025 points (Table~\ref{tab:m3_imputation}). A separate recall task could test whether listeners remembered a claim they omitted.
 
-\paragraph{No Immediate Questioning and Linear Pipeline.}
-To prevent table contagion, the source departs immediately after announcing, removing follow-up questioning. Information then flows strictly linearly ($1 \to 6 \to 6$), omitting group discussion, overlapping ties, and community-wide rumor correction.
-
-\paragraph{Static Trait Labels.}
-Source attributes (\textit{Close Friend}, \textit{Mayor}, etc.) are static prompt descriptions rather than accumulated interaction history, so responses reflect pre-trained associations rather than lived trust.
-
-\paragraph{Downstream Non-Mentioning.}
-Because Scene~3 catch-up uses unforced dialogue, first-hand partners occasionally omit the concert ($4.1\%$ in Qwen Rumor pairs vs.\ $<0.1\%$ in DeepSeek), yielding \texttt{NOT\_MENTIONED} in Scene~5 without a Scene~4 check. While second-hand \texttt{NOT\_MENTIONED} ($7.0\%$ Rumor vs.\ $0.4\%$ Truth) mixes post-check omission with upstream non-transmission, pessimistic ($0.0$) and neutral ($0.5$) imputations confirm that both overall TD and all Table~\ref{tab:attribute_effects} contrasts survive virtually unchanged (Appendix Table~\ref{tab:m3_imputation}).
-
-\subsection{Conclusion}
+\section{Conclusion}
 \label{sec:conclusion}
 
-Across $4,992$ matched twin pairs ($119,808$ observations) in DeepSeek and Qwen at the \$5 fare, agents rarely endorse false rumors ($3.9\%$ Rumor stance) and maintain a large positive Truth Discount ($+0.723$ All-12), with errors driven by under-belief in true claims ($23.7\%$). Decomposing first-hand TD shows that source attributes act primarily on information acquisition ($P(\texttt{GO})$) rather than expressed stance conditional on evidence ($\text{TD}\mid\texttt{GO} = +0.969$, $\text{TD}\mid\texttt{SKIP} = +0.004$). Addressing RQ1 in DeepSeek and Qwen at \$5, reliability is the dominant driver of checking ($+34.9\text{ pp}$ first-hand) and TD ($+0.358$), while closeness increases checking ($+11.4\text{ pp}$) and TD ($+0.117$) without raising Rumor stance; wealth and authority have smaller effects and gender is null. Addressing RQ2, closeness acts primarily when reliability is poor ($\text{Closeness} \times \text{Reliability} = -0.183$ on first-hand TD). Across hops, Qwen ($92.8\%$) and DeepSeek ($48.4\%$) diverge in first-hand checking, Qwen free-rides strongly on partner checking ($57.5\% \to 23.8\%$), and both converge to nearly identical second-hand TD ($+0.765$ vs.\ $+0.761$). Finally, our seven-model follow-up shows that checking depends heavily on cost and model: every model checks in $\ge 90.6\%$ of cases when free, crosses 50\% between \$1--\$5 and \$15--\$35, and reverses the reliability sign in three default-setting models at \$5. Thus, cost-gated verification and selective relay filter rumors in DeepSeek and Qwen, but checking sensitivity to cost and source cues varies substantially across models and decoding regimes.
+We pair true and false claims from the same speaker to distinguish closer scrutiny from a general tendency to agree with friends. In DeepSeek and Qwen at \$5, friendship prompted more checks, especially for speakers with poor records, while support rose chiefly for true claims. Linking both partners' checks to their reports lets us measure how well an agent distinguishes true from false claims when only its partner pays to check.
