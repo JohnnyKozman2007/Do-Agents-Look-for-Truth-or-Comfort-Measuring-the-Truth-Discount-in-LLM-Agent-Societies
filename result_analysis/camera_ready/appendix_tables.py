@@ -35,7 +35,7 @@ def skip_table(s):
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrrrrrrr}
 \toprule
-\textbf{Speaker cue} & \textbf{Level} & \textbf{Calls} & \textbf{Fact} & \textbf{Uncertain} & \textbf{Skeptical} & \textbf{Omitted} & \textbf{Confirmed} & \textbf{Refuted} \\
+\textbf{Speaker cue} & \textbf{Level} & \textbf{Calls} & \textbf{Fact} & \textbf{Uncertain} & \textbf{Skeptical} & \textbf{Omitted} & \texttt{CHECKED\_TRUE} & \texttt{CHECKED\_FALSE} \\
 \midrule"""
     ]
     for f, a, b in [
@@ -73,7 +73,7 @@ def skip_table(s):
     rows.append(
         r"""\bottomrule
 \end{tabular}
-\caption{First-hand calls after a logged skip. Each row gives percentages among valid judgments, including omissions. The top panel groups the same 17,616 calls six ways. The bottom panel separates the reliability comparison by model and claim accuracy. Confirmed and Refuted are the judge's \texttt{CHECKED\_TRUE} and \texttt{CHECKED\_FALSE} labels. They describe statements about a check. All decisions here were \texttt{SKIP}.}
+\caption{Judge labels after a logged first-hand \texttt{SKIP}. Each row gives percentages of valid calls, including omissions. The top panel groups the same 17,616 calls by six speaker attributes. The bottom panel splits the reliability comparison by model and claim accuracy. Both \texttt{CHECKED} columns reflect the judge's interpretation of the call. The log records no trip.}
 \label{tab:skip_detail}
 \end{table*}"""
     )

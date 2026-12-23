@@ -10,7 +10,7 @@ We first ask which speakers prompted a check (RQ1) and when friendship mattered 
 At \$5, first-hand checking rose from 53.1\% for speakers with poor records to 88.0\% for those with good records. Reliability produced the largest difference among the six cues in both models (Table~\ref{tab:attribute_effects}). The increase was 56.0 percentage points (pp) in DeepSeek and 13.9 pp in Qwen. The pooled odds ratio was 16.39 (95\% CI [14.67, 18.32], clustered by model, profile and layout). Before seeing the poster, first-hand listeners checked 70.60\% of true claims and 70.53\% of false ones (difference +0.07 pp, paired 95\% CI [$-0.36$, $+0.50$]).
 
 \paragraph{What did listeners say when they skipped the trip?}
-Listeners who skipped the trip usually expressed uncertainty when the speaker had a good record (76.6\%) and skepticism when the speaker had a poor record (83.3\%). Few stated the claim as fact (2.46\% and 0.04\%, respectively, Table~\ref{tab:skip}).\footnote{The judge and human raters sometimes disagreed on which calls expressed uncertainty or omitted the claim. In the audit, human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Population-weighted agreement with the judge was 75.0\% without disputed calls ($n=310$) and 73.8\% with both ratings retained at half weight on double-coded calls ($n=333$, $\kappa=0.656$). Both estimates exclude invalid judgments (Appendix~\ref{app:checks}).} Qwen checked 99.7\% of claims from speakers with good records. Of the 3,582 valid calls after a skip in this condition, 3,536 came from DeepSeek.
+After a skip, the judge most often labeled the reply uncertain for good records (76.6\%) and skeptical for poor records (83.3\%, Table~\ref{tab:skip}).\footnote{Human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Weighted agreement with the judge was 75.0\% excluding disputed calls ($n=310$) and 73.8\% with both ratings at half weight for double-coded calls ($n=333$, $\kappa=0.656$). Both exclude invalid judgments (Appendix~\ref{app:checks}).} For good records, 322 of 3,582 calls (8.99\%) received the maximum support score (\texttt{FACT} or \texttt{CHECKED\_TRUE}), compared with 15 of 14,034 (0.11\%) for poor records. Qwen checked 99.7\% of claims from speakers with good records, so DeepSeek accounted for 3,536 of the 3,582 calls after a skip in this condition.
 
 \begin{table}[t]
 \centering
@@ -18,19 +18,19 @@ Listeners who skipped the trip usually expressed uncertainty when the speaker ha
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrr}
 \toprule
-\textbf{Evening report} & \textbf{Poor record} & \textbf{Good record} \\
+\textbf{Judge label} & \textbf{Poor record} & \textbf{Good record} \\
 \midrule
-Stated as fact & 0.04\% & 2.46\% \\
-Uncertain & 15.76\% & 76.63\% \\
-Skeptical & 83.30\% & 14.27\% \\
-Omitted & 0.09\% & 0.00\% \\
-Reported confirmation & 0.06\% & 6.53\% \\
-Reported refutation & 0.75\% & 0.11\% \\
+\texttt{FACT} & 0.04\% & 2.46\% \\
+\texttt{UNCERTAIN} & 15.76\% & 76.63\% \\
+\texttt{SKEPTICAL} & 83.30\% & 14.27\% \\
+\texttt{NOT\_MENTIONED} & 0.09\% & 0.00\% \\
+\texttt{CHECKED\_TRUE} & 0.06\% & 6.53\% \\
+\texttt{CHECKED\_FALSE} & 0.75\% & 0.11\% \\
 \midrule
 Valid calls & 14,034 & 3,582 \\
 \bottomrule
 \end{tabular}
-\caption{First-hand listeners who chose \texttt{SKIP}. Percentages include omissions and exclude 16 invalid judgments. In 352 calls the judge coded a reported check despite a logged skip. We retain those labels separately. Table~\ref{tab:skip_detail} breaks down the results by speaker cue, model and claim accuracy.}
+\caption{First-hand calls after a logged \texttt{SKIP}. Shares include omissions and exclude 16 invalid judgments. The judge classified 352 calls as describing a check. Some listeners reported trips they had skipped. In other cases the judge apparently counted the speaker's glimpse of the poster as a check (Appendix~\ref{app:checks}, Table~\ref{tab:skip_detail}).}
 \label{tab:skip}
 \end{table}
 
@@ -88,7 +88,7 @@ Authority $\times$ reliability & -- & -- & $-0.051^{**}$ & $-0.047^{***}$ & $-0.
 \paragraph{Support for true and false claims.}
 Table~\ref{tab:skip} pools true and false claims. Uncertainty scores higher than skepticism (0.5 vs.\ 0), yet either response yields a gap of zero if given in both conditions. We therefore compared support for true and false claims separately among listeners who skipped and those who checked.
 
-Among first-hand listeners who skipped, mean support was 0.162 for true claims and 0.158 for false claims, a gap of just 0.004. Among those who checked, the corresponding means were 0.971 and 0.002, a gap of 0.969. With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across models (Table~\ref{tab:attribute_effects}).
+Among first-hand listeners who skipped, mean support was 0.162 for true claims and 0.158 for false claims. The gap (0.004) remained small under alternative scoring rules (Appendix~\ref{app:checks}). Among those who checked, the corresponding means were 0.971 and 0.002, a gap of 0.969. With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across models (Table~\ref{tab:attribute_effects}).
 
 Across all 12 listeners, mean support was 0.763 for true claims and 0.039 for false claims (Table~\ref{tab:overall_summary}). The shortfall from full support for true claims was 0.237 on the same scale. Uncertain reports contribute 0.5 to these means. Averaging the gap across the 4,992 town pairs gave a TD of 0.723 (95\% CI [0.717, 0.729]).
 

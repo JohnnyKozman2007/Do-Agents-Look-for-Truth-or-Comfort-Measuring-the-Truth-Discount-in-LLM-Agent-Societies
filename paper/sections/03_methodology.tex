@@ -26,7 +26,7 @@ In Scene~5, all 12 listeners receive individual calls. Four scripted questions m
 
 \subsection{Checking and Support for Claims}
 \label{sec:measures}
-The checking rate is the fraction of checking prompts that elicit \texttt{GO}. For first-hand listeners who chose \texttt{SKIP}, we report the share of calls in each response category, including omissions. We distinguish claims of having checked from logged decisions.
+The checking rate is the fraction of checking prompts that elicit \texttt{GO}. We use logged decisions to identify who checked. For first-hand listeners who chose \texttt{SKIP}, we report the distribution of judge labels across valid calls, including omissions.
 
 Our blind judge, Gemini~3.7~Flash, applies the rubric in Appendix~\ref{app:judge_rubric} to each listener's final statement about the claim.\footnote{The judge configuration specifies DeepInfra as the provider and \texttt{google/gemini-3.7-flash} as the model ID.} Table~\ref{tab:hyperparams} in Appendix~\ref{app:protocol} lists the model settings. We score \texttt{FACT} and \texttt{CHECKED\_TRUE} as 1, \texttt{UNCERTAIN} as 0.5, and \texttt{SKEPTICAL} and \texttt{CHECKED\_FALSE} as 0. We exclude invalid judgments. We include \texttt{NOT\_MENTIONED} in response shares and exclude it from mean support. A mean of 0.5 can reflect uniform uncertainty or an even split between endorsement and rejection.
 
