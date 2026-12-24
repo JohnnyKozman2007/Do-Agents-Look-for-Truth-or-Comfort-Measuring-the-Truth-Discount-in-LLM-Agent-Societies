@@ -2,7 +2,7 @@
 
 [Read the camera-ready paper](main.pdf) · [Download the overview figure](figures/overview.pdf) · [Reproduce the additional analyses](../result_analysis/camera_ready/README.md)
 
-Edit [main.tex](main.tex), [sections/](sections/), [references.bib](references.bib) and the figure sources. The paper has seven pages of main text including the two figures and the Ethical Statement. References start on page 8. The full PDF includes the appendices.
+Edit [main.tex](main.tex), [sections/](sections/), [references.bib](references.bib) and the figure sources. The paper has seven pages of main text including the two figures and the Ethical Statement. References start on page 7. The full PDF includes the appendices.
 
 ## Build the paper
 
