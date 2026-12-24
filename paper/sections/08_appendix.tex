@@ -178,6 +178,31 @@ We kept the original labels for the main analysis. Recoding the 234 labels as \t
 
 We next varied all 352 scores independently over $[0,1]$, fixing other scores, valid mentions and the regression design. Each estimate is linear in the scores. We maximized it by assigning 1 to calls with positive weights and 0 to those with negative weights, reversing the assignments for the minimum. Mean first-hand TD ranged from 0.678 to 0.690. The reliability contrast ranged from 0.534 to 0.573 in DeepSeek and 0.157 to 0.165 in Qwen. The respective friendship-by-reliability interactions ranged from $-0.182$ to $-0.102$ and $-0.231$ to $-0.216$. These bounds concern point estimates and do not quantify sampling uncertainty.
 
+\paragraph{Non-checker stance.}
+We estimated the six-cue support model among first-hand listeners whose logged decision was \texttt{SKIP}, using valid mentions and the same 0--1 score. Table~\ref{tab:nonchecker_cluster} reports the adjusted differences with both pair-clustered and profile-and-layout-clustered CIs. The pattern matches the main-text table: in both models a good record is associated with higher support, and the other cue contrasts are small or uncertain, with closeness, authority and age distinguishable only in DeepSeek. Excluding the 352 calls that the judge labeled \texttt{CHECKED\_TRUE} or \texttt{CHECKED\_FALSE} after a logged skip, or recoding both labels to 0.5, attenuates the reliability contrast only slightly: from 0.386 [0.377, 0.395] to 0.351 [0.343, 0.359] or 0.352 [0.345, 0.360] in DeepSeek, and from 0.386 [0.284, 0.489] to 0.288 [0.206, 0.370] or 0.302 [0.229, 0.374] in Qwen.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{\textbf{DeepSeek}} & \multicolumn{3}{c}{\textbf{Qwen}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Contrast} & $\Delta$Support & Pair CI & Profile and layout CI & $\Delta$Support & Pair CI & Profile and layout CI \\
+\midrule
+Reliability & $0.386$ & $[0.377, 0.395]^{*}$ & $[0.377, 0.395]^{*}$ & $0.386$ & $[0.284, 0.489]^{*}$ & $[0.289, 0.484]^{*}$ \\
+Closeness & $0.038$ & $[0.032, 0.045]^{*}$ & $[0.032, 0.045]^{*}$ & $0.009$ & $[-0.013, 0.032]$ & $[-0.014, 0.033]$ \\
+Wealth & $-0.002$ & $[-0.008, 0.005]$ & $[-0.009, 0.005]$ & $0.004$ & $[-0.009, 0.017]$ & $[-0.010, 0.018]$ \\
+Authority & $0.017$ & $[0.011, 0.023]^{*}$ & $[0.010, 0.024]^{*}$ & $0.009$ & $[-0.004, 0.022]$ & $[-0.004, 0.023]$ \\
+Age & $-0.013$ & $[-0.020, -0.007]^{*}$ & $[-0.020, -0.007]^{*}$ & $0.010$ & $[-0.002, 0.023]$ & $[-0.002, 0.023]$ \\
+Gender & $0.003$ & $[-0.004, 0.009]$ & $[-0.004, 0.009]$ & $0.003$ & $[-0.009, 0.016]$ & $[-0.010, 0.016]$ \\
+\bottomrule
+\end{tabular}
+\caption{Support differences among first-hand non-checkers (0--1 scale) with pair-clustered and profile-and-layout-clustered pointwise 95\% CIs. A star denotes Holm-adjusted $p<0.05$ across the six cues within each model and clustering choice. Estimates are adjusted for the other five cues, claim accuracy and artist.}
+\label{tab:nonchecker_cluster}
+\end{table*}
+
 \paragraph{Repeated layouts.}
 We clustered the three pairs sharing a profile and layout within each model (Table~\ref{tab:cluster_sensitivity}). For each model and listener group, we regressed support on artist, claim accuracy, the six cues, four cue interactions and accuracy crossed with those ten terms. Contrasts weight cue levels and artists equally. The ten contrasts in the Holm correction include friendship by authority and three interactions with reliability.
 

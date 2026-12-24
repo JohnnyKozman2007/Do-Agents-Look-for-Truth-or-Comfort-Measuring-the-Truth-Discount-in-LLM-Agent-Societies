@@ -52,3 +52,13 @@ The [sensitivity script](skip_sensitivity.py) matches the audit sample to the li
 - `flagged_each_0_to_1` allows any score from 0 to 1 for each of the 352 calls. The mean first-hand TD across 4,992 pairs ranges from 0.678 to 0.690. The reliability contrasts remain positive and the friendship-by-reliability interactions remain negative in both models.
 
 The script computes a separate minimum and maximum for each point estimate. It fixes valid mentions, all other scores and the regression design. The skip-only gap pools mentions by truth condition. The paired TD gives each town pair equal weight. For model-specific contrasts, the regression weights come from the QR decomposition of the original design matrix. The script checks all 20 baseline contrasts against the published results. For each maximum it assigns the high score to positive weights and the low score to negative weights, reversing these choices for the minimum. These ranges describe changes under alternative scores. They provide neither confidence intervals nor new significance tests.
+
+## Formal checks for the first-hand primary outcomes
+
+The [formal-outcomes script](formal_outcomes.py) turns the descriptive checking and non-checker stance results into adjusted estimates with uncertainty. It uses only the saved listener-level labels and makes no model calls.
+
+```sh
+python result_analysis/camera_ready/formal_outcomes.py
+```
+
+It writes `reports/camera_ready/checking_effects.csv`, `nonchecker_stance.csv`, `checker_stance.csv`, `conditional_gaps.csv`, `nonchecker_sensitivity.csv` and `formal_outcomes.json`. The paired and profile-by-layout clustered estimates are both reported; Holm correction covers the six cue contrasts within each outcome, sample and clustering choice. The script asserts that its unadjusted checking contrasts match `checking.csv`. See the [formal outcomes report](../../reports/camera_ready/formal_outcomes_report.md) for the numbers and interpretation.
