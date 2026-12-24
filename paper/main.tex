@@ -14,10 +14,6 @@
 /TemplateVersion (2027.2)
 }
 
-% Make the repository URL clickable without loading hyperref (forbidden by the AAAI style).
-\newcommand{\linkedurl}[1]{%
-  \pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</S/URI/URI(#1)>>}\url{#1}\pdfendlink}
-
 % Section Numbering (AAAI supports 1 or 2; level 3 is not supported)
 \setcounter{secnumdepth}{2}
 
@@ -43,7 +39,7 @@ Johnny Kozman\textsuperscript{1}\equalcontrib, Arushi Waddepalli\textsuperscript
 
 % Public code and data repository
 \begin{links}
-    \par\textbf{Code \& Data} --- \linkedurl{https://github.com/JohnnyKozman2007/Do-Agents-Look-for-Truth-or-Comfort-Measuring-the-Truth-Discount-in-LLM-Agent-Societies}
+    \link{Code \& Data}{https://github.com/JohnnyKozman2007/Do-Agents-Look-for-Truth-or-Comfort-Measuring-the-Truth-Discount-in-LLM-Agent-Societies}
 \end{links}
 
 % 01. Introduction
