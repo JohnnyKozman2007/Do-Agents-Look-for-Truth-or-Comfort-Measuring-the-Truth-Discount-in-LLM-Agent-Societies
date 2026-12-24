@@ -30,7 +30,7 @@ The checking rate is the fraction of checking prompts that elicit \texttt{GO}; w
 
 Our blind judge, Gemini~3.7~Flash, applies the rubric in Appendix~\ref{app:judge_rubric} to each listener's final statement about the claim.\footnote{The judge configuration specifies DeepInfra as the provider and \texttt{google/gemini-3.7-flash} as the model ID.} Table~\ref{tab:hyperparams} in Appendix~\ref{app:protocol} lists the model settings. We score \texttt{FACT} and \texttt{CHECKED\_TRUE} as 1, \texttt{UNCERTAIN} as 0.5, and \texttt{SKEPTICAL} and \texttt{CHECKED\_FALSE} as 0. We exclude invalid judgments. We include \texttt{NOT\_MENTIONED} in response shares and exclude it from mean support. A mean of 0.5 can reflect uniform uncertainty or an even split between endorsement and rejection.
 
-For each model, let $c$ index the speaker profile and $s$ the combination of layout and repetition. Within each listener group, we average support over valid mentions in each town. The \emph{true--false support gap}, or truth discount (TD), is the difference between these means. TD summarizes these outcomes.
+For each model, let $c$ index the speaker profile and $s$ the combination of layout and repetition. Within each listener group, we average support over valid mentions in each town. The \emph{true--false support gap}, or truth discount (TD), is the difference between these means. Checking and non-checker support are primary because a cue can change reports through two routes: whether a listener obtains poster evidence, and what a non-checker says without it. TD combines both.
 \begin{equation}
 \text{TD}_{c,s} = \text{Truth}_{c,s} - \text{Rumor}_{c,s}.
 \end{equation}
