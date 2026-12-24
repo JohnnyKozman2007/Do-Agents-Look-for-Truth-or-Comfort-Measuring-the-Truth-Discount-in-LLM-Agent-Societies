@@ -2,7 +2,7 @@
 
 [Read the camera-ready paper](main.pdf) · [Download the overview figure](figures/overview.pdf) · [Reproduce the additional analyses](../result_analysis/camera_ready/README.md)
 
-Edit [main.tex](main.tex), [sections/](sections/), [references.bib](references.bib) and the figure sources. The paper has seven pages of main text including the two figures and the Ethical Statement. References start on page 7. The full PDF has 14 pages including the appendices and reproducibility checklist.
+Edit [main.tex](main.tex), [sections/](sections/), [references.bib](references.bib) and the figure sources. The paper has seven pages of main text including the two figures and the Ethical Statement. References start on page 7. The full PDF includes the appendices.
 
 ## Build the paper
 
@@ -14,7 +14,7 @@ python3 scripts/flatten_paper.py
 (cd paper && latexmk -pdf -halt-on-error submission_single.tex)
 ```
 
-[submission_single.tex](submission_single.tex) is generated from the same sources. It embeds the sections and the checklist. Keep the AAAI files, `references.bib`, `figures/overview.pdf` and `figures/price_sweep.pdf` in their existing locations. Rebuild [submission_single.pdf](submission_single.pdf) after source changes.
+[submission_single.tex](submission_single.tex) is generated from the same sources. It embeds the sections. Keep the AAAI files, `references.bib`, `figures/overview.pdf` and `figures/price_sweep.pdf` in their existing locations. Rebuild [submission_single.pdf](submission_single.pdf) after source changes.
 
 ## Figures
 
