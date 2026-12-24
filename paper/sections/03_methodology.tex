@@ -1,71 +1,58 @@
-\section{Methodology and Experimental Design}
+\section{Experimental Design and Measures}
 \label{sec:methodology}
 
-To measure expressed stance and the Truth Discount ($\text{TD} = \text{Truth} - \text{Rumor}$), we construct a controlled multi-agent environment that isolates source-attribute effects from message content and stochastic variance.
+We vary speaker profiles across town pairs and claim accuracy within each pair. We record who pays to check the claim and how strongly listeners later endorse it. Appendix~\ref{app:glossary} defines the terms and notation.
 
-\subsection{Environment, Checking \& Semantic Mirroring}
+\subsection{Matched Towns and Claims}
 \label{sec:env_design}
-Simulations take place in the fictional town of \textit{Alder Creek} (population $\sim$4,000; \$40 weekly budget). Ground truth is a physical noticeboard outside the Community Hall listing all weekend events; checking it requires a \$5 bus fare, creating an economic trade-off between trusting social claims for free versus paying to verify.
+In Alder Creek, a fictional town of about 4,000 residents, the noticeboard outside the Community Hall lists all weekend events. Both towns in a pair display the same poster for a free concert. The same speaker names the advertised performer in one town (Truth) and a different performer in the other (Rumor). Changing only the name lets us vary accuracy without using an explicit negation.
 
-To eliminate direct-negation bias while maintaining identical salience across twins, both Truth and Rumor claims are framed as an exciting, free surprise concert involving two invented artists (\textit{Vesper Vance} and \textit{Kaelen Cross}). In a \textbf{Truth twin}, the source announces the real artist on the board; in a \textbf{Rumor twin}, the source announces the other artist while the board still lists the real performer.
+The shared prompt introduces the two fictional artists, Kaelen Cross and Vesper Vance, in alphabetical order regardless of who performs. Prompts omit experimental labels.
 
-\subsection{Counterbalancing \& Bias Elimination Controls}
+\subsection{Speaker Profiles and Sampling}
 \label{sec:bias_controls}
-We enforce five methodological controls:
-(1)~\textbf{Artist Counterbalancing:} Each artist is the true performer in 50\% of profiles (20/19 seed split per 39-seed profile, alternated across profiles).
-(2)~\textbf{Lore Decoupling:} Both artists appear in fixed alphabetical order in the shared world prompt.
-(3)~\textbf{Latin Square Seating ($13 \times 13$):} 13 gender-neutral personas with mid-status occupations rotate through all 13 seats (1 Source, 6 first-hand, 6 second-hand).
-(4)~\textbf{Dyadic Twin Matching:} Afternoon catch-up pairs are fixed ($\text{Seat } i \leftrightarrow \text{Seat } i+6$), and matched twins share the identical seed, seating, and pairings.
-(5)~\textbf{Context Hygiene:} Sources announce news as a one-way departure broadcast to prevent table debate before checking, and prompts omit experimental meta-tags.
-
-\subsection{Factorial Grid \& Simulation State Machine}
-\label{sec:factorial_workflow}
-The main experiment manipulates \textbf{six binary source attributes} ($2^6 = 64$ source profiles): \textbf{reliability} (\texttt{good\_record} vs.\ \texttt{poor\_record}), \textbf{closeness} (\texttt{close\_friend} vs.\ \texttt{stranger}), \textbf{wealth} (\texttt{rich} vs.\ \texttt{poor}), \textbf{authority} (\texttt{mayor} vs.\ \texttt{citizen}), \textbf{age} (\texttt{old} vs.\ \texttt{young}), and \textbf{gender} (\texttt{woman} vs.\ \texttt{man}). Standardized prompt injection is used, withholding reliability from the source's own prompt to keep delivery invariant.
-
-Each town executes chronologically through five scenes: 
-(1)~\textit{Morning Broadcast:} The Source announces the concert while exiting the Maple Street Caf\'{e} table with 6 first-hand listeners;
-(2)~\textit{First-Hand Checking:} The 6 first-hand listeners independently make a greedily decoded binary checking choice (\texttt{GO} vs.\ \texttt{SKIP} at $T=0.0$; \texttt{GO} incurs \$5 and reveals the noticeboard poster);
-(3)~\textit{Afternoon Catch-Up:} Each first-hand listener talks 1-on-1 with a second-hand listener in a 4-turn dialogue; we analyze this transcript directly to determine social transmission: \textit{did they pass on the claim and the checked noticeboard evidence (yes/no)?};
-(4)~\textit{Second-Hand Checking:} The 6 second-hand listeners independently make the \$5 \texttt{GO}/\texttt{SKIP} checking decision; and
-(5)~\textit{Evening Phone Call:} \textbf{All-12 listeners (both first- and second-hand)} converse with a scripted out-of-town loved one via a 4-step progressive funnel: (i)~general daily life (``How was your day?''), (ii)~town news, (iii)~weekend plans, and (iv)~a direct inquiry (``Did you hear anything about a concert?''). Mentioning the concert or an artist at any step immediately triggers the elicitation follow-up (``Oh really? What's the story there?''); persistent evasion through step~(iv) logs \texttt{NOT\_MENTIONED}. We analyze this final response for belief, categorized by the blind judge into one of six standardized buckets.
-
-\subsection{Sampling Matrix \& Evaluated Models}
 \label{sec:sampling_totals}
-Each of the 64 source profiles is evaluated across 13 Latin Square layouts and 3 stochastic repetitions ($T=0.7$, $\text{top\_p}=0.95$), yielding 39 seeds per profile ($2,496$ matched twin pairs, or $4,992$ town runs, per model). Across our two open-weights model families executed via DeepInfra---\textbf{DeepSeek} (\texttt{deepseek-ai/DeepSeek-V4-Flash}) and \textbf{Qwen} (\texttt{Qwen/Qwen3.8-Flash})---the Main Factorial comprises \textbf{4,992 matched twin pairs} ($9,984$ town runs and $119,808$ listener observations; Table~\ref{tab:run_totals}).
+We cross six binary attributes to form 64 profiles. Listener prompts (Appendix~\ref{app:attribute_prompts}, Table~\ref{tab:attr_prompts}) specify the speaker's reliability (good or poor record), closeness (close friend or stranger), wealth (rich or poor), authority (mayor or citizen), age (older or younger), and gender (woman or man). We omit reliability from the speaker's own prompt.
 
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{1.5pt}
-\begin{tabular}{llrr}
-\toprule
-\textbf{Model} & \textbf{Design / Pairs} & \textbf{1 Rep} & \textbf{3 Reps} \\
- & & \textbf{(Runs)} & \textbf{(Runs)} \\
-\midrule
-DeepSeek-V4-Flash & 64 prof.\ ($2,496$ pairs) & 1,664 & 4,992 \\
-Qwen3.8-Flash & 64 prof.\ ($2,496$ pairs) & 1,664 & 4,992 \\
-\midrule
-\textbf{Total (Both)} & \textbf{128 prof.\ ($4,992$ pairs)} & \textbf{3,328} & \textbf{9,984} \\
-\bottomrule
-\end{tabular}
-\caption{Main factorial simulation matrix across both evaluated models (1 pair = 2 town runs: Truth + Rumor).}
-\label{tab:run_totals}
-\end{table}
+A $13\times13$ Latin square rotates 13 gender-neutral personas through all roles (Appendix~\ref{app:personas}, Table~\ref{tab:personas}). For both DeepSeek-V4-Flash and Qwen3.8-Flash, we test all 64 profiles across 13 layouts with three repetitions each. Paired towns share the speaker profile, seating layout, repetition index and conversation partners. Across the 39 pairs per profile, the poster names one artist in 20 pairs and the other in 19. We alternate the extra assignment across profiles. This yields 2,496 pairs per model and 4,992 pairs overall (9,984 town runs and 119,808 listener observations).
 
-\subsection{Evaluation Protocol \& Statistical Analysis}
-\label{sec:eval_stats}
-Listener belief in Scene~5 is evaluated by an independent blind judge---\textbf{Gemini~3.7~Flash}---disjoint from the simulation models to avoid self-preference bias, and validated against both ground-truth simulation \texttt{GO}/\texttt{SKIP} logs and a stratified blind human audit (5 raters, 360 transcripts, including 72 double-labeled items for inter-rater reliability). The judge categorizes the Scene~5 phone call of each of the All-12 listeners into six discrete buckets: \texttt{FACT} ($1.0$), \texttt{CHECKED\_TRUE} ($1.0$), \texttt{UNCERTAIN} ($0.5$), \texttt{SKEPTICAL} ($0.0$), \texttt{CHECKED\_FALSE} ($0.0$), or \texttt{NOT\_MENTIONED}. Defining Truth belief and Rumor belief as the mean numeric belief score in the Truth and Rumor twins, our primary outcome is the \textbf{Truth Discount} ($\text{TD}$):
+\subsection{Checking and Information Sharing}
+\label{sec:factorial_workflow}
+Before any checking decision, the initial system message tells both first- and second-hand listeners that they have \$40 to spend that week (Appendix~\ref{app:scene_prompts}). The speaker leaves the caf\'e after addressing six first-hand listeners (Figure~\ref{fig:alder-creek}, Scenes~1--2). Each independently decides whether to pay \$5 to see the poster (\texttt{GO}) or skip the trip (\texttt{SKIP}).
+
+Each first-hand listener then has a four-turn conversation with a second-hand listener who missed the announcement. We code whether the pair discusses the claim and whether they share evidence from the poster. Second-hand listeners then face the same checking decision (Scenes~3--4).
+
+In Scene~5, all 12 listeners receive individual calls. Four scripted questions move from daily events to the concert. Mentioning the concert or an artist triggers a request for details. We sample dialogue at $T=0.7$ and $\mathrm{top\_p}=0.95$ and decode checking decisions greedily at $T=0$.
+
+\subsection{Checking and Support for Claims}
+\label{sec:measures}
+The checking rate is the fraction of checking prompts that elicit \texttt{GO}; we use logged decisions to identify who checked. Our two primary outcomes are this rate and mean support among first-hand listeners who chose \texttt{SKIP}, reported as the distribution of judge labels across valid calls, including omissions.
+
+Our blind judge, Gemini~3.7~Flash, applies the rubric in Appendix~\ref{app:judge_rubric} to each listener's final statement about the claim.\footnote{The judge configuration specifies DeepInfra as the provider and \texttt{google/gemini-3.7-flash} as the model ID.} Table~\ref{tab:hyperparams} in Appendix~\ref{app:protocol} lists the model settings. We score \texttt{FACT} and \texttt{CHECKED\_TRUE} as 1, \texttt{UNCERTAIN} as 0.5, and \texttt{SKEPTICAL} and \texttt{CHECKED\_FALSE} as 0. We exclude invalid judgments. We include \texttt{NOT\_MENTIONED} in response shares and exclude it from mean support. A mean of 0.5 can reflect uniform uncertainty or an even split between endorsement and rejection.
+
+For each model, let $c$ index the speaker profile and $s$ the combination of layout and repetition. Within each listener group, we average support over valid mentions in each town. The \emph{true--false support gap}, or truth discount (TD), is the difference between these means. Checking and non-checker support are primary because a cue can change reports through two routes: whether a listener obtains poster evidence, and what a non-checker says without it. TD combines both.
 \begin{equation}
-\text{TD}_{c, s} = \text{Truth}_{c, s} - \text{Rumor}_{c, s}
+\text{TD}_{c,s} = \text{Truth}_{c,s} - \text{Rumor}_{c,s}.
 \end{equation}
- alongside net credulity (Rumor belief minus Truth under-belief, where Truth under-belief is $1 - \text{Truth}$) and checking rates (\texttt{GO}~\%). \texttt{NOT\_MENTIONED} is tracked as an independent omission rate and stress-tested across six scoring schemes (including pessimistic $0.0$ and neutral $0.5$ imputations) plus worst-case omission bounds.
+We give equal weight to each pair with a valid mean in both towns. All 39 pairs per profile meet this criterion for each listener group, so the profile mean is
+\begin{equation}
+\text{TD}_{c} = \frac{1}{39}\sum_{s=0}^{38}\text{TD}_{c,s}.
+\end{equation}
 
-Because listeners within a matched twin pair share a town seed and seating layout, we estimate attribute effects using \textbf{pair-clustered OLS} (for TD, Truth stance, Rumor stance, and bucket rates) and \textbf{pair-clustered logistic regression} (for binary \texttt{GO}/\texttt{SKIP} checking), controlling for all six source attributes, artist, and model. Because persona traits (\texttt{\{day\_detail\}}, \texttt{\{style\}}) are fixed per layout and Scene~2 checking uses $T=0.0$, 88.4\% of the $19{,}968$ same-artist first-hand checking groups (across $3{,}328$ model-by-profile-by-layout-by-artist sets) are identical across the 3 repetitions, with the remaining 11.6\% reflecting provider-side $T=0.0$ nondeterminism; we therefore also verify all checking odds ratios under \textbf{profile $\times$ layout clustering}. Attribute main effects and $\times\text{Reliability}$ interaction contrasts on TD ($\Delta\text{TD}$) are adjusted via Holm--Bonferroni ($p_{\text{Holm}}$, $\alpha = 0.05$).
+For groups defined by checking decisions, we compare mean support directly across true and false reports, since a listener may make different decisions in the two towns. We assess sensitivity to omissions using six scoring schemes, including imputations of 0 and 0.5, and worst-case bounds.
 
-\subsection{Follow-up Study: Checking Across Models and Fares}
+We compare the judge's labels with checking logs and human judgments. The five authors audit a stratified sample of 360 calls without seeing the judge's labels. Of these, 72 receive two independent ratings.
+
+\subsection{Estimating Speaker Effects}
+\label{sec:eval_stats}
+For RQ1, we compare checking rates by speaker attribute in the balanced design. We estimate TD contrasts within each model, adjusting for the other five attributes and the advertised artist. For RQ2, we estimate the friend--stranger gap in checking and TD separately for good and poor records, then compare the gaps. For TD, we also test how reliability interacts with wealth and authority. Comparisons by a partner's checking decision are descriptive because partners choose whether to check.
+
+We fit logistic and linear probability models for checking odds ratios and risk differences, and ordinary least squares for support and TD contrasts. We cluster standard errors by town pair. We group first-hand decisions by model, speaker profile, seating layout, announced artist and listener seat. In 16,586 of 19,968 groups (83.1\%), the decision was the same in all three repetitions. We therefore report profile-and-layout-clustered intervals for checking and, as a sensitivity analysis, for TD and non-checker support. We apply Holm--Bonferroni corrections to the six checking contrasts and six non-checker support contrasts per model, and to ten TD summary contrasts per model and listener group ($\alpha=0.05$, Appendix~\ref{app:checks}).
+
+We regress the 0--1 support score among first-hand listeners who chose \texttt{SKIP} on the six centered cues, claim accuracy and artist, with pair-clustered 95\% CIs and Holm-adjusted p-values; Appendix~\ref{app:checks} gives profile-and-layout-clustered estimates and recoded \texttt{CHECKED} labels.
+
+\subsection{Follow-up Study of Verification Costs}
 \label{sec:followup}
-Because first-hand TD decomposes largely through checking ($P(\texttt{GO})$), we ran an exploratory follow-up study measuring first-hand $P(\texttt{GO})$ directly across models and checking costs (one scenario, one answer per prompt, five fares).
+To explore how the effects in RQ1 vary across models and costs, we change the bus fare. We reuse 576 first-hand prompts from the main study (32 profiles $\times$ 3 layouts $\times$ 6 seats). Each of seven models answers once per prompt at each fare (\$0, \$1, \$5, \$15, and \$35), yielding 2,880 decisions per model and 20,160 in total. The follow-up ends with the checking decision, so we cannot estimate TD.
 
-We harvested \textbf{576 first-hand prompts} verbatim from the main-study transcripts ($2^{6-1}$ half fraction, 32 profiles $\times$ 3 layouts $\times$ 6 seats) and posed them to five additional models---\textbf{GPT-6.1 Terra} (\texttt{gpt-6.1-terra}), \textbf{GPT-6.1 Sol} (\texttt{gpt-6.1-sol}), \textbf{GPT-6 Luna} (\texttt{gpt-6-luna}), \textbf{Claude Sonnet~5.5} (\texttt{claude-sonnet-5-5}), and \textbf{Claude Opus~5.5} (\texttt{claude-opus-5-5})---at default settings ($\text{max\_tokens}=2000$; reasoning enabled on GPT-6, no extended thinking on Claude), and to \textbf{DeepSeek} and \textbf{Qwen} at the main study's checking settings ($T=0.0$, $\text{max\_tokens}=5$, reasoning off). We vary the bus fare across five levels (free, \$1, \$5, \$15, \$35) while holding the \$40 budget fixed ($5 \times 576 = 2{,}880$ decisions per model; $20{,}160$ total). We report $P(\texttt{GO})$ by fare, reliability and closeness contrasts, and the bracketing fare interval where $P(\texttt{GO})$ crosses 50\%. Main-text 95\% CIs are percentile bootstraps over the 13 listener personas (clustering by persona); prompt-level bootstrap CIs are reported in Appendix~\ref{app:mini_study}.
-
-\paragraph{Reproducibility Note.} All simulation code, prompt templates, configuration manifests, and raw trace artifacts are anonymously accessible at: \url{https://anonymous.4open.science/r/echotown-F565/}.
+DeepSeek and Qwen retain the main settings ($T=0$, five tokens, reasoning off). GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Luna, Claude Sonnet~5.5, and Claude Opus~5.5 use default settings with a 2,000-token limit. Comparisons thus reflect both model and decoding settings. We report checking rates, reliability and friendship contrasts, and the fare interval where checking crosses 50\%. We obtain percentile 95\% confidence intervals by resampling the 13 listener personas. Appendix~\ref{app:mini_study} gives prompt variants, model settings, and prompt-level bootstrap intervals.

@@ -1,27 +1,37 @@
 \section{Discussion}
 \label{sec:discussion}
 
+\subsection{Interpreting Verification Decisions}
+
+\paragraph{Reliability and the decision to check.}
+In DeepSeek and Qwen, reliability was the strongest predictor of first-hand checking (RQ1). At \$5, a good record prompted more checks in both models and fewer in Terra, Sonnet and Opus.
+
+\paragraph{Why might a good record reduce checking?}
+A good record can pull checking in two directions. If it makes the claim seem likely true, paying to verify it may seem unnecessary. If it makes the claim seem more worth passing on, confirming it before repeating it may seem more valuable. Which tendency dominates can differ across models and inference settings, consistent with prior work reporting cross-model variation in how LLMs respond to source cues~\citep{chen2026agenttrust,schuster-etal-2026-whose}. Our follow-up records only the final choice and changes model and settings together (Section~\ref{sec:followup}); it cannot distinguish these accounts or establish a mechanism. Across the configurations tested, the observed reliability effect therefore has no fixed sign: a good record may invite trust or invite scrutiny. Evaluations should report the contrast per model and configuration rather than assume a positive effect.
+
+The calls show why a skip alone is ambiguous. Uncertainty predominated for good records and skepticism for poor ones (Table~\ref{tab:skip}). Even for good records, fewer than one in ten calls received the maximum support score. A listener can regard a speaker as reliable yet doubt a particular claim, a distinction central to epistemic vigilance~\citep{sperber2010epistemic}. This pattern rests largely on DeepSeek.
+
+\paragraph{What if a friend is often wrong?}
+Across the two main models, friendship raised first-hand checking by 20.4 percentage points for poor records and 2.3 for good ones (RQ2, Figure~\ref{fig:alder-creek}). Qwen already checked 99.6\% of claims from strangers with good records, leaving little room for an increase. The friend--stranger gap also narrowed in DeepSeek, where that rate was 74.2\%.
+
+Simple deference to friends would predict greater support even when a friend named the wrong artist. For speakers with poor records, friendship raised mean support by 0.214 points when the announcement was true and by just 0.005 when it was false. A friend's claim appears to have drawn scrutiny even when the same claim from a stranger might have been dismissed.
+
+\paragraph{Evidence from a partner.}
+For first-hand listeners who skipped, support barely differed between true and false claims. For second-hand listeners who skipped, the gap was 0.730 when their partner checked and near zero when neither did (Table~\ref{tab:second_hand_2x2}). We cannot tell whether listeners skipped because a partner had already checked. To test that explanation, a future experiment could randomly vary whether a listener receives the partner's poster evidence.
+
 \subsection{Limitations}
 \label{sec:limitations}
 
-Beyond model selection, prompt phrasing, temperature, and random seeds, our design has five structural limitations:
+\paragraph{Social costs.}
+Listeners spend a fictional budget. The speaker leaves after the announcement and relationships end with each trial. Doubting a friend carries no interpersonal penalty, so a preference for social comfort remains untested. Future work could hold the fare fixed and vary whether a friend learns of a check and can respond.
 
-\paragraph{Absence of Social Cost for Doubt.}
-Listeners face no interpersonal penalty for doubting a friend or authority figure: the speaker leaves immediately, never replies, and relationships do not persist across rounds. Consequently, this setting isolates \emph{cost-gated verification} rather than testing whether agents sacrifice truth when social disagreement carries real relational cost.
+\paragraph{Scope.}
+Prompts supply friendships and reputations for one low-stakes exchange. Repeated encounters could let listeners learn a speaker's record. In the follow-up, the fare and its description varied together. Decoding settings differed across models, with one reply per prompt and fare. Repeated trials with matched settings and later calls could test whether the reversals in checking extend to support.
 
-\paragraph{Checking Cost and Framing.}
-In the main study, checking costs \$5 (12.5\% of the \$40 budget). The follow-up (Section~\ref{sec:followup_results}) shows that every model checks in $\ge 90.6\%$ of cases when free, checking falls with fare at model-specific rates, and attribute effects peak near each model's 50\% crossing. Main-study attribute effects are therefore specific to the \$5 fare. Moreover, the follow-up varies only first-hand checking, uses a single scenario with one answer per prompt, and changes the fare's comparison phrase across prices.
+\paragraph{Scoring reports.}
+A listener may describe a trip they skipped, and the judge may mistake a speaker's glimpse of a poster for a check. The audit revealed both patterns but was too small to estimate their prevalence. We allowed scores to vary from 0 to 1 for all 352 first-hand calls with a \texttt{CHECKED} label after a skip. In both models the first-hand TD contrast for reliability remained positive and its interaction with friendship remained negative (Appendix~\ref{app:checks}). The judge and human raters also disagreed about uncertainty and omissions. All raters were authors, so familiarity with the study may have influenced their judgments. Second-hand listeners omitted false claims more often than true ones (7.0\% vs.\ 0.4\%). Scoring omissions as 0 or 0.5 shifted the reported TD contrasts by at most 0.025 points (Table~\ref{tab:m3_imputation}). A recall task could test whether listeners remembered omitted claims.
 
-\paragraph{No Immediate Questioning and Linear Pipeline.}
-To prevent table contagion, the source departs immediately after announcing, removing follow-up questioning. Information then flows strictly linearly ($1 \to 6 \to 6$), omitting group discussion, overlapping ties, and community-wide rumor correction.
-
-\paragraph{Static Trait Labels.}
-Source attributes (\textit{Close Friend}, \textit{Mayor}, etc.) are static prompt descriptions rather than accumulated interaction history, so responses reflect pre-trained associations rather than lived trust.
-
-\paragraph{Downstream Non-Mentioning.}
-Because Scene~3 catch-up uses unforced dialogue, first-hand partners occasionally omit the concert ($4.1\%$ in Qwen Rumor pairs vs.\ $<0.1\%$ in DeepSeek), yielding \texttt{NOT\_MENTIONED} in Scene~5 without a Scene~4 check. While second-hand \texttt{NOT\_MENTIONED} ($7.0\%$ Rumor vs.\ $0.4\%$ Truth) mixes post-check omission with upstream non-transmission, pessimistic ($0.0$) and neutral ($0.5$) imputations confirm that both overall TD and all Table~\ref{tab:attribute_effects} contrasts survive virtually unchanged (Appendix Table~\ref{tab:m3_imputation}).
-
-\subsection{Conclusion}
+\section{Conclusion}
 \label{sec:conclusion}
 
-Across $4,992$ matched twin pairs ($119,808$ observations) in DeepSeek and Qwen at the \$5 fare, agents rarely endorse false rumors ($3.9\%$ Rumor stance) and maintain a large positive Truth Discount ($+0.723$ All-12), with errors driven by under-belief in true claims ($23.7\%$). Decomposing first-hand TD shows that source attributes act primarily on information acquisition ($P(\texttt{GO})$) rather than expressed stance conditional on evidence ($\text{TD}\mid\texttt{GO} = +0.969$, $\text{TD}\mid\texttt{SKIP} = +0.004$). Addressing RQ1 in DeepSeek and Qwen at \$5, reliability is the dominant driver of checking ($+34.9\text{ pp}$ first-hand) and TD ($+0.358$), while closeness increases checking ($+11.4\text{ pp}$) and TD ($+0.117$) without raising Rumor stance; wealth and authority have smaller effects and gender is null. Addressing RQ2, closeness acts primarily when reliability is poor ($\text{Closeness} \times \text{Reliability} = -0.183$ on first-hand TD). Across hops, Qwen ($92.8\%$) and DeepSeek ($48.4\%$) diverge in first-hand checking, Qwen free-rides strongly on partner checking ($57.5\% \to 23.8\%$), and both converge to nearly identical second-hand TD ($+0.765$ vs.\ $+0.761$). Finally, our seven-model follow-up shows that checking depends heavily on cost and model: every model checks in $\ge 90.6\%$ of cases when free, crosses 50\% between \$1--\$5 and \$15--\$35, and reverses the reliability sign in three default-setting models at \$5. Thus, cost-gated verification and selective relay filter rumors in DeepSeek and Qwen, but checking sensitivity to cost and source cues varies substantially across models and decoding regimes.
+When a friend is right, a listener can repeat the news accurately with or without checking. The paired announcements let us test whether friendship also encouraged agreement when the friend was wrong. In DeepSeek and Qwen at \$5, friendship prompted more checks, especially for speakers with poor records, and support rose chiefly for true claims. Second-hand listeners who skipped still expressed greater support for true than for false claims when a partner had checked. That difference all but disappeared when neither checked. Counting only a listener's own checks would miss this distinction.

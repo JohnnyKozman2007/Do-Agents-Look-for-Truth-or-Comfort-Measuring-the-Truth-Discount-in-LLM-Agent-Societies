@@ -1,0 +1,16 @@
+{
+  "source": "results/main-gemini-3.7-flash/listeners.csv",
+  "first_hand_rows": 59904,
+  "valid_first_hand_calls": 59791,
+  "valid_mentions_first_hand": 59598,
+  "first_hand_checkers_valid_mentions": 41994,
+  "first_hand_noncheckers_valid_mentions": 17604,
+  "invalid_first_hand_calls": 113,
+  "omitted_first_hand_valid_calls": 193,
+  "checking_model": "OLS linear probability model; y=GO; centered cue indicators (high - low); truth, artist, and Qwen fixed effect when pooled",
+  "stance_model": "OLS; y=belief (0, 0.5, 1); same covariates, restricted to valid mentions by logged decision",
+  "centering": "each cue is (high == 1) - 0.5, so coefficients equal high minus low differences",
+  "clusters": "both pair_id and model x cell_id x layout_id reported; Holm applied separately within each sample x cluster type x outcome",
+  "multiplicity": "Holm across the six trait contrasts within each sample x cluster_type x outcome",
+  "ci": "two-sided normal 95% using cluster-robust standard errors with finite-sample correction"
+}

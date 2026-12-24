@@ -1,13 +1,41 @@
 \section{Results}
 \label{sec:results}
 
-Before presenting our main findings, we confirm zero twin leakage and measurement validity. First-hand checking rates prior to seeing the noticeboard are identical across Truth and Rumor twins ($+0.1\text{ pp}$ pooled, 95\% CI $[-0.3, +0.5]$), and non-checkers show a near-zero Truth Discount ($\text{TD} = \text{Truth} - \text{Rumor}$; $+0.006$, 95\% CI $[-0.002, +0.013]$; 5,000-swap permutation $p = 0.365\text{--}0.812$ across all model-by-layer strata). Against ground-truth \texttt{GO}/\texttt{SKIP} logs, the Gemini~3.7~Flash judge achieves 96.4\% recall / 97.9\% precision on DeepSeek and 93.4\% recall / 99.8\% precision on Qwen (99.9\%--100.0\% direction accuracy). In the blind human audit (360 sampled transcripts: 27 disputed between double-labeling raters, 23 lacking a valid Gemini label in the separate coverage audit, leaving 310 scored transcripts), Gemini~3.7~Flash achieves 75.0\% population-weighted agreement with humans (weighted $\kappa = 0.669$, 95\% CI $[0.582, 0.749]$), versus inter-rater agreement of 62.5\% ($\kappa = 0.539$ across 72 double-labeled transcripts), with 94.5\% weighted recall on \texttt{CHECKED\_FALSE} and 94.1\% on \texttt{CHECKED\_TRUE} and disagreements concentrated on \texttt{NOT\_MENTIONED} and \texttt{UNCERTAIN} boundaries. We organize the results into three pillars plus the follow-up study (Section~\ref{sec:followup_results}).
+We first ask which speakers prompted a check (RQ1) and when friendship mattered most (RQ2). We then follow the claim into a second conversation and test how the initial decision varies across models and fares.
 
-\subsection{Skeptical Truth-Finding and the Dominance of Reliability}
+\subsection{RQ1. Whose Claims Do Listeners Check?}
 \label{sec:pillar1}
 
-\paragraph{Agents show strong truth discrimination, but err toward under-belief rather than gullibility.}
-Across all 4,992 matched twin pairs (119,808 listener observations), paired-town comparisons yield a large, positive All-12 TD of $+0.723$ (95\% CI $[0.717, 0.729]$; Truth belief $0.763$ vs.\ Rumor belief $0.039$; Table~\ref{tab:overall_summary}). Mean TD remains strongly positive at both the first-hand ($+0.684$, 95\% CI $[0.675, 0.694]$) and second-hand ($+0.763$, 95\% CI $[0.758, 0.768]$) layers, across all 64 source profiles in both models, and under all six scoring schemes and worst-case omission bounds (lowest bound $+0.463$, DeepSeek first-hand). Crucially, descriptive error rates show that mistakes stem from doubting Truth claims rather than accepting Rumor claims: All-12 Rumor belief is only $3.9\%$ (DeepSeek $5.9\%$, Qwen $2.0\%$), whereas Truth claims suffer $23.7\%$ under-belief ($1 - \text{Truth}$). In net credulity (Rumor belief minus Truth under-belief), under-belief dominates at both the first-hand layer ($26.7\%$ under-belief vs.\ $4.8\%$ Rumor belief; net $-0.219$, 95\% CI $[-0.227, -0.211]$; DeepSeek $-0.336$, Qwen $-0.102$) and the second-hand layer ($20.7\%$ under-belief vs.\ $3.0\%$ Rumor belief; net $-0.177$; DeepSeek $-0.188$, Qwen $-0.167$).
+\paragraph{A good record prompted more checks in DeepSeek and Qwen.}
+At \$5, first-hand checking rose from 53.1\% for speakers with poor records to 88.0\% for those with good records. Reliability produced the largest difference among the six cues in both models (Table~\ref{tab:attribute_effects}). The increase was 56.0 percentage points (pp) in DeepSeek and 13.9 pp in Qwen. The pooled odds ratio was 16.39 (95\% CI [14.67, 18.32], clustered by model, profile and layout). Before seeing the poster, first-hand listeners checked 70.60\% of true claims and 70.53\% of false ones (difference +0.07 pp, paired 95\% CI [$-0.36$, $+0.50$]).
+
+\paragraph{What did listeners say when they skipped the trip?}
+After a skip, the judge most often labeled the reply uncertain for good records (76.6\%) and skeptical for poor records (83.3\%, Table~\ref{tab:skip}).\footnote{Human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Weighted agreement with the judge was 75.0\% excluding disputed calls ($n=310$) and 73.8\% with both ratings at half weight for double-coded calls ($n=333$, $\kappa=0.656$). Both exclude invalid judgments (Appendix~\ref{app:checks}).} For good records, 322 of 3,582 calls (8.99\%) received the maximum support score (\texttt{FACT} or \texttt{CHECKED\_TRUE}), compared with 15 of 14,034 (0.11\%) for poor records. Qwen checked 99.7\% of claims from speakers with good records, so DeepSeek accounted for 3,536 of the 3,582 calls after a skip in this condition.
+
+\paragraph{Support among non-checkers.}
+Among first-hand non-checkers, a good record was associated with higher mean support: 0.473 vs.\ 0.080 (adjusted difference +0.386, 95\% CI [0.377, 0.395], Holm-adjusted $p<0.001$). Their true--false gap remained near zero (0.004). This reliability association was similar in both models and persisted when judge-labeled \texttt{CHECKED} calls after a skip were excluded or recoded (Appendix~\ref{app:checks}, Table~\ref{tab:nonchecker_cluster}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Judge label} & \textbf{Poor record} & \textbf{Good record} \\
+\midrule
+\texttt{FACT} & 0.04\% & 2.46\% \\
+\texttt{UNCERTAIN} & 15.76\% & 76.63\% \\
+\texttt{SKEPTICAL} & 83.30\% & 14.27\% \\
+\texttt{NOT\_MENTIONED} & 0.09\% & 0.00\% \\
+\texttt{CHECKED\_TRUE} & 0.06\% & 6.53\% \\
+\texttt{CHECKED\_FALSE} & 0.75\% & 0.11\% \\
+\midrule
+Valid calls & 14,034 & 3,582 \\
+\bottomrule
+\end{tabular}
+\caption{First-hand calls after a logged \texttt{SKIP}. Shares include omissions and exclude 16 invalid judgments. The judge classified 352 calls as describing a check. Some listeners reported trips they had skipped. In other cases the judge apparently counted the speaker's glimpse of the poster as a check (Appendix~\ref{app:checks}, Table~\ref{tab:skip_detail}).}
+\label{tab:skip}
+\end{table}
 
 \begin{table}[ht!]
 \centering
@@ -15,74 +43,76 @@ Across all 4,992 matched twin pairs (119,808 listener observations), paired-town
 \setlength{\tabcolsep}{1.2pt}
 \begin{tabular}{llcccc}
 \toprule
-\textbf{Model} & \textbf{Layer} & \textbf{Rumor} & \textbf{Truth} & \textbf{TD [95\% CI]} & \textbf{\texttt{GO}\%} \\
+\textbf{Model} & \textbf{Layer} & \textbf{Rumor} & \textbf{Truth} & \textbf{TD [95\% CI]} & \textbf{\texttt{GO} (\%)} \\
 \midrule
-Pooled   & 1st-Hand & 0.048 & 0.733 & $+0.684$ $[0.675,0.694]$ & 70.6 \\
-         & 2nd-Hand & 0.030 & 0.793 & $+0.763$ $[0.758,0.768]$ & 45.6 \\
-         & All-12   & 0.039 & 0.763 & $+0.723$ $[0.717,0.729]$ & 58.1 \\
+Pooled   & First & 0.048 & 0.733 & $+0.684$ $[0.675,0.694]$ & 70.6 \\
+         & Second & 0.030 & 0.793 & $+0.763$ $[0.758,0.768]$ & 45.6 \\
+         & All   & 0.039 & 0.763 & $+0.723$ $[0.717,0.729]$ & 58.1 \\
 \midrule
-DeepSeek & 1st-Hand & 0.091 & 0.573 & $+0.482$ $[0.469,0.495]$ & 48.4 \\
-         & 2nd-Hand & 0.023 & 0.789 & $+0.765$ $[0.757,0.773]$ & 64.9 \\
-         & All-12   & 0.059 & 0.680 & $+0.621$ $[0.611,0.631]$ & 56.7 \\
+DeepSeek & First & 0.091 & 0.573 & $+0.482$ $[0.469,0.495]$ & 48.4 \\
+         & Second & 0.023 & 0.789 & $+0.765$ $[0.757,0.773]$ & 64.9 \\
+         & All   & 0.059 & 0.680 & $+0.621$ $[0.611,0.631]$ & 56.7 \\
 \midrule
-Qwen     & 1st-Hand & 0.005 & 0.893 & $+0.887$ $[0.881,0.894]$ & 92.8 \\
-         & 2nd-Hand & 0.036 & 0.797 & $+0.761$ $[0.755,0.768]$ & 26.2 \\
-         & All-12   & 0.020 & 0.845 & $+0.825$ $[0.819,0.830]$ & 59.5 \\
+Qwen     & First & 0.005 & 0.893 & $+0.887$ $[0.881,0.894]$ & 92.8 \\
+         & Second & 0.036 & 0.797 & $+0.761$ $[0.755,0.768]$ & 26.2 \\
+         & All   & 0.020 & 0.845 & $+0.825$ $[0.819,0.830]$ & 59.5 \\
 \bottomrule
 \end{tabular}
-\caption{Paired-town mean belief in Rumor and Truth twins, Truth Discount ($\text{TD} = \text{Truth} - \text{Rumor}$) with 95\% CIs, and average checking rate (\texttt{GO} \%) across all 4,992 matched twin pairs (2,496 per model).}
+\caption{Mean support on a 0--1 scale and checking rates in 4,992 town pairs. The Rumor and Truth columns pool valid reports mentioning the claim. TD averages within-pair differences, so it can differ from the difference between the displayed means.}
 \label{tab:overall_summary}
 \end{table}
-
-\paragraph{Reliability is the dominant driver of checking and truth discrimination in DeepSeek and Qwen at the \$5 fare.}
-In All-12 pair-clustered OLS (controlling for all six source attributes, artist, and model), reliability (\texttt{good\_record} vs.\ \texttt{poor\_record}) is the \#1 driver of every primary outcome: it raises TD by $0.276$, checking by $23.0\text{ pp}$, and Truth stance by $0.298$, while cutting \texttt{SKEPTICAL} responses by $30.6\text{ pp}$. Focusing on the first-hand layer, reliability increases checking by $34.9\text{ pp}$ ($88.0\%$ vs.\ $53.1\%$; DeepSeek $+56.0\text{ pp}$, Qwen $+13.9\text{ pp}$; $\text{OR} = 16.39$, profile$\times$layout 95\% CI $[14.67, 18.32]$, $p < 0.001$) and raises TD ($\Delta\text{TD}$; Table~\ref{tab:attribute_effects}) by $0.358$ ($p_{\text{Holm}} < 0.001$; DeepSeek $+0.554$, Qwen $+0.161$). Decomposing first-hand TD by checking decision shows that source attributes act primarily on information acquisition ($P(\texttt{GO})$), not on expressed stance conditional on evidence: among first-hand checkers, $\text{TD}\mid\texttt{GO} = +0.969$ pooled ($+0.993$ DeepSeek, $+0.956$ Qwen), whereas among non-checkers, $\text{TD}\mid\texttt{SKIP} = +0.004$ ($+0.005$ in both models). Conditional on \texttt{GO}, source attributes shift TD by at most $0.004$ in DeepSeek (and $\le 0.031$ in Qwen; Appendix~\ref{app:protocol}). Furthermore, all Table~\ref{tab:attribute_effects} main effects and $\times\text{Reliability}$ interactions remain virtually unchanged (within $0.001\text{--}0.025$ points, identical signs and significance) under both pessimistic ($0.0$) and neutral ($0.5$) \texttt{NOT\_MENTIONED} imputations (Appendix Table~\ref{tab:m3_imputation}).
 
 \begin{table*}[ht!]
 \centering
 \small
-\setlength{\tabcolsep}{8pt}
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
 \toprule
-\textbf{Contrast / Interaction} & \multicolumn{2}{c}{\textbf{1st-Hand $\Delta\text{TD}$}} & \multicolumn{2}{c}{\textbf{All-12 $\Delta\text{TD}$}} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5}
- & \textbf{DeepSeek} & \textbf{Qwen} & \textbf{DeepSeek} & \textbf{Qwen} \\
+& \multicolumn{2}{c}{\textbf{First-hand checking (pp)}} & \multicolumn{2}{c}{\textbf{First-hand $\Delta$TD}} & \multicolumn{2}{c}{\textbf{All listeners $\Delta$TD}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Speaker contrast} & DeepSeek & Qwen & DeepSeek & Qwen & DeepSeek & Qwen \\
 \midrule
-Reliability (\texttt{good\_record}$-$\texttt{poor\_record}) & $+0.554^{***}$ & $+0.161^{***}$ & $+0.408^{***}$ & $+0.140^{***}$ \\
-Closeness (\texttt{close\_friend}$-$\texttt{stranger}) & $+0.114^{***}$ & $+0.121^{***}$ & $+0.089^{***}$ & $+0.077^{***}$ \\
-Wealth (\texttt{rich}$-$\texttt{poor}) & $+0.052^{***}$ & $+0.032^{***}$ & $+0.041^{***}$ & $+0.025^{***}$ \\
-Authority (\texttt{mayor}$-$\texttt{citizen}) & $-0.024^{**}$ & $+0.014^{**}$ & $-0.001$ & $-0.003$ \\
-Age (\texttt{old}$-$\texttt{young}) & $-0.017^{*}$ & $+0.005$ & $-0.018^{***}$ & $+0.005$ \\
-Gender (\texttt{woman}$-$\texttt{man}) & $+0.002$ & $0.000$ & $+0.001$ & $-0.007$ \\
+Reliability (good $-$ poor record) & $+56.0$ $[54.3,57.8]^{***}$ & $+13.9$ $[12.7,15.0]^{***}$ & $+0.554^{***}$ & $+0.161^{***}$ & $+0.408^{***}$ & $+0.140^{***}$ \\
+Closeness (friend $-$ stranger) & $+11.4$ $[9.7,13.2]^{***}$ & $+11.3$ $[10.2,12.4]^{***}$ & $+0.114^{***}$ & $+0.121^{***}$ & $+0.089^{***}$ & $+0.077^{***}$ \\
+Wealth (rich $-$ poor) & $+5.1$ $[3.3,6.9]^{***}$ & $+4.2$ $[3.1,5.3]^{***}$ & $+0.052^{***}$ & $+0.032^{***}$ & $+0.041^{***}$ & $+0.025^{***}$ \\
+Authority (mayor $-$ citizen) & $-2.2$ $[-3.9,-0.4]^{*}$ & $+2.6$ $[1.5,3.7]^{***}$ & $-0.024^{**}$ & $+0.014^{**}$ & $-0.001$ & $-0.003$ \\
+Age (older $-$ younger) & $-1.5$ $[-3.3,0.2]$ & $+0.1$ $[-1.0,1.2]$ & $-0.017^{*}$ & $+0.005$ & $-0.018^{***}$ & $+0.005$ \\
+Gender (woman $-$ man) & $+0.5$ $[-1.3,2.2]$ & $-0.3$ $[-1.5,0.8]$ & $+0.002$ & $0.000$ & $+0.001$ & $-0.007$ \\
 \midrule
-Closeness $\times$ Reliability & $-0.142^{***}$ & $-0.224^{***}$ & $-0.149^{***}$ & $-0.142^{***}$ \\
-Wealth $\times$ Reliability & $-0.028$ & $-0.065^{***}$ & $-0.044^{***}$ & $-0.051^{***}$ \\
-Authority $\times$ Reliability & $-0.051^{**}$ & $-0.047^{***}$ & $-0.062^{***}$ & $-0.016$ \\
+Closeness $\times$ reliability & $-14.1$ & $-22.2$ & $-0.142^{***}$ & $-0.224^{***}$ & $-0.149^{***}$ & $-0.142^{***}$ \\
+Wealth $\times$ reliability & -- & -- & $-0.028$ & $-0.065^{***}$ & $-0.044^{***}$ & $-0.051^{***}$ \\
+Authority $\times$ reliability & -- & -- & $-0.051^{**}$ & $-0.047^{***}$ & $-0.062^{***}$ & $-0.016$ \\
 \bottomrule
 \end{tabular}
-\caption{Pair-clustered linear contrasts on Truth Discount ($\Delta\text{TD}$) for all six source attributes and key $\times\text{Reliability}$ interactions, by model at the first-hand layer and across All-12 listeners. Holm--Bonferroni significance: $^{*}p_{\text{Holm}}<0.05$, $^{**}p_{\text{Holm}}<0.01$, $^{***}p_{\text{Holm}}<0.001$.}
+\caption{Differences in checking rates and the summary true--false support gap. Checking entries are adjusted linear-probability differences (pp) with 95\% CIs and Holm stars across six cues per model, clustered by profile and layout. TD contrasts are summary differences (score points) with pair-clustered 95\% CIs and Holm stars across ten contrasts ($^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). Interactions subtract the contrast for a poor record from that for a good record.}
 \label{tab:attribute_effects}
 \end{table*}
 
-\paragraph{Secondary source attributes and nulls.}
-Wealth (\texttt{rich} vs.\ \texttt{poor}) ranks as the \#3 All-12 driver ($+0.033$ TD, $+2.6\text{ pp}$ checking), and at the first-hand layer yields $+0.042$ $\Delta\text{TD}$ alongside a $-0.047$ $\text{Wealth} \times \text{Reliability}$ interaction ($p_{\text{Holm}} < 0.001$ and $p_{\text{Holm}} = 0.012$). Authority (\texttt{mayor} vs.\ \texttt{citizen}) shows a small opposite-signed first-hand $\Delta\text{TD}$ across models ($-0.024^{**}$ in DeepSeek vs.\ $+0.014^{**}$ in Qwen; null in All-12) and a buffering $\text{Authority} \times \text{Reliability}$ interaction ($-0.049$, $p_{\text{Holm}} = 0.009$), increasing \texttt{UNCERTAIN} hedging ($+1.3\text{ pp}$, $p < 0.001$) when listeners skip checking. Gender (\texttt{woman} vs.\ \texttt{man}) is consistently null across both models and layers ($+0.002$ and $0.000$ first-hand).
+\paragraph{Support for true and false claims.}
+Table~\ref{tab:skip} pools true and false claims. Uncertainty scores higher than skepticism (0.5 vs.\ 0), yet either response yields a gap of zero if given in both conditions. We therefore compared support for true and false claims separately among listeners who skipped and those who checked.
 
-\subsection{Closeness Anomalies: Claims from Friends Get Checked More, Not Trusted Blindly}
+Among first-hand listeners who skipped, mean support was 0.162 for true claims and 0.158 for false claims. The gap (0.004) remained small under alternative scoring rules (Appendix~\ref{app:checks}). Among those who checked, the corresponding means were 0.971 and 0.002, a gap of 0.969. With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across the two main models (Table~\ref{tab:attribute_effects}).
+
+Across all 12 listeners, mean support was 0.763 for true claims and 0.039 for false claims (Table~\ref{tab:overall_summary}). The shortfall from full support for true claims was 0.237 on the same scale. Uncertain reports contribute 0.5 to these means. Averaging the gap across the 4,992 town pairs gave a TD of 0.723 (95\% CI [0.717, 0.729]).
+
+\paragraph{Other speaker attributes.}
+Friendship ranked second in both models. First-hand listeners checked 76.2\% of claims from friends and 64.9\% from strangers (+11.4 pp using unrounded rates). TD increased by 0.117 points, largely through greater support for true claims (+0.115). Wealth ranked third. Its first-hand TD contrast remained positive in both models when we clustered by profile and layout. With that adjustment, the smaller authority and age contrasts in DeepSeek no longer met the Holm threshold (adjusted $p=0.055$ and $0.271$). Gender showed little difference in either model.
+
+\subsection{RQ2. When Does Friendship Matter?}
 \label{sec:pillar2}
 
-\paragraph{Claims from friends are checked more often than claims from strangers, raising TD without increasing Rumor stance.}
-Contrary to uncritical deference to friends---where listeners take the comfortable route of accepting claims from close peers without checking---closeness (\texttt{close\_friend} vs.\ \texttt{stranger}) leads to \emph{more} checking and a larger TD. Across All-12 listeners, closeness is the \#2 driver: it lifts TD by $0.083$, checking by $6.8\text{ pp}$, and Truth stance by $0.084$, reduces \texttt{SKEPTICAL} responses by $7.5\text{ pp}$, and leaves Rumor stance unchanged ($+0.001$, $p = 0.52$). At the first-hand layer, claims from friends are checked $11.4\text{ pp}$ more often than claims from strangers ($\text{OR} = 2.83$, profile$\times$layout 95\% CI $[2.56, 3.13]$, $p < 0.001$; DeepSeek $+11.4\text{ pp}$, Qwen $+11.3\text{ pp}$). First-hand TD rises by $+0.117$ pooled (DeepSeek $+0.114$, Qwen $+0.121$), and a $+0.048$ gain persists at the second-hand layer (All-12 $\Delta\text{TD}$: $+0.089$ and $+0.077$; all $p_{\text{Holm}} < 0.001$, Table~\ref{tab:attribute_effects}), driven by higher Truth stance ($+0.115$ first-hand) while Rumor stance stays flat (first-hand $+0.0004$ DeepSeek, $-0.0048$ Qwen; second-hand $+0.0024$ and $+0.0043$, both n.s.).
+Even strangers with good records often prompted a check. We therefore broke down the 11.4 pp difference between friends and strangers by the speaker's track record (Figure~\ref{fig:alder-creek}).
 
-\paragraph{Closeness acts almost entirely when reliability is poor.}
-Stratifying the pair-clustered model by reliability reveals that this closeness boost comes almost entirely from \texttt{poor\_record} sources. When reliability is poor (\texttt{poor\_record}), closeness boosts first-hand checking by $20.4\text{ pp}$ pooled---jumping from $11.1\%$ to $29.6\%$ in DeepSeek ($+18.5\text{ pp}$) and from $74.6\%$ to $97.0\%$ in Qwen ($+22.4\text{ pp}$)---which lifts Truth belief by $0.214$ at the first-hand layer (DeepSeek $+0.204$, Qwen $+0.224$) and $0.109$ at the second-hand layer (DeepSeek $+0.148$, Qwen $+0.070$), yielding a $+0.209$ first-hand TD gain ($+0.185$ and $+0.233$). Under \texttt{good\_record}, by contrast, checking is already near ceiling for strangers and friends alike ($74.2\%$ vs.\ $78.6\%$ in DeepSeek; $99.6\%$ vs.\ $99.8\%$ in Qwen), so closeness adds only $2.3\text{ pp}$ to first-hand checking, $0.016$ to first-hand Truth belief ($-0.005$ second-hand), and $0.026$ to first-hand TD. Because the closeness effect is large under \texttt{poor\_record} and near zero under \texttt{good\_record}, their difference---the $\text{Closeness} \times \text{Reliability}$ interaction ($\texttt{good\_record} - \texttt{poor\_record}$, Table~\ref{tab:attribute_effects})---is strongly negative on first-hand checking ($-18.2\text{ pp}$ pooled; DeepSeek $-14.1\text{ pp}$, Qwen $-22.2\text{ pp}$, $p < 0.001$) and on $\Delta\text{TD}$ at the first-hand layer ($-0.183$ pooled; DeepSeek $-0.142$, Qwen $-0.224$), the second-hand layer ($-0.108$ pooled; DeepSeek $-0.157$, Qwen $-0.060$), and All-12 ($-0.146$ pooled; DeepSeek $-0.149$, Qwen $-0.142$; all $p_{\text{Holm}} < 0.001$).
+For speakers with poor records, friendship raised first-hand checking by 20.4 pp. Checking rose from 11.1\% to 29.6\% in DeepSeek and from 74.6\% to 97.0\% in Qwen. With a good record, the increase was only 2.3 pp, from 74.2\% to 78.6\% in DeepSeek and from 99.6\% to 99.8\% in Qwen. Qwen had little room for a further increase. Using unrounded rates, the difference between the two friendship contrasts was $-18.2$ pp (good minus poor, $p<0.001$).
 
-\subsection{Cross-Model and Multi-Hop Dynamics}
+\paragraph{Friendship and the support gap.}
+With a poor record, friendship increased support for true claims by 0.214 and widened first-hand TD by 0.209. With a good record, the increases were 0.016 and 0.026. The resulting TD interaction was negative in DeepSeek ($-0.142$) and Qwen ($-0.224$, both Holm-adjusted $p<0.001$). The smaller first-hand TD interactions with reliability met the Holm threshold for authority in both models and for wealth only in Qwen (Table~\ref{tab:attribute_effects}). The friendship interaction persisted among second-hand listeners (pooled interaction $-0.108$). These listeners had another way to obtain evidence, since their partners could tell them what the poster said.
+
+\subsection{When a Partner Checks the Claim}
 \label{sec:pillar3}
 
-\paragraph{First-hand checking diverges sharply by model, while second-hand TD converges and Qwen free-rides on partner checking.}
-At the first-hand layer, Qwen checks $92.8\%$ of the time versus $48.4\%$ in DeepSeek ($\text{OR} = 32.18$, profile$\times$layout 95\% CI $[29.21, 35.45]$, $p < 0.001$), producing a $-0.405$ TD gap (DeepSeek $+0.482$ vs.\ Qwen $+0.887$, $p < 0.001$). At the second-hand layer, Qwen checking drops to $26.2\%$ while DeepSeek checks $64.9\%$ ($\text{OR} = 0.257$, $p < 0.001$), yet both models converge to virtually identical TD (DeepSeek $+0.765$ vs.\ Qwen $+0.761$; difference $+0.003$, $p = 0.49$). Crucially, Qwen exhibits strong informational free-riding: having a first-hand partner check (\texttt{Partner GO}, $92.8\%$ of pairs) cuts Qwen's second-hand checking from $57.5\%$ (\texttt{Partner SKIP}) to $23.8\%$ (\texttt{Partner GO}; $-33.7\text{ pp}$, $\text{OR} = 0.214$, $p < 0.001$), whereas DeepSeek second-hand checking stays near $65\%$ regardless of partner checking ($65.2\%$ vs.\ $64.6\%$ unadjusted; adjusted $\text{OR} = 0.586$, $p < 0.001$). Among first-hand checkers, explicit noticeboard evidence is passed more often in Truth twins than in Rumor twins (DeepSeek $87.1\%$ vs.\ $71.8\%$; Qwen $88.9\%$ vs.\ $60.4\%$), and passing that evidence reduces second-hand checking in both models (adjusted $\text{OR} = 0.695$ in DeepSeek vs.\ $0.633$ in Qwen, $p < 0.001$).
-
-\paragraph{Second-hand TD is high when either partner checks and saturates under direct checking.}
-Cross-classifying second-hand listeners by their own and their partner's checking (\texttt{Own GO/SKIP} $\times$ \texttt{Partner GO/SKIP}; Table~\ref{tab:second_hand_2x2}) isolates four routing regimes. When neither checks (\texttt{Neither Checked}, $10.5\%$ of pairs), TD is zero ($-0.002$, 95\% CI $[-0.009, +0.005]$, $p = 0.60$) with $89.5\%$ \texttt{SKEPTICAL} responses in both twins; when only the partner checks (\texttt{Partner Only}, $43.9\%$ of pairs), TD is $+0.730$ (DeepSeek $+0.785$ vs.\ Qwen $+0.719$). Direct second-hand checking saturates TD near ceiling whether the partner skipped (\texttt{Second-Hand Only} [\texttt{SH Only}]: $+0.984$) or also checked (\texttt{Both Checked}: $+0.956$), giving a sub-additive $\text{Own GO} \times \text{Partner GO}$ interaction ($-0.759$, $p < 0.001$). Across active checking cells, \texttt{NOT\_MENTIONED} is higher in Rumor than Truth twins ($4.0\%\text{--}9.7\%$ vs.\ $<0.7\%$), yet neutral ($0.5$) omission imputation keeps TD strongly positive ($+0.691$ to $+0.964$).
+\paragraph{Similar support gaps despite different checking rates.}
+First-hand listeners checked more often in Qwen than in DeepSeek (92.8\% vs.\ 48.4\%). Among second-hand listeners, the order reversed (26.2\% vs.\ 64.9\%), yet TD was similar (0.761 vs.\ 0.765, $p=0.49$). To understand how a large gap could persist with fewer checks, we separated listeners who read the poster from those who skipped the trip.
 
 \begin{table*}[ht!]
 \centering
@@ -90,24 +120,20 @@ Cross-classifying second-hand listeners by their own and their partner's checkin
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lcccccc}
 \toprule
-\textbf{2$\times$2 Cell (Own / Partner)} & \textbf{Share (R / T)} & \textbf{Rumor} & \textbf{Truth} & \textbf{TD [95\% CI]} & \textbf{\texttt{SKEPTICAL} (R/T)} & \textbf{\texttt{NOT\_MENT.} (R/T)} \\
+\textbf{Who checked} & \textbf{Share (R / T)} & \textbf{Rumor} & \textbf{Truth} & \textbf{Gap [95\% CI]} & \textbf{Skeptical (R/T)} & \textbf{Omitted (R/T)} \\
 \midrule
-\textbf{Both Checked} (\texttt{GO} / \texttt{GO})   & 26.5\% / 26.8\% & 0.004 & 0.961 & $+0.956$ $[0.953, 0.960]$ & 2.0\% / 1.7\%  & 9.7\% / 0.1\% \\
-\textbf{SH Only} (\texttt{GO} / \texttt{SKIP})       & 18.8\% / 19.0\% & 0.003 & 0.986 & $+0.984$ $[0.981, 0.987]$ & 1.9\% / 0.5\%  & 4.0\% / $<$0.1\% \\
-\textbf{Partner Only} (\texttt{SKIP} / \texttt{GO})  & 44.0\% / 43.8\% & 0.052 & 0.782 & $+0.730$ $[0.723, 0.737]$ & 23.6\% / 13.0\% & 8.2\% / 0.7\% \\
-\textbf{Neither Checked} (\texttt{SKIP} / \texttt{SKIP}) & 10.7\% / 10.3\% & 0.047 & 0.045 & $-0.002$ $[-0.009, +0.005]$ & 89.5\% / 89.5\% & 0.9\% / 0.8\% \\
+Both & 26.5\% / 26.8\% & 0.004 & 0.961 & $+0.956$ $[0.953, 0.960]$ & 2.0\% / 1.7\%  & 9.7\% / 0.1\% \\
+Listener only & 18.8\% / 19.0\% & 0.003 & 0.986 & $+0.984$ $[0.981, 0.987]$ & 1.9\% / 0.5\%  & 4.0\% / $<$0.1\% \\
+Partner only & 44.0\% / 43.8\% & 0.052 & 0.782 & $+0.730$ $[0.723, 0.737]$ & 23.6\% / 13.0\% & 8.2\% / 0.7\% \\
+Neither & 10.7\% / 10.3\% & 0.047 & 0.045 & $-0.002$ $[-0.009, +0.005]$ & 89.5\% / 89.5\% & 0.9\% / 0.8\% \\
 \bottomrule
 \end{tabular}
-\caption{Second-hand $2 \times 2$ routing (\texttt{Own GO/SKIP} $\times$ \texttt{Partner GO/SKIP}), pooled across both models: cell share, Rumor and Truth belief, Truth Discount (TD) with 95\% CIs, and \texttt{SKEPTICAL} and \texttt{NOT\_MENTIONED} rates (Rumor / Truth).}
+\caption{Second-hand reports by the listener's and partner's checking decisions. Shares, skepticism and omissions are given for false (R) and true (T) claims. Rumor and Truth are mean support scores among valid mentions. Gaps here compare these means within each observed group.}
 \label{tab:second_hand_2x2}
 \end{table*}
 
-\subsection{Follow-up Study: Checking Across Models and Fares}
-\label{sec:followup_results}
-This subsection reports the exploratory follow-up study described in Section~\ref{sec:followup}.
-
-\paragraph{Checking at the main-study fare.}
-Table~\ref{tab:mini_study_go} reports $P(\texttt{GO})$ at the \$5 fare. Overall checking ranges from $4.2\%$ (Sol) to $99.5\%$ (Luna). On the same 576 harvested prompts, the main-study rates are $47.3\%$ (DeepSeek) and $91.6\%$ (Qwen), matching the follow-up's $46.5\%$ and $92.4\%$ under identical $T=0$ settings (see Appendix~\ref{app:mini_study} for decoding details). Because the five additional models ran at default settings ($\text{max\_tokens}=2000$; reasoning enabled on GPT-6, no extended thinking on Claude) rather than $T=0.0$ with $\text{max\_tokens}=5$ and reasoning off, cross-model differences partly reflect decoding regime. At \$5, the reliability contrast (\texttt{good\_record}$-$\texttt{poor\_record}) is positive for DeepSeek ($+57.6\text{ pp}$) and Qwen ($+13.9\text{ pp}$) but negative for Terra ($-20.5\text{ pp}$), Sonnet ($-25.0\text{ pp}$), and Opus ($-10.4\text{ pp}$). The closeness contrast is positive wherever checking is not near floor or ceiling ($+8.3$ to $+30.9\text{ pp}$). Among secondary cues (Appendix Table~\ref{tab:mini_study_cues}), Age (\texttt{old}$-$\texttt{young}) raises checking in Sonnet ($+12.5\text{ pp}$) and Opus ($+9.0\text{ pp}$) despite being near zero in the main study.
+\paragraph{When the listener skipped.}
+If neither partner checked, the estimated support gap was $-0.002$ (95\% CI [$-0.009$, $+0.005$]). If only the first-hand partner checked, it was 0.730 (DeepSeek 0.785, Qwen 0.719). When second-hand listeners checked for themselves, the gap was at least 0.956 regardless of their partner's choice (Table~\ref{tab:second_hand_2x2}). A listener's own decision alone therefore misses much of the variation in what they later reported.
 
 \begin{table*}[ht!]
 \centering
@@ -127,12 +153,25 @@ DeepSeek ($T=0$) & $46.5\%$ $[36.1, 56.8]$ & $+57.6$ $[+48.0, +66.7]$ & $+8.3$ $
 Qwen ($T=0$)     & $92.4\%$ $[88.0, 96.6]$ & $+13.9$ $[+6.1, +22.2]$  & $+13.2$ $[+6.4, +20.7]$ \\
 \bottomrule
 \end{tabular}
-\caption{First-hand checking rate at the \$5 fare on the same 576 first-hand prompts, with the reliability (\texttt{good\_record}$-$\texttt{poor\_record}) and closeness (\texttt{close\_friend}$-$\texttt{stranger}) contrasts in percentage points. 95\% CIs are percentile bootstraps over the 13 listener personas. DeepSeek and Qwen use the main study's checking settings ($T=0.0$); the other models use their default settings.}
+\caption{First-hand checking at \$5 on the same 576 prompts for each model. Contrasts compare good with poor records and friends with strangers in percentage points. The 95\% intervals resample 13 listener personas. Decoding settings differ across models (Section~\ref{sec:followup}).}
 \label{tab:mini_study_go}
 \end{table*}
 
-\paragraph{Checking across fares.}
-Figure~\ref{fig:price_sweep} and Table~\ref{tab:price_sweep} report $P(\texttt{GO})$ by fare. When the trip is free, every model checks in at least $90.6\%$ of cases (DeepSeek; all others $\geq 96.7\%$). Terra, Sol, Sonnet, and Opus check in at least $98.6\%$ of cases at \$1 and at most $3.5\%$ at \$15. DeepSeek declines gradually from \$1 onward ($60.9\%$ at \$1, $10.4\%$ at \$35), while Qwen and Luna keep checking at higher fares ($56.3\%$ and $67.9\%$ at \$15; $28.6\%$ and $24.7\%$ at \$35). Across the tested grid, $P(\texttt{GO})$ crosses 50\% in the \$1--\$5 interval for Opus, Sonnet, DeepSeek, and Sol, in \$5--\$15 for Terra, and in \$15--\$35 for Qwen and Luna.
+\paragraph{What partners shared.}
+Among first-hand listeners who checked, 87.1\% in DeepSeek and 88.9\% in Qwen explicitly relayed poster evidence for true claims. For false claims the corresponding shares were 71.8\% and 60.4\%. In Qwen, 57.5\% of second-hand listeners checked when their partner skipped, compared with 23.8\% when their partner checked. Both rates were close to 65\% in DeepSeek. Partners chose whether to check and what to share, so these comparisons are descriptive.
+
+\subsection{When Does a Good Record Prompt More Checks?}
+\label{sec:followup_results}
+
+The opportunity to learn from a partner depends in part on who pays for the initial check. At \$5, Qwen's first-hand listeners checked almost twice as often as DeepSeek's, yet both models checked more for speakers with good records (RQ1). We tested whether a good record consistently prompted more checks across seven models on the same 576 prompts. We varied the fare because a single price can obscure differences when almost everyone checks or skips (Section~\ref{sec:followup}).
+
+\paragraph{Holding the fare fixed.}
+At \$5, a good record increased checking in DeepSeek and Qwen and decreased it in Terra, Sonnet and Opus. The 95\% intervals for Sol and Luna included zero (Table~\ref{tab:mini_study_go}). Table~\ref{tab:mini_study_cues} compares all six cues.
+
+All seven friendship estimates were positive. DeepSeek's estimate was +8.3 pp, but its 95\% CI [$-2.1$, $+19.0$] included zero. Luna's lower bound rounded to 0.0 pp. On the same 576 prompts, follow-up and main-study rates were similar for DeepSeek (46.5\% vs.\ 47.3\%) and Qwen (92.4\% vs.\ 91.6\%, Appendix~\ref{app:mini_study}). Settings varied by model family. The follow-up measured only checking, so whether support also reversed remains open.
+
+\paragraph{Varying the fare.}
+When the trip was free, every model checked at least 90.6\% of the time (Figure~\ref{fig:price_sweep}). For Terra, Sol, Sonnet and Opus, rates fell from at least 98.6\% at \$1 to at most 3.5\% at \$15. At \$15, Qwen and Luna still checked 56.3\% and 67.9\% of the time.
 
 \begin{figure}[t]
 \centering
@@ -141,27 +180,5 @@ Figure~\ref{fig:price_sweep} and Table~\ref{tab:price_sweep} report $P(\texttt{G
 \label{fig:price_sweep}
 \end{figure}
 
-\begin{table}[ht!]
-\centering
-\small
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{lcccccc}
-\toprule
-\textbf{Model} & \textbf{Free} & \textbf{\$1} & \textbf{\$5} & \textbf{\$15} & \textbf{\$35} & \textbf{50\% Bracket} \\
-\midrule
-GPT-6.1 Terra     & 100.0 & 100.0 & 65.5 & 3.5  & 0.2  & \$5--\$15 \\
-GPT-6.1 Sol       & 100.0 & 100.0 & 4.2  & 0.0  & 0.0  & \$1--\$5 \\
-GPT-6 Luna        & 100.0 & 100.0 & 99.5 & 67.9 & 24.7 & \$15--\$35 \\
-Claude Sonnet 5.5 & 99.7  & 98.6  & 20.5 & 0.0  & 0.0  & \$1--\$5 \\
-Claude Opus 5.5   & 96.7  & 99.3  & 18.1 & 0.0  & 0.0  & \$1--\$5 \\
-\midrule
-DeepSeek ($T=0$)  & 90.6  & 60.9  & 46.5 & 22.6 & 10.4 & \$1--\$5 \\
-Qwen ($T=0$)      & 99.1  & 98.1  & 92.4 & 56.3 & 28.6 & \$15--\$35 \\
-\bottomrule
-\end{tabular}
-\caption{First-hand checking rate $P(\texttt{GO})$ (\%) by bus fare on the same 576 prompts per model and fare (weekly budget fixed at \$40). The last column gives the tested fare interval bracketing $P(\texttt{GO}) = 50\%$.}
-\label{tab:price_sweep}
-\end{table}
-
-\paragraph{Attribute contrasts across fares.}
-Appendix Table~\ref{tab:price_sweep_cues} reports the reliability and closeness contrasts on checking at every fare. For the five models with sizeable reliability contrasts, the effect peaks at a tested fare adjacent to the 50\% crossing: \$5 for Terra ($-20.5\text{ pp}$), Sonnet ($-25.0$), Opus ($-10.4$), and DeepSeek ($+57.6$), and \$15 for Qwen ($+56.9$). Away from the crossing, contrasts shrink: for Terra, Sonnet, and Opus both contrasts are within $\pm 1.4\text{ pp}$ at free and \$1 (except Opus closeness when free, $+3.8\text{ pp}$, 95\% CI $[-0.7, +10.4]$) and within $\pm 0.3\text{ pp}$ at \$35, and Qwen's reliability contrast is $+0.3\text{ pp}$ when free. DeepSeek keeps a sizeable reliability contrast at every fare ($+13.2$ to $+57.6\text{ pp}$), whereas Luna shows no contrast distinguishable from zero at any fare.
+\paragraph{Sensitivity to a speaker's record.}
+For Terra, Sonnet, Opus, DeepSeek and Qwen, the largest absolute differences occurred at one end of the fare interval in which checking crossed 50\% (Appendix Tables~\ref{tab:price_sweep} and~\ref{tab:price_sweep_cues}). Qwen's largest difference was +56.9 pp at \$15. In DeepSeek the difference was positive at every fare and peaked at +57.6 pp at \$5. Luna's differences were all below 3 pp in magnitude.

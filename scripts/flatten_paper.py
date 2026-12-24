@@ -16,22 +16,20 @@ def flatten_latex(file_path: Path, base_dir: Path) -> str:
 
     def replace_input(match: re.Match) -> str:
         input_target = match.group(1).strip()
-        # If no extension, append .tex
-        if not input_target.endswith(".tex"):
-            target_path = base_dir / f"{input_target}.tex"
-        else:
-            target_path = base_dir / input_target
+        name = input_target if input_target.endswith(".tex") else f"{input_target}.tex"
+        # Like the main LaTeX build, resolve nested inputs from paper/ first.
+        target_path = base_dir / name
+        if not target_path.is_file():
+            target_path = file_path.parent / name
+        if not target_path.is_file():
+            raise FileNotFoundError(f"{file_path.name} includes missing file {name}")
 
-        if target_path.exists():
-            print(f"Embedding: {target_path}")
-            inner_content = flatten_latex(target_path, target_path.parent)
-            return f"% --- BEGIN INLINED {input_target} ---\n{inner_content}\n% --- END INLINED {input_target} ---"
-        else:
-            print(f"Warning: Could not find {target_path}, leaving intact.")
-            return match.group(0)
+        print(f"Embedding: {target_path}")
+        inner_content = flatten_latex(target_path, base_dir).rstrip("\n")
+        return f"% --- BEGIN INLINED {input_target} ---\n{inner_content}\n% --- END INLINED {input_target} ---"
 
-    # Match \input{...} that is not commented out
-    pattern = re.compile(r"^(?!\s*%\s*)\\input\{([^}]+)\}", re.MULTILINE)
+    # A figure can have an indented input inside its float.
+    pattern = re.compile(r"^[ \t]*\\input\{([^}]+)\}", re.MULTILINE)
     return pattern.sub(replace_input, content)
 
 

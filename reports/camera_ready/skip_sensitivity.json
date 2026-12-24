@@ -1,0 +1,655 @@
+{
+  "listener_blob": "27de06ac135b46d58920f6920387d99e6e76de7e",
+  "total": 119808,
+  "first": 59904,
+  "skipped": 17632,
+  "invalid": 16,
+  "valid": 17616,
+  "flagged": 352,
+  "overlaps_with_separate_bakeoff": 0,
+  "by_record": {
+    "poor_record": {
+      "valid": 14034,
+      "mentioned": 14022,
+      "mean_support": 0.07994579945799458,
+      "counts": {
+        "FACT": 6,
+        "CHECKED_TRUE": 9,
+        "UNCERTAIN": 2212,
+        "SKEPTICAL": 11690,
+        "CHECKED_FALSE": 105,
+        "NOT_MENTIONED": 12
+      },
+      "percent": {
+        "FACT": 0.04275331338178709,
+        "CHECKED_TRUE": 0.06412997007268063,
+        "UNCERTAIN": 15.76172153341884,
+        "SKEPTICAL": 83.29770557218184,
+        "CHECKED_FALSE": 0.748182984181274,
+        "NOT_MENTIONED": 0.08550662676357418
+      },
+      "score_one": 15,
+      "score_one_pct": 0.10688328345446772,
+      "logged_go_pct": 53.09161324786325
+    },
+    "good_record": {
+      "valid": 3582,
+      "mentioned": 3582,
+      "mean_support": 0.4730597431602457,
+      "counts": {
+        "FACT": 88,
+        "CHECKED_TRUE": 234,
+        "UNCERTAIN": 2745,
+        "SKEPTICAL": 511,
+        "CHECKED_FALSE": 4,
+        "NOT_MENTIONED": 0
+      },
+      "percent": {
+        "FACT": 2.4567280848687885,
+        "CHECKED_TRUE": 6.532663316582915,
+        "UNCERTAIN": 76.63316582914572,
+        "SKEPTICAL": 14.265773310999442,
+        "CHECKED_FALSE": 0.11166945840312674,
+        "NOT_MENTIONED": 0.0
+      },
+      "score_one": 322,
+      "score_one_pct": 8.989391401451703,
+      "logged_go_pct": 88.04086538461539
+    }
+  },
+  "by_truth": {
+    "0": {
+      "valid": 8819,
+      "mentioned": 8812,
+      "mean_support": 0.15773944620971403,
+      "counts": {
+        "FACT": 45,
+        "CHECKED_TRUE": 113,
+        "UNCERTAIN": 2464,
+        "SKEPTICAL": 6137,
+        "CHECKED_FALSE": 53,
+        "NOT_MENTIONED": 7
+      },
+      "percent": {
+        "FACT": 0.5102619344596893,
+        "CHECKED_TRUE": 1.2813244131987753,
+        "UNCERTAIN": 27.939675700192765,
+        "SKEPTICAL": 69.58838870620252,
+        "CHECKED_FALSE": 0.600975167252523,
+        "NOT_MENTIONED": 0.07937407869372945
+      },
+      "score_one": 158,
+      "score_one_pct": 1.7915863476584646
+    },
+    "1": {
+      "valid": 8797,
+      "mentioned": 8792,
+      "mean_support": 0.16213603275705188,
+      "counts": {
+        "FACT": 49,
+        "CHECKED_TRUE": 130,
+        "UNCERTAIN": 2493,
+        "SKEPTICAL": 6064,
+        "CHECKED_FALSE": 56,
+        "NOT_MENTIONED": 5
+      },
+      "percent": {
+        "FACT": 0.5570080709332728,
+        "CHECKED_TRUE": 1.4777765147209276,
+        "UNCERTAIN": 28.33920654768671,
+        "SKEPTICAL": 68.93259065590543,
+        "CHECKED_FALSE": 0.6365806524951688,
+        "NOT_MENTIONED": 0.05683755825849721
+      },
+      "score_one": 179,
+      "score_one_pct": 2.0347845856542004
+    }
+  },
+  "checked_table_cells": {
+    "table_1": 14,
+    "table_10": 140
+  },
+  "audit_of_flagged_calls": [
+    {
+      "group": [
+        "good_record",
+        "CHECKED_TRUE",
+        "all"
+      ],
+      "population": 234,
+      "truth_counts": {
+        "0": 110,
+        "1": 124
+      },
+      "audited_calls": 8,
+      "audited_truth": {
+        "0": 8
+      },
+      "ratings": 8,
+      "human_labels": {
+        "CHECKED_TRUE": 3,
+        "FACT": 3,
+        "UNCERTAIN": 2
+      }
+    },
+    {
+      "group": [
+        "good_record",
+        "CHECKED_TRUE",
+        "deepseek_v4_flash"
+      ],
+      "population": 227,
+      "truth_counts": {
+        "0": 107,
+        "1": 120
+      },
+      "audited_calls": 5,
+      "audited_truth": {
+        "0": 5
+      },
+      "ratings": 5,
+      "human_labels": {
+        "CHECKED_TRUE": 1,
+        "FACT": 3,
+        "UNCERTAIN": 1
+      }
+    },
+    {
+      "group": [
+        "good_record",
+        "CHECKED_TRUE",
+        "qwen_3_8_flash"
+      ],
+      "population": 7,
+      "truth_counts": {
+        "1": 4,
+        "0": 3
+      },
+      "audited_calls": 3,
+      "audited_truth": {
+        "0": 3
+      },
+      "ratings": 3,
+      "human_labels": {
+        "CHECKED_TRUE": 2,
+        "UNCERTAIN": 1
+      }
+    },
+    {
+      "group": [
+        "good_record",
+        "CHECKED_FALSE",
+        "all"
+      ],
+      "population": 4,
+      "truth_counts": {
+        "1": 2,
+        "0": 2
+      },
+      "audited_calls": 1,
+      "audited_truth": {
+        "1": 1
+      },
+      "ratings": 1,
+      "human_labels": {
+        "UNCERTAIN": 1
+      }
+    },
+    {
+      "group": [
+        "good_record",
+        "CHECKED_FALSE",
+        "deepseek_v4_flash"
+      ],
+      "population": 4,
+      "truth_counts": {
+        "1": 2,
+        "0": 2
+      },
+      "audited_calls": 1,
+      "audited_truth": {
+        "1": 1
+      },
+      "ratings": 1,
+      "human_labels": {
+        "UNCERTAIN": 1
+      }
+    },
+    {
+      "group": [
+        "poor_record",
+        "CHECKED_TRUE",
+        "all"
+      ],
+      "population": 9,
+      "truth_counts": {
+        "1": 6,
+        "0": 3
+      },
+      "audited_calls": 1,
+      "audited_truth": {
+        "0": 1
+      },
+      "ratings": 1,
+      "human_labels": {
+        "UNCERTAIN": 1
+      }
+    },
+    {
+      "group": [
+        "poor_record",
+        "CHECKED_TRUE",
+        "deepseek_v4_flash"
+      ],
+      "population": 5,
+      "truth_counts": {
+        "1": 3,
+        "0": 2
+      },
+      "audited_calls": 0,
+      "audited_truth": {},
+      "ratings": 0,
+      "human_labels": {}
+    },
+    {
+      "group": [
+        "poor_record",
+        "CHECKED_TRUE",
+        "qwen_3_8_flash"
+      ],
+      "population": 4,
+      "truth_counts": {
+        "0": 1,
+        "1": 3
+      },
+      "audited_calls": 1,
+      "audited_truth": {
+        "0": 1
+      },
+      "ratings": 1,
+      "human_labels": {
+        "UNCERTAIN": 1
+      }
+    },
+    {
+      "group": [
+        "poor_record",
+        "CHECKED_FALSE",
+        "all"
+      ],
+      "population": 105,
+      "truth_counts": {
+        "0": 51,
+        "1": 54
+      },
+      "audited_calls": 13,
+      "audited_truth": {
+        "0": 6,
+        "1": 7
+      },
+      "ratings": 17,
+      "human_labels": {
+        "CHECKED_FALSE": 13,
+        "SKEPTICAL": 4
+      }
+    },
+    {
+      "group": [
+        "poor_record",
+        "CHECKED_FALSE",
+        "deepseek_v4_flash"
+      ],
+      "population": 60,
+      "truth_counts": {
+        "0": 31,
+        "1": 29
+      },
+      "audited_calls": 5,
+      "audited_truth": {
+        "0": 3,
+        "1": 2
+      },
+      "ratings": 8,
+      "human_labels": {
+        "CHECKED_FALSE": 7,
+        "SKEPTICAL": 1
+      }
+    },
+    {
+      "group": [
+        "poor_record",
+        "CHECKED_FALSE",
+        "qwen_3_8_flash"
+      ],
+      "population": 45,
+      "truth_counts": {
+        "0": 20,
+        "1": 25
+      },
+      "audited_calls": 8,
+      "audited_truth": {
+        "1": 5,
+        "0": 3
+      },
+      "ratings": 9,
+      "human_labels": {
+        "CHECKED_FALSE": 6,
+        "SKEPTICAL": 3
+      }
+    }
+  ],
+  "skipper_true_minus_false": {
+    "original": 0.004396586547337838,
+    "n_focus": 234,
+    "n_flagged": 352,
+    "focus_all_uncertain": 0.0035862100940193633,
+    "focus_each_fact_or_uncertain": [
+      -0.002655278784782272,
+      0.010638075426139471
+    ],
+    "flagged_each_0_to_1": [
+      -0.01640410834427534,
+      0.0235894359044681
+    ]
+  },
+  "first_hand_paired_td": {
+    "original": 0.6844517895299144,
+    "n_focus": 234,
+    "n_flagged": 352,
+    "focus_all_uncertain": 0.6842364449786323,
+    "focus_each_fact_or_uncertain": [
+      0.6823717948717947,
+      0.6863164396367519
+    ],
+    "flagged_each_0_to_1": [
+      0.678308627136752,
+      0.690150908119658
+    ]
+  },
+  "first_hand_td_contrasts": {
+    "deepseek_v4_flash": {
+      "reliability": {
+        "original": 0.5541373951706958,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": 0.5533352490698712,
+        "focus_each_fact_or_uncertain": [
+          0.5460862973353848,
+          0.5613863469051822
+        ],
+        "flagged_each_0_to_1": [
+          0.5336147799465787,
+          0.5734617766794073
+        ]
+      },
+      "closeness": {
+        "original": 0.11401594900836708,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": 0.1139317556062615,
+        "focus_each_fact_or_uncertain": [
+          0.10632397050120927,
+          0.1216237341134193
+        ],
+        "flagged_each_0_to_1": [
+          0.09407953105217653,
+          0.13392674418299377
+        ]
+      },
+      "wealth": {
+        "original": 0.05162777212290781,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": 0.05222483818081107,
+        "focus_each_fact_or_uncertain": [
+          0.04427692595622864,
+          0.05957568434749024
+        ],
+        "flagged_each_0_to_1": [
+          0.03250406922658889,
+          0.07234886483639978
+        ]
+      },
+      "authority": {
+        "original": -0.024249869711301983,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": -0.024994403366208767,
+        "focus_each_fact_or_uncertain": [
+          -0.03227032327349206,
+          -0.016973949804018694
+        ],
+        "flagged_each_0_to_1": [
+          -0.045650811834635256,
+          -0.005810919001020525
+        ]
+      },
+      "age": {
+        "original": -0.017426893502084408,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": -0.017906831268189913,
+        "focus_each_fact_or_uncertain": [
+          -0.025294443038042284,
+          -0.010039281732232034
+        ],
+        "flagged_each_0_to_1": [
+          -0.0378709338936,
+          0.0019146842893283979
+        ]
+      },
+      "gender": {
+        "original": 0.0015142511830054245,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": 0.001975214863127967,
+        "focus_each_fact_or_uncertain": [
+          -0.005882318399728036,
+          0.009371784445861427
+        ],
+        "flagged_each_0_to_1": [
+          -0.017983111720812593,
+          0.02179692947433439
+        ]
+      },
+      "closeness_by_reliability": {
+        "original": -0.14220732932604002,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": -0.1423719732328005,
+        "focus_each_fact_or_uncertain": [
+          -0.15758928704324446,
+          -0.12699001551559608
+        ],
+        "flagged_each_0_to_1": [
+          -0.18181749431187108,
+          -0.10212427314734118
+        ]
+      },
+      "authority_by_reliability": {
+        "original": -0.050867996835119555,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": -0.05235726778131498,
+        "focus_each_fact_or_uncertain": [
+          -0.06690719985696854,
+          -0.036318064759466
+        ],
+        "flagged_each_0_to_1": [
+          -0.09125607538049949,
+          -0.011587818846171646
+        ]
+      },
+      "wealth_by_reliability": {
+        "original": -0.028359889177615023,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": -0.027159995034034445,
+        "focus_each_fact_or_uncertain": [
+          -0.04305837369094544,
+          -0.012461510520704034
+        ],
+        "flagged_each_0_to_1": [
+          -0.06686916123503404,
+          0.012822397019040161
+        ]
+      },
+      "closeness_by_authority": {
+        "original": -0.02344648276646459,
+        "n_focus": 227,
+        "n_flagged": 296,
+        "focus_all_uncertain": -0.02390195975034163,
+        "focus_each_fact_or_uncertain": [
+          -0.03892671048699349,
+          -0.008421732029812733
+        ],
+        "flagged_each_0_to_1": [
+          -0.06301268298694256,
+          0.016546810536001003
+        ]
+      }
+    },
+    "qwen_3_8_flash": {
+      "reliability": {
+        "original": 0.16141175531384236,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": 0.16134527802418613,
+        "focus_each_fact_or_uncertain": [
+          0.1611440096265552,
+          0.1616130237114733
+        ],
+        "flagged_each_0_to_1": [
+          0.157395916024339,
+          0.16490170220620848
+        ]
+      },
+      "closeness": {
+        "original": 0.12067889737291268,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": 0.12088035413652647,
+        "focus_each_fact_or_uncertain": [
+          0.12054503797314084,
+          0.1210142135362983
+        ],
+        "flagged_each_0_to_1": [
+          0.11706639841152477,
+          0.12457194407894662
+        ]
+      },
+      "wealth": {
+        "original": 0.03221492179027376,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": 0.032282013370963,
+        "focus_each_fact_or_uncertain": [
+          0.0320138852200324,
+          0.032483049941204364
+        ],
+        "flagged_each_0_to_1": [
+          0.028464083569588197,
+          0.035969279488904285
+        ]
+      },
+      "authority": {
+        "original": 0.014387248329306341,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": 0.014721789699586488,
+        "focus_each_fact_or_uncertain": [
+          0.014320024852023893,
+          0.014789013176868938
+        ],
+        "flagged_each_0_to_1": [
+          0.01117471682456767,
+          0.01867747068333284
+        ]
+      },
+      "age": {
+        "original": 0.005286285280499785,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": 0.005487940235492507,
+        "focus_each_fact_or_uncertain": [
+          0.005152398495872776,
+          0.005621827020119516
+        ],
+        "flagged_each_0_to_1": [
+          0.0016730208814074846,
+          0.00917610224506457
+        ]
+      },
+      "gender": {
+        "original": 0.00046198695047601837,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": 0.0005293025387559614,
+        "focus_each_fact_or_uncertain": [
+          0.000260904114899354,
+          0.0007303853743326258
+        ],
+        "flagged_each_0_to_1": [
+          -0.003827141032258105,
+          0.003677029986945598
+        ]
+      },
+      "closeness_by_reliability": {
+        "original": -0.22365257408632888,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": -0.2232495249539946,
+        "focus_each_fact_or_uncertain": [
+          -0.2239201543560604,
+          -0.2229819446842631
+        ],
+        "flagged_each_0_to_1": [
+          -0.23062944686711567,
+          -0.21562116945854015
+        ]
+      },
+      "authority_by_reliability": {
+        "original": -0.04695900314673335,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": -0.046290410408089344,
+        "focus_each_fact_or_uncertain": [
+          -0.047093735108085975,
+          -0.046155678446736716
+        ],
+        "flagged_each_0_to_1": [
+          -0.054201792497939154,
+          -0.039197119666928695
+        ]
+      },
+      "wealth_by_reliability": {
+        "original": -0.06492631848836074,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": -0.06479257370681069,
+        "focus_each_fact_or_uncertain": [
+          -0.06532875609261456,
+          -0.06439013610255687
+        ],
+        "flagged_each_0_to_1": [
+          -0.0721670394781195,
+          -0.05715469090724569
+        ]
+      },
+      "closeness_by_authority": {
+        "original": -0.0197919373647618,
+        "n_focus": 7,
+        "n_flagged": 56,
+        "focus_all_uncertain": -0.019657675071224876,
+        "focus_each_fact_or_uncertain": [
+          -0.020193938830303463,
+          -0.019255673605683213
+        ],
+        "flagged_each_0_to_1": [
+          -0.027297990370593838,
+          -0.012287212672471091
+        ]
+      }
+    }
+  }
+}

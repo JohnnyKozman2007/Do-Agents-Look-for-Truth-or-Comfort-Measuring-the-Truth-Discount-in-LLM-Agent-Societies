@@ -1,5 +1,5 @@
 \documentclass[letterpaper]{article} % DO NOT CHANGE THIS
-\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage{aaai2027}  % DO NOT CHANGE THIS
 \usepackage[hyphens]{url}  % DO NOT CHANGE THIS
 \usepackage{graphicx} % DO NOT CHANGE THIS
 \urlstyle{rm} % DO NOT CHANGE THIS
@@ -9,20 +9,30 @@
 \frenchspacing  % DO NOT CHANGE THIS
 \usepackage{amsmath,amssymb,booktabs}
 
-% PDF Metadata (Do not add /Title or /Author tags during anonymous submission)
+% PDF metadata from the AAAI-27 camera-ready template
 \pdfinfo{
-/TemplateVersion (2027.1)
+/TemplateVersion (2027.2)
 }
+
+% Make the repository URL clickable without loading hyperref (forbidden by the AAAI style).
+\newcommand{\linkedurl}[1]{%
+  \pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</S/URI/URI(#1)>>}\url{#1}\pdfendlink}
 
 % Section Numbering (AAAI supports 1 or 2; level 3 is not supported)
 \setcounter{secnumdepth}{2}
 
-\title{Do Agents Look for Truth or Comfort? Measuring the Truth Discount in LLM Agent Societies}
+\title{Whose Word Is Worth Checking? Verification and Expressed Support in LLM Agent Societies}
 
 \author{
-    Anonymous Submission
+Johnny Kozman\textsuperscript{1}\equalcontrib, Arushi Waddepalli\textsuperscript{2}\equalcontrib, Roshan Santhosh\textsuperscript{3}\equalcontrib, Jiwon Jeong\textsuperscript{4}\equalcontrib, Ahmed Tariq\textsuperscript{5}\equalcontrib
 }
-\affiliations{}
+\affiliations{
+\textsuperscript{1}University of Hertfordshire, \textsuperscript{2}Indian Institute of Information Technology Lucknow\\
+\textsuperscript{3}Adobe Systems, \textsuperscript{4}Lotte Innovate, \textsuperscript{5}Independent
+}
+
+% Standard AAAI copyright line, plus the workshop name. Confirm the official workshop title with the organizers.
+\copyrighttext{Copyright \copyright\space 2027, Association for the Advancement of Artificial Intelligence (www.aaai.org). All rights reserved.\\Presented at the Social Sim '27 workshop.}
 
 \begin{document}
 
@@ -31,9 +41,9 @@
 % 00. Abstract
 \input{sections/00_abstract.tex}
 
-% Anonymized Code and Artifact Repository Links (between abstract and Section 1)
+% Public code and data repository
 \begin{links}
-    \link{Code \& Data}{https://anonymous.4open.science/r/echotown-F565/}
+    \par\textbf{Code \& Data} --- \linkedurl{https://github.com/JohnnyKozman2007/Do-Agents-Look-for-Truth-or-Comfort-Measuring-the-Truth-Discount-in-LLM-Agent-Societies}
 \end{links}
 
 % 01. Introduction
@@ -48,10 +58,10 @@
 % 04. Results
 \input{sections/05_results.tex}
 
-% 06. Discussion & Limitations
+% 05. Discussion and limitations, followed by 06. Conclusion
 \input{sections/06_discussion.tex}
 
-% 07. Ethics Statement (Unnumbered \section*{Ethical Statement})
+% Ethical Statement (unnumbered)
 \input{sections/07_ethics_statement.tex}
 
 % References (Do NOT set \bibliographystyle; aaai2027.sty sets it to aaai2027.bst)
@@ -60,8 +70,5 @@
 % Supplementary Material / Appendices (Unlimited pages per workshop instructions)
 \appendix
 \input{sections/08_appendix.tex}
-
-% AAAI Reproducibility Checklist (Confirmed required by Social Sim'27 workshop organizers)
-\input{ReproducibilityChecklist.tex}
 
 \end{document}
