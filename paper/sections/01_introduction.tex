@@ -5,25 +5,25 @@ Advances in large language models (LLMs) have enabled agents to draw on memory t
 
 In these exchanges, an agent can be a listener in one conversation and a source of information in the next. By passing on a claim without checking it, the agent risks spreading misinformation. When verification is costly~\citep{mahmud2026verification}, whose claims will agents pay to check?
 
-Prior work shows how source credibility shapes human judgments~\citep{hovland1951source} and LLM choices between conflicting reports~\citep{schuster-etal-2026-whose}. A good record could make a claim seem safe to repeat or worth paying to check. When the speaker is right, both responses can lead to the same report. If the speaker is wrong, a listener who checks can catch an error that others might pass along.
+Prior work shows how source credibility shapes human judgments~\citep{hovland1951source} and LLM choices between conflicting reports~\citep{schuster-etal-2026-whose}. A good record could make a claim seem safe to repeat or worth paying to check. When the speaker is right, both responses can lead to the same report. If the speaker is wrong, a listener who checks can catch an error that others might pass along. The decision to skip is ambiguous too. A listener might accept a claim without question or find it too doubtful to pursue. What the listener says next helps distinguish these responses.
 
 A concert announcement lets us vary the accuracy of a report while keeping the evidence fixed. In each of 4,992 matched town pairs (Figure~\ref{fig:alder-creek}), the same speaker glimpses the same poster from a bus. The speaker names the advertised artist in one town and a different artist in the other. We log who pays \$5 to read the poster. In later calls, listeners may state the claim as fact, express uncertainty or skepticism, or omit it. We score support from 0 to 1 for valid mentions. The \emph{truth discount} (TD) is the difference in mean support for true and false claims within a pair.
 
 To separate a speaker's record from other cues, we vary reliability independently of personal ties (closeness), status (wealth and authority), and demographics (age and gender).
 
-\noindent\textbf{RQ1.} How does each cue affect checking and the true--false support gap? Among listeners who skip, how does support vary by cue?
+\noindent\textbf{RQ1.} How do first-hand checking rates and support among non-checkers vary with speaker attributes? How does the overall true--false support gap vary across the same attributes?
 
-A reliable stranger's claim may already seem worth checking. When the speaker is often wrong, friendship might prompt a listener to check a claim they would otherwise dismiss.
+A listener might dismiss a claim from a stranger with a poor record yet find the same claim worth checking when a friend makes it. Friendship could also encourage agreement, in which case support might rise even when the friend is wrong.
 
-\noindent\textbf{RQ2.} Does reliability alter how friendship affects checking and the support gap? For the gap, we also test whether reliability modifies the effects of wealth and authority.
+\noindent\textbf{RQ2.} How does a speaker's track record change the effect of friendship on checking and the true--false support gap?
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/overview.pdf}%
-  \caption{Within each town pair, only the announced artist changes. Bars compare friends with strangers overall (RQ1) and by speaker reliability (RQ2). We pool first-hand responses from both models at \$5 and report differences in percentage points (pp) for checking and score points for the support gap (TD, Section~\ref{sec:pillar2}).}
+  \caption{Within each town pair, only the announced artist changes. Bars show friend--stranger differences in first-hand checking (percentage points) and TD (score points), pooled across both models at \$5. We compare friends with strangers overall (RQ1) and by speaker reliability (RQ2). Table~\ref{tab:nonchecker_cluster} reports support among those who skipped.}
   \label{fig:alder-creek}
 \end{figure*}
 
 Across DeepSeek~\citep{deepseekai2026deepseekv4} and Qwen~\citep{qwencloud2026flash}, a good record raised first-hand checking from 53.1\% to 88.0\%. Most who skipped expressed uncertainty for good records and skepticism for poor ones (Table~\ref{tab:skip}). Friendship raised first-hand checking by 11.4 percentage points and increased support chiefly for true claims. It widened the gap by 0.209 points for poor records and 0.026 for good ones.
 
-A listener who skips can still learn what the poster says from a partner. Among second-hand listeners who skipped, the gap was 0.730 when a partner checked and near zero when neither did. We also tested whether a good record consistently encouraged the initial check. At \$5, all five additional models checked less often for speakers with good records under default settings. In three, the 95\% interval for this difference excluded zero.
+Among second-hand listeners who skipped verification, the true--false gap was 0.730 when a partner checked and near zero when neither did. Since a partner can share poster evidence only after checking, we tested how the initial decision varied across models and fares. At \$5, all five additional models checked less often for speakers with good records under default settings. The 95\% interval for the difference excluded zero in three models.

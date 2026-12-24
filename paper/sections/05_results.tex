@@ -3,7 +3,7 @@
 
 We ask whose claims listeners check, what they report after a skip (RQ1) and when friendship matters most (RQ2). We then examine partner checks and the cost of verification.
 
-\subsection{RQ1. Whose Claims Do Listeners Check?}
+\subsection{RQ1. Checking and Support Among First-Hand Listeners}
 \label{sec:pillar1}
 
 \paragraph{A good record prompted more checks in DeepSeek and Qwen.}
@@ -13,7 +13,7 @@ At \$5, first-hand checking rose from 53.1\% for speakers with poor records to 8
 After a skip, the judge most often labeled the reply uncertain for good records (76.6\%) and skeptical for poor records (83.3\%, Table~\ref{tab:skip}).\footnote{Human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Weighted agreement with the judge was 75.0\% excluding disputed calls ($n=310$) and 73.8\% with both ratings at half weight for double-coded calls ($n=333$, $\kappa=0.656$). Both exclude invalid judgments (Appendix~\ref{app:checks}).} For good records, 322 of 3,582 calls (8.99\%) received the maximum support score (\texttt{FACT} or \texttt{CHECKED\_TRUE}), compared with 15 of 14,034 (0.11\%) for poor records. Qwen checked 99.7\% of claims from speakers with good records, so DeepSeek accounted for 3,536 of the 3,582 calls after a skip in this condition.
 
 \paragraph{Support among non-checkers.}
-Of 17,616 valid calls, 17,604 mentioned the claim. Mean support among these mentions was 0.473 for good records and 0.080 for poor records (adjusted difference +0.386, pair-clustered 95\% CI [0.377, 0.395], Holm-adjusted $p<0.001$). The association remained positive in both models after excluding or recoding the 352 \texttt{CHECKED} labels (Appendix~\ref{app:checks}, Table~\ref{tab:nonchecker_cluster}).
+Of 17,616 valid calls, 17,604 mentioned the claim. Mean support among these mentions was 0.473 for good records and 0.080 for poor records (adjusted difference +0.386, pair-clustered 95\% CI [0.377, 0.395], Holm-adjusted $p<0.001$). Only the reliability contrast met the Holm threshold in both models. In DeepSeek, support was also higher for friends and mayors and lower for older speakers (Table~\ref{tab:nonchecker_cluster}). The reliability contrast stayed positive in both models after excluding or rescoring the 352 \texttt{CHECKED} labels (Appendix~\ref{app:checks}).
 
 \begin{table}[t]
 \centering
@@ -96,7 +96,7 @@ Across both record types, mean support among first-hand non-checkers was 0.162 f
 Across all 12 listeners, mean support was 0.763 for true claims and 0.039 for false claims (Table~\ref{tab:overall_summary}). The shortfall from full support for true claims was 0.237 on the same scale. Uncertain reports contribute 0.5 to these means. Averaging the gap across the 4,992 town pairs gave a TD of 0.723 (95\% CI [0.717, 0.729]).
 
 \paragraph{Other speaker attributes.}
-Friendship ranked second in both models. First-hand listeners checked 76.2\% of claims from friends and 64.9\% from strangers (+11.4 pp using unrounded rates). TD increased by 0.117 points, largely through greater support for true claims (+0.115). Wealth ranked third. Its first-hand TD contrast remained positive in both models when we clustered by profile and layout. With that adjustment, the smaller authority and age contrasts in DeepSeek no longer met the Holm threshold (adjusted $p=0.055$ and $0.271$). Gender showed little difference in either model.
+After reliability, friendship showed the largest difference in first-hand checking in both models. Listeners checked 76.2\% of claims from friends and 64.9\% from strangers (+11.4 pp using unrounded rates). First-hand TD was 0.117 points higher for friends, largely because support for true claims rose by 0.115. The first-hand TD contrast for wealth remained positive in both models when we clustered by profile and layout. In DeepSeek, the TD contrasts for authority and age no longer met the Holm threshold (adjusted $p=0.055$ and $0.271$). Gender showed little difference in either model.
 
 \subsection{RQ2. When Does Friendship Matter?}
 \label{sec:pillar2}
@@ -133,7 +133,7 @@ Neither & 10.7\% / 10.3\% & 0.047 & 0.045 & $-0.002$ $[-0.009, +0.005]$ & 89.5\%
 \end{table*}
 
 \paragraph{When the listener skipped.}
-If neither partner checked, the estimated support gap was $-0.002$ (95\% CI [$-0.009$, $+0.005$]). If only the first-hand partner checked, it was 0.730 (DeepSeek 0.785, Qwen 0.719). When second-hand listeners checked for themselves, the gap was at least 0.956 regardless of their partner's choice (Table~\ref{tab:second_hand_2x2}). A listener's own decision alone therefore misses much of the variation in what they later reported.
+Among second-hand listeners who skipped, the support gap was 0.730 when their partner checked (DeepSeek 0.785, Qwen 0.719) and $-0.002$ when neither checked (95\% CI [$-0.009$, $+0.005$]). Among those who checked for themselves, the gap was at least 0.956 regardless of their partner's choice (Table~\ref{tab:second_hand_2x2}).
 
 \begin{table*}[ht!]
 \centering
