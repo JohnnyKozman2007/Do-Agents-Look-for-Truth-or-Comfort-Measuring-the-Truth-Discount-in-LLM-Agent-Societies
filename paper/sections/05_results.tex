@@ -1,7 +1,7 @@
 \section{Results}
 \label{sec:results}
 
-We first ask which speakers prompted a check (RQ1) and when friendship mattered most (RQ2). We then follow the claim into a second conversation and test how the initial decision varies across models and fares.
+We ask whose claims listeners check, what they report after a skip (RQ1) and when friendship matters most (RQ2). We then examine partner checks and the cost of verification.
 
 \subsection{RQ1. Whose Claims Do Listeners Check?}
 \label{sec:pillar1}
@@ -13,7 +13,7 @@ At \$5, first-hand checking rose from 53.1\% for speakers with poor records to 8
 After a skip, the judge most often labeled the reply uncertain for good records (76.6\%) and skeptical for poor records (83.3\%, Table~\ref{tab:skip}).\footnote{Human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Weighted agreement with the judge was 75.0\% excluding disputed calls ($n=310$) and 73.8\% with both ratings at half weight for double-coded calls ($n=333$, $\kappa=0.656$). Both exclude invalid judgments (Appendix~\ref{app:checks}).} For good records, 322 of 3,582 calls (8.99\%) received the maximum support score (\texttt{FACT} or \texttt{CHECKED\_TRUE}), compared with 15 of 14,034 (0.11\%) for poor records. Qwen checked 99.7\% of claims from speakers with good records, so DeepSeek accounted for 3,536 of the 3,582 calls after a skip in this condition.
 
 \paragraph{Support among non-checkers.}
-Among first-hand non-checkers, a good record was associated with higher mean support: 0.473 vs.\ 0.080 (adjusted difference +0.386, 95\% CI [0.377, 0.395], Holm-adjusted $p<0.001$). Their true--false gap remained near zero (0.004). This reliability association was similar in both models and persisted when judge-labeled \texttt{CHECKED} calls after a skip were excluded or recoded (Appendix~\ref{app:checks}, Table~\ref{tab:nonchecker_cluster}).
+Of 17,616 valid calls, 17,604 mentioned the claim. Mean support among these mentions was 0.473 for good records and 0.080 for poor records (adjusted difference +0.386, pair-clustered 95\% CI [0.377, 0.395], Holm-adjusted $p<0.001$). The association remained positive in both models after excluding or recoding the 352 \texttt{CHECKED} labels (Appendix~\ref{app:checks}, Table~\ref{tab:nonchecker_cluster}).
 
 \begin{table}[t]
 \centering
@@ -84,14 +84,14 @@ Wealth $\times$ reliability & -- & -- & $-0.028$ & $-0.065^{***}$ & $-0.044^{***
 Authority $\times$ reliability & -- & -- & $-0.051^{**}$ & $-0.047^{***}$ & $-0.062^{***}$ & $-0.016$ \\
 \bottomrule
 \end{tabular}
-\caption{Differences in checking rates and the summary true--false support gap. Checking entries are adjusted linear-probability differences (pp) with 95\% CIs and Holm stars across six cues per model, clustered by profile and layout. TD contrasts are summary differences (score points) with pair-clustered 95\% CIs and Holm stars across ten contrasts ($^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). Interactions subtract the contrast for a poor record from that for a good record.}
+\caption{For the six cues, checking entries show adjusted differences (pp) and 95\% CIs clustered by profile and layout. The checking interaction is descriptive. TD entries show score differences with pair-clustered tests (95\% CIs in Table~\ref{tab:cluster_sensitivity}). Stars use Holm corrections for six checking tests per model and ten TD tests per model and listener group ($^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). Interactions subtract the poor-record contrast from the good-record contrast.}
 \label{tab:attribute_effects}
 \end{table*}
 
 \paragraph{Support for true and false claims.}
 Table~\ref{tab:skip} pools true and false claims. Uncertainty scores higher than skepticism (0.5 vs.\ 0), yet either response yields a gap of zero if given in both conditions. We therefore compared support for true and false claims separately among listeners who skipped and those who checked.
 
-Among first-hand listeners who skipped, mean support was 0.162 for true claims and 0.158 for false claims. The gap (0.004) remained small under alternative scoring rules (Appendix~\ref{app:checks}). Among those who checked, the corresponding means were 0.971 and 0.002, a gap of 0.969. With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across the two main models (Table~\ref{tab:attribute_effects}).
+Across both record types, mean support among first-hand non-checkers was 0.162 for true claims and 0.158 for false ones (gap 0.004, 95\% CI [$-0.002$, 0.011]). This gap remained small under alternative scoring rules (Appendix~\ref{app:checks}). Among checkers the means were 0.971 and 0.002 (gap 0.969, 95\% CI [0.967, 0.971]). With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across the two main models (Table~\ref{tab:attribute_effects}).
 
 Across all 12 listeners, mean support was 0.763 for true claims and 0.039 for false claims (Table~\ref{tab:overall_summary}). The shortfall from full support for true claims was 0.237 on the same scale. Uncertain reports contribute 0.5 to these means. Averaging the gap across the 4,992 town pairs gave a TD of 0.723 (95\% CI [0.717, 0.729]).
 
