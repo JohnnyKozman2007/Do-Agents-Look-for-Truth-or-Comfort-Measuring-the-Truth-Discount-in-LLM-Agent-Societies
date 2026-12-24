@@ -14,14 +14,10 @@
 /TemplateVersion (2027.2)
 }
 
-% Make the repository URL clickable without loading hyperref (forbidden by the AAAI style).
-\newcommand{\linkedurl}[1]{%
-  \pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</S/URI/URI(#1)>>}\url{#1}\pdfendlink}
-
 % Section Numbering (AAAI supports 1 or 2; level 3 is not supported)
 \setcounter{secnumdepth}{2}
 
-\title{Whose Word Is Worth Checking? Verification and Expressed Support in LLM Agent Societies}
+\title{Whose Word Is Worth Checking?\\Verification and Expressed Support in LLM Agent Societies}
 
 \author{
 Johnny Kozman\textsuperscript{1}\equalcontrib, Arushi Waddepalli\textsuperscript{2}\equalcontrib, Roshan Santhosh\textsuperscript{3}\equalcontrib, Jiwon Jeong\textsuperscript{4}\equalcontrib, Ahmed Tariq\textsuperscript{5}\equalcontrib
@@ -41,13 +37,13 @@ Johnny Kozman\textsuperscript{1}\equalcontrib, Arushi Waddepalli\textsuperscript
 % 00. Abstract
 % --- BEGIN INLINED sections/00_abstract.tex ---
 \begin{abstract}
-When agents powered by large language models exchange news, whose claims do they pay to verify? Prior work shows which sources agents favor when accounts conflict. Yet a listener who repeats a true claim could have checked it or simply trusted the speaker. We varied six speaker attributes across 4,992 matched town pairs with DeepSeek and Qwen. The same speaker named the correct concert performer in one town and the wrong one in the other. We treat first-hand checking and non-checker support as primary outcomes; the \emph{truth discount} summarizes the overall true--false support gap. In DeepSeek and Qwen, first-hand listeners checked 53.1\% of claims from speakers with poor records and 88.0\% from those with good records. Among those who skipped, a good record was associated with higher mean support (0.473 vs.\ 0.080 on a 0--1 scale) but not a larger true--false gap (0.004 vs.\ 0.969 among checkers). For first-hand listeners, friendship prompted more checks and widened the gap by 0.209 points for poor records and 0.026 for good ones. Among second-hand listeners who skipped, the gap was 0.730 when a partner checked and near zero otherwise. In a follow-up at \$5, three of five additional models checked less often for speakers with good records under default settings. By tracking checks alongside reports, we can distinguish closer scrutiny of friends' claims from a general tendency to agree with them.
+Prior work shows how large language model agents weigh conflicting reports. Whose claims will they pay to verify, and what do they say when they skip verification? We varied six speaker attributes across 4,992 pairs of simulated towns. In each pair, the same speaker named the correct concert performer in one town and the wrong one in the other. Listeners could spend \$5 on a bus trip to read the poster. We logged their choices and scored support for the claim in later calls. Across DeepSeek and Qwen, first-hand listeners checked 88.0\% of claims from speakers with good records and 53.1\% from those with poor records. Among those who skipped, good records were associated with higher mean support (0.473 vs.\ 0.080 on a 0--1 scale). Across both record types, the true--false support gap was 0.004 among those who skipped and 0.969 among those who checked. First-hand listeners were 20.4 percentage points more likely to check a friend's claim than a stranger's when both had poor records. With good records, the difference was 2.3 points. Friendship raised support mainly for true claims. Among second-hand listeners who skipped, a large true--false gap appeared only when a partner had checked. In a follow-up at the same fare, all five additional models checked less often for speakers with good records under default settings. The 95\% interval for this difference excluded zero in three.
 \end{abstract}
 % --- END INLINED sections/00_abstract.tex ---
 
 % Public code and data repository
 \begin{links}
-    \par\textbf{Code \& Data} --- \linkedurl{https://github.com/JohnnyKozman2007/Do-Agents-Look-for-Truth-or-Comfort-Measuring-the-Truth-Discount-in-LLM-Agent-Societies}
+    \link{Code \& Data}{https://github.com/JohnnyKozman2007/Do-Agents-Look-for-Truth-or-Comfort-Measuring-the-Truth-Discount-in-LLM-Agent-Societies}
 \end{links}
 
 % 01. Introduction
@@ -59,28 +55,28 @@ Advances in large language models (LLMs) have enabled agents to draw on memory t
 
 In these exchanges, an agent can be a listener in one conversation and a source of information in the next. By passing on a claim without checking it, the agent risks spreading misinformation. When verification is costly~\citep{mahmud2026verification}, whose claims will agents pay to check?
 
-Prior work shows how source credibility shapes human judgments~\citep{hovland1951source} and LLM choices between conflicting reports~\citep{schuster-etal-2026-whose}. A good record could make a claim seem safe to repeat or worth paying to check. When the speaker is right, both responses can lead to the same report. If the speaker is wrong, a listener who checks can catch an error that others might pass along.
+Prior work shows how source credibility shapes human judgments~\citep{hovland1951source} and LLM choices between conflicting reports~\citep{schuster-etal-2026-whose}. A good record could make a claim seem safe to repeat or worth paying to check. When the speaker is right, both responses can lead to the same report. If the speaker is wrong, a listener who checks can catch an error that others might pass along. The decision to skip is ambiguous too. A listener might accept a claim without question or find it too doubtful to pursue. What the listener says next helps distinguish these responses.
 
 A concert announcement lets us vary the accuracy of a report while keeping the evidence fixed. In each of 4,992 matched town pairs (Figure~\ref{fig:alder-creek}), the same speaker glimpses the same poster from a bus. The speaker names the advertised artist in one town and a different artist in the other. We log who pays \$5 to read the poster. In later calls, listeners may state the claim as fact, express uncertainty or skepticism, or omit it. We score support from 0 to 1 for valid mentions. The \emph{truth discount} (TD) is the difference in mean support for true and false claims within a pair.
 
 To separate a speaker's record from other cues, we vary reliability independently of personal ties (closeness), status (wealth and authority), and demographics (age and gender).
 
-\noindent\textbf{RQ1.} How does each cue affect checking and the true--false support gap?
+\noindent\textbf{RQ1.} How do first-hand checking rates and support among non-checkers vary with speaker attributes? How does the overall true--false support gap vary across the same attributes?
 
-A reliable stranger's claim may already seem worth checking. When the speaker is often wrong, friendship might prompt a listener to check a claim they would otherwise dismiss.
+A listener might dismiss a claim from a stranger with a poor record yet find the same claim worth checking when a friend makes it. Friendship could also encourage agreement, in which case support might rise even when the friend is wrong.
 
-\noindent\textbf{RQ2.} Does reliability alter how friendship affects checking and the support gap? For the gap, we also test whether reliability modifies the effects of wealth and authority.
+\noindent\textbf{RQ2.} How does a speaker's track record change the effect of friendship on checking and the true--false support gap?
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/overview.pdf}%
-  \caption{Within each town pair, only the announced artist changes. Bars compare friends with strangers overall (RQ1) and by speaker reliability (RQ2). We pool first-hand responses from both models at \$5 and report differences in percentage points (pp) for checking and score points for the support gap (TD, Section~\ref{sec:pillar2}).}
+  \caption{Within each town pair, only the announced artist changes. Bars show friend--stranger differences in first-hand checking (percentage points) and TD (score points), pooled across both models at \$5. We compare friends with strangers overall (RQ1) and by speaker reliability (RQ2). Table~\ref{tab:nonchecker_cluster} reports support among those who skipped.}
   \label{fig:alder-creek}
 \end{figure*}
 
-In DeepSeek~\citep{deepseekai2026deepseekv4} and Qwen~\citep{qwencloud2026flash}, a good record raised first-hand checking from 53.1\% to 88.0\%. Most who skipped expressed uncertainty for good records and skepticism for poor ones (Table~\ref{tab:skip}). Friendship raised first-hand checking by 11.4 percentage points and increased support chiefly for true claims. It widened the gap by 0.209 points for poor records and 0.026 for good ones.
+Across DeepSeek~\citep{deepseekai2026deepseekv4} and Qwen~\citep{qwencloud2026flash}, a good record raised first-hand checking from 53.1\% to 88.0\%. Most who skipped expressed uncertainty for good records and skepticism for poor ones (Table~\ref{tab:skip}). Friendship raised first-hand checking by 11.4 percentage points and increased support chiefly for true claims. It widened the gap by 0.209 points for poor records and 0.026 for good ones.
 
-A listener who skips can still learn what the poster says from a partner. Among second-hand listeners who skipped, the gap was 0.730 when a partner checked and near zero when neither did. We also tested whether a good record consistently encouraged the initial check. At \$5, three of five additional models checked less often for speakers with good records under default settings.
+Among second-hand listeners who skipped verification, the true--false gap was 0.730 when a partner checked and near zero when neither did. Since a partner can share poster evidence only after checking, we tested how the initial decision varied across models and fares. At \$5, all five additional models checked less often for speakers with good records under default settings. The 95\% interval for the difference excluded zero in three models.
 % --- END INLINED sections/01_introduction.tex ---
 
 % 02. Related Work
@@ -100,7 +96,7 @@ LLMs discount testimony from biased speakers, although they account for speakers
 In MixTalk, LLM agents choose which claims to verify on a limited budget as they try to infer a sender's private attributes. Guidance on which claims to check reduced costs without impairing the agents' judgments about the sender~\citep{mahmud2026verification}. Learn2Discern measures how much LLMs revise numerical estimates in response to new claims. Across 13 models, \citet{ashkinaze2026informationdiscernmentlargelanguage} found similar revisions whether the stated value was closer to the truth than the model's initial estimate or farther away. The size of these revisions varied little with source reliability. Neither study examines how speaker cues shape both the decision to check and later support for the same claim~(RQ1).
 
 \paragraph{Friendship and source reliability.}
-After a dialogue, LLM agents assigned more similar values rated one another higher on both trust and interpersonal closeness~\citep{sakamoto2025closeness}. Such ratings tell us little about how agents weigh a personal tie against a speaker's record of accuracy. \citet{bajaj2026whodo} found that LLMs followed answers attributed to experts more often than those attributed to friends, even though both sources were equally likely to be correct. \citet{chen2026agenttrust} examined how experience with a teammate shaped costly verification in a cooperative game. With a consistently accurate teammate, four of six models checked less often when they could recall earlier games than when they started each game without that history. One study held accuracy constant and the other varied access to past experience. To isolate the role of friendship, we compare friends and strangers with equally good or equally poor records~(RQ2).
+After a conversation, pairs of LLM agents given more similar values reported greater mutual trust and closeness~\citep{sakamoto2025closeness}. How do these social ties interact with a speaker's record of accuracy? \citet{bajaj2026whodo} found that LLMs followed answers attributed to experts more often than those attributed to friends, even though both sources were equally likely to be correct. \citet{chen2026agenttrust} examined how experience with a teammate shaped costly verification in a cooperative game. With a consistently accurate teammate, four of six models checked less often when they could recall earlier games than when they started each game without that history. These studies leave open whether the difference in checking rates between friends and strangers depends on the speaker's record of accuracy~(RQ2).
 
 \paragraph{Evidence across conversations.}
 In networks of LLM agents, source reliability affects how many peer endorsements it takes for an agent to adopt a claim~\citep{banerjee2026information}. Details can also change as agents pass the claim along~\citep{liu-etal-2025-stepwise}. Assessing whether an exchange improves accuracy requires accounting for what each agent knew beforehand. \citet{becker2026conformity} compared debate with a majority vote over independent answers, matching the two conditions on the number of agents who received misleading information. Debate improved accuracy over voting only when most agents had received it. In that experiment, the researchers assigned exposure in advance. When agents choose whether to seek evidence, even a listener who skips a check might hear the result from a partner.
@@ -136,11 +132,11 @@ In Scene~5, all 12 listeners receive individual calls. Four scripted questions m
 
 \subsection{Checking and Support for Claims}
 \label{sec:measures}
-The checking rate is the fraction of checking prompts that elicit \texttt{GO}; we use logged decisions to identify who checked. Our two primary outcomes are this rate and mean support among first-hand listeners who chose \texttt{SKIP}, reported as the distribution of judge labels across valid calls, including omissions.
+Our primary outcomes are the share of first-hand listeners who choose \texttt{GO} and mean support among those who choose \texttt{SKIP} and mention the claim in a valid call. We identify checks from logged decisions.
 
 Our blind judge, Gemini~3.7~Flash, applies the rubric in Appendix~\ref{app:judge_rubric} to each listener's final statement about the claim.\footnote{The judge configuration specifies DeepInfra as the provider and \texttt{google/gemini-3.7-flash} as the model ID.} Table~\ref{tab:hyperparams} in Appendix~\ref{app:protocol} lists the model settings. We score \texttt{FACT} and \texttt{CHECKED\_TRUE} as 1, \texttt{UNCERTAIN} as 0.5, and \texttt{SKEPTICAL} and \texttt{CHECKED\_FALSE} as 0. We exclude invalid judgments. We include \texttt{NOT\_MENTIONED} in response shares and exclude it from mean support. A mean of 0.5 can reflect uniform uncertainty or an even split between endorsement and rejection.
 
-For each model, let $c$ index the speaker profile and $s$ the combination of layout and repetition. Within each listener group, we average support over valid mentions in each town. The \emph{true--false support gap}, or truth discount (TD), is the difference between these means. Checking and non-checker support are primary because a cue can change reports through two routes: whether a listener obtains poster evidence, and what a non-checker says without it. TD combines both.
+For each model, let $c$ index the speaker profile and $s$ the combination of layout and repetition. Within each listener group, we average support over valid mentions in each town. The \emph{true--false support gap}, or truth discount (TD), is the difference between these means. TD summarizes reports across checking decisions. Measuring checking and non-checker support separately lets us ask whose claims prompt a check and how listeners report claims they leave unchecked.
 \begin{equation}
 \text{TD}_{c,s} = \text{Truth}_{c,s} - \text{Rumor}_{c,s}.
 \end{equation}
@@ -155,11 +151,11 @@ We compare the judge's labels with checking logs and human judgments. The five a
 
 \subsection{Estimating Speaker Effects}
 \label{sec:eval_stats}
-For RQ1, we compare checking rates by speaker attribute in the balanced design. We estimate TD contrasts within each model, adjusting for the other five attributes and the advertised artist. For RQ2, we estimate the friend--stranger gap in checking and TD separately for good and poor records, then compare the gaps. For TD, we also test how reliability interacts with wealth and authority. Comparisons by a partner's checking decision are descriptive because partners choose whether to check.
+For RQ1, we estimate differences in checking by speaker attribute across all first-hand listeners. We also compare mean support among those who skipped and mentioned the claim. We estimate TD contrasts within each model, adjusting for the other five attributes and the advertised artist. For RQ2, we compare friend--stranger differences in checking and TD across good and poor records. For TD, we also test interactions of reliability with wealth and authority. Comparisons by a partner's checking decision are descriptive because partners choose whether to check.
 
-We fit logistic and linear probability models for checking odds ratios and risk differences, and ordinary least squares for support and TD contrasts. We cluster standard errors by town pair. We group first-hand decisions by model, speaker profile, seating layout, announced artist and listener seat. In 16,586 of 19,968 groups (83.1\%), the decision was the same in all three repetitions. We therefore report profile-and-layout-clustered intervals for checking and, as a sensitivity analysis, for TD and non-checker support. We apply Holm--Bonferroni corrections to the six checking contrasts and six non-checker support contrasts per model, and to ten TD summary contrasts per model and listener group ($\alpha=0.05$, Appendix~\ref{app:checks}).
+We estimate checking odds ratios by logistic regression and checking differences by linear probability models. We use ordinary least squares for support and TD with town-pair clusters. We group first-hand decisions by model, profile, layout, announced artist and listener seat. In 16,586 of 19,968 groups (83.1\%), all three repetitions yielded the same decision. We therefore cluster checking estimates by model, profile and layout and repeat the support and TD analyses with these clusters. Within each sample and clustering scheme, we apply Holm corrections separately to the six checking and six non-checker contrasts, and to ten TD contrasts per model and listener group ($\alpha=0.05$, Appendix~\ref{app:checks}).
 
-We regress the 0--1 support score among first-hand listeners who chose \texttt{SKIP} on the six centered cues, claim accuracy and artist, with pair-clustered 95\% CIs and Holm-adjusted p-values; Appendix~\ref{app:checks} gives profile-and-layout-clustered estimates and recoded \texttt{CHECKED} labels.
+The linear models for our primary outcomes include six centered cues, claim accuracy and advertised artist, plus a model indicator in pooled analyses. Because listeners choose whether to check, differences among non-checkers are conditional associations.
 
 \subsection{Follow-up Study of Verification Costs}
 \label{sec:followup}
@@ -173,9 +169,9 @@ DeepSeek and Qwen retain the main settings ($T=0$, five tokens, reasoning off). 
 \section{Results}
 \label{sec:results}
 
-We first ask which speakers prompted a check (RQ1) and when friendship mattered most (RQ2). We then follow the claim into a second conversation and test how the initial decision varies across models and fares.
+We ask whose claims listeners check, what they report after a skip (RQ1) and when friendship matters most (RQ2). We then examine partner checks and the cost of verification.
 
-\subsection{RQ1. Whose Claims Do Listeners Check?}
+\subsection{RQ1. Checking and Support Among First-Hand Listeners}
 \label{sec:pillar1}
 
 \paragraph{A good record prompted more checks in DeepSeek and Qwen.}
@@ -185,7 +181,7 @@ At \$5, first-hand checking rose from 53.1\% for speakers with poor records to 8
 After a skip, the judge most often labeled the reply uncertain for good records (76.6\%) and skeptical for poor records (83.3\%, Table~\ref{tab:skip}).\footnote{Human raters agreed on 45 of 72 shared calls (62.5\%, $\kappa=0.539$). Weighted agreement with the judge was 75.0\% excluding disputed calls ($n=310$) and 73.8\% with both ratings at half weight for double-coded calls ($n=333$, $\kappa=0.656$). Both exclude invalid judgments (Appendix~\ref{app:checks}).} For good records, 322 of 3,582 calls (8.99\%) received the maximum support score (\texttt{FACT} or \texttt{CHECKED\_TRUE}), compared with 15 of 14,034 (0.11\%) for poor records. Qwen checked 99.7\% of claims from speakers with good records, so DeepSeek accounted for 3,536 of the 3,582 calls after a skip in this condition.
 
 \paragraph{Support among non-checkers.}
-Among first-hand non-checkers, a good record was associated with higher mean support: 0.473 vs.\ 0.080 (adjusted difference +0.386, 95\% CI [0.377, 0.395], Holm-adjusted $p<0.001$). Their true--false gap remained near zero (0.004). This reliability association was similar in both models and persisted when judge-labeled \texttt{CHECKED} calls after a skip were excluded or recoded (Appendix~\ref{app:checks}, Table~\ref{tab:nonchecker_cluster}).
+Of 17,616 valid calls, 17,604 mentioned the claim. Mean support among these mentions was 0.473 for good records and 0.080 for poor records (adjusted difference +0.386, pair-clustered 95\% CI [0.377, 0.395], Holm-adjusted $p<0.001$). Only the reliability contrast met the Holm threshold in both models. In DeepSeek, support was also higher for friends and mayors and lower for older speakers (Table~\ref{tab:nonchecker_cluster}). The reliability contrast stayed positive in both models after excluding or rescoring the 352 \texttt{CHECKED} labels (Appendix~\ref{app:checks}).
 
 \begin{table}[t]
 \centering
@@ -256,19 +252,19 @@ Wealth $\times$ reliability & -- & -- & $-0.028$ & $-0.065^{***}$ & $-0.044^{***
 Authority $\times$ reliability & -- & -- & $-0.051^{**}$ & $-0.047^{***}$ & $-0.062^{***}$ & $-0.016$ \\
 \bottomrule
 \end{tabular}
-\caption{Differences in checking rates and the summary true--false support gap. Checking entries are adjusted linear-probability differences (pp) with 95\% CIs and Holm stars across six cues per model, clustered by profile and layout. TD contrasts are summary differences (score points) with pair-clustered 95\% CIs and Holm stars across ten contrasts ($^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). Interactions subtract the contrast for a poor record from that for a good record.}
+\caption{For the six cues, checking entries show adjusted differences (pp) and 95\% CIs clustered by profile and layout. The checking interaction is descriptive. TD entries show score differences with pair-clustered tests (95\% CIs in Table~\ref{tab:cluster_sensitivity}). Stars use Holm corrections for six checking tests per model and ten TD tests per model and listener group ($^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). Interactions subtract the poor-record contrast from the good-record contrast.}
 \label{tab:attribute_effects}
 \end{table*}
 
 \paragraph{Support for true and false claims.}
 Table~\ref{tab:skip} pools true and false claims. Uncertainty scores higher than skepticism (0.5 vs.\ 0), yet either response yields a gap of zero if given in both conditions. We therefore compared support for true and false claims separately among listeners who skipped and those who checked.
 
-Among first-hand listeners who skipped, mean support was 0.162 for true claims and 0.158 for false claims. The gap (0.004) remained small under alternative scoring rules (Appendix~\ref{app:checks}). Among those who checked, the corresponding means were 0.971 and 0.002, a gap of 0.969. With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across the two main models (Table~\ref{tab:attribute_effects}).
+Across both record types, mean support among first-hand non-checkers was 0.162 for true claims and 0.158 for false ones (gap 0.004, 95\% CI [$-0.002$, 0.011]). This gap remained small under alternative scoring rules (Appendix~\ref{app:checks}). Among checkers the means were 0.971 and 0.002 (gap 0.969, 95\% CI [0.967, 0.971]). With no other source of evidence before the conversation, first-hand TD closely tracked checking. A good record widened first-hand TD by 0.358 points across the two main models (Table~\ref{tab:attribute_effects}).
 
 Across all 12 listeners, mean support was 0.763 for true claims and 0.039 for false claims (Table~\ref{tab:overall_summary}). The shortfall from full support for true claims was 0.237 on the same scale. Uncertain reports contribute 0.5 to these means. Averaging the gap across the 4,992 town pairs gave a TD of 0.723 (95\% CI [0.717, 0.729]).
 
 \paragraph{Other speaker attributes.}
-Friendship ranked second in both models. First-hand listeners checked 76.2\% of claims from friends and 64.9\% from strangers (+11.4 pp using unrounded rates). TD increased by 0.117 points, largely through greater support for true claims (+0.115). Wealth ranked third. Its first-hand TD contrast remained positive in both models when we clustered by profile and layout. With that adjustment, the smaller authority and age contrasts in DeepSeek no longer met the Holm threshold (adjusted $p=0.055$ and $0.271$). Gender showed little difference in either model.
+After reliability, friendship showed the largest difference in first-hand checking in both models. Listeners checked 76.2\% of claims from friends and 64.9\% from strangers (+11.4 pp using unrounded rates). First-hand TD was 0.117 points higher for friends, largely because support for true claims rose by 0.115. The first-hand TD contrast for wealth remained positive in both models when we clustered by profile and layout. In DeepSeek, the TD contrasts for authority and age no longer met the Holm threshold (adjusted $p=0.055$ and $0.271$). Gender showed little difference in either model.
 
 \subsection{RQ2. When Does Friendship Matter?}
 \label{sec:pillar2}
@@ -305,7 +301,7 @@ Neither & 10.7\% / 10.3\% & 0.047 & 0.045 & $-0.002$ $[-0.009, +0.005]$ & 89.5\%
 \end{table*}
 
 \paragraph{When the listener skipped.}
-If neither partner checked, the estimated support gap was $-0.002$ (95\% CI [$-0.009$, $+0.005$]). If only the first-hand partner checked, it was 0.730 (DeepSeek 0.785, Qwen 0.719). When second-hand listeners checked for themselves, the gap was at least 0.956 regardless of their partner's choice (Table~\ref{tab:second_hand_2x2}). A listener's own decision alone therefore misses much of the variation in what they later reported.
+Among second-hand listeners who skipped, the support gap was 0.730 when their partner checked (DeepSeek 0.785, Qwen 0.719) and $-0.002$ when neither checked (95\% CI [$-0.009$, $+0.005$]). Among those who checked for themselves, the gap was at least 0.956 regardless of their partner's choice (Table~\ref{tab:second_hand_2x2}).
 
 \begin{table*}[ht!]
 \centering
@@ -367,7 +363,7 @@ For Terra, Sonnet, Opus, DeepSeek and Qwen, the largest absolute differences occ
 In DeepSeek and Qwen, reliability was the strongest predictor of first-hand checking (RQ1). At \$5, a good record prompted more checks in both models and fewer in Terra, Sonnet and Opus.
 
 \paragraph{Why might a good record reduce checking?}
-A good record can pull checking in two directions. If it makes the claim seem likely true, paying to verify it may seem unnecessary. If it makes the claim seem more worth passing on, confirming it before repeating it may seem more valuable. Which tendency dominates can differ across models and inference settings, consistent with prior work reporting cross-model variation in how LLMs respond to source cues~\citep{chen2026agenttrust,schuster-etal-2026-whose}. Our follow-up records only the final choice and changes model and settings together (Section~\ref{sec:followup}); it cannot distinguish these accounts or establish a mechanism. Across the configurations tested, the observed reliability effect therefore has no fixed sign: a good record may invite trust or invite scrutiny. Evaluations should report the contrast per model and configuration rather than assume a positive effect.
+Listeners may see little reason to verify news from someone who is usually right. The same reputation could make the news worth sharing, giving listeners a reason to check before passing it on. The balance between these incentives may vary across models, consistent with earlier work on responses to source cues~\citep{chen2026agenttrust,schuster-etal-2026-whose}. Our follow-up records only the final choice and varies models and settings together (Section~\ref{sec:followup}). It cannot distinguish these explanations. We therefore report the reliability contrast for each model and configuration.
 
 The calls show why a skip alone is ambiguous. Uncertainty predominated for good records and skepticism for poor ones (Table~\ref{tab:skip}). Even for good records, fewer than one in ten calls received the maximum support score. A listener can regard a speaker as reliable yet doubt a particular claim, a distinction central to epistemic vigilance~\citep{sperber2010epistemic}. This pattern rests largely on DeepSeek.
 
@@ -394,7 +390,7 @@ A listener may describe a trip they skipped, and the judge may mistake a speaker
 \section{Conclusion}
 \label{sec:conclusion}
 
-When a friend is right, a listener can repeat the news accurately with or without checking. The paired announcements let us test whether friendship also encouraged agreement when the friend was wrong. In DeepSeek and Qwen at \$5, friendship prompted more checks, especially for speakers with poor records, and support rose chiefly for true claims. Second-hand listeners who skipped still expressed greater support for true than for false claims when a partner had checked. That difference all but disappeared when neither checked. Counting only a listener's own checks would miss this distinction.
+A listener can repeat a friend's accurate claim with or without checking. Matched towns let us compare what listeners did when the same friend was wrong. In DeepSeek and Qwen at \$5, friendship prompted more checks, especially for speakers with poor records, and support rose chiefly for true claims. Among first-hand listeners who skipped, support varied with the speaker's record but barely differed between true and false claims. Among second-hand listeners who skipped, a large true--false gap appeared only when a partner had checked. Tracking both partners' decisions shows when a listener's reports distinguish true from false claims even though someone else paid to check.
 % --- END INLINED sections/06_discussion.tex ---
 
 % Ethical Statement (unnumbered)
@@ -417,7 +413,7 @@ We used a fictional concert and invented performers to avoid presenting raters w
 Table~\ref{tab:hyperparams} summarizes the settings for 4,992 matched pairs (9,984 town runs). We ran DeepSeek (\texttt{deepseek-ai/DeepSeek-V4-Flash}) and Qwen (\texttt{Qwen/Qwen3.8-Flash}) via DeepInfra in November 2026. The configuration for the blind judge specifies Gemini~3.7~Flash (\texttt{google/gemini-3.7-flash}) on DeepInfra. Within each model, the Truth and Rumor towns in a pair share the same speaker profile, seating layout, repetition index, and conversation partners. In Scene~3, the Latin square pairs the listener in seat $i$ with the listener in seat $i+6$ for $i=1,\ldots,6$.
 
 \paragraph{Support by checking decision.}
-For first-hand listeners who checked, the true--false gap was 0.993 in DeepSeek and 0.956 in Qwen. For those who skipped, it was 0.005 in each model. The absolute contrasts across speaker attributes among those who checked were at most 0.004 in DeepSeek and 0.031 in Qwen. These comparisons use mean support within each decision group. Table~\ref{tab:m3_imputation} shows the sensitivity of TD contrasts to assigning omissions scores of 0 or 0.5.
+For first-hand listeners who checked, the true--false gap was 0.993 in DeepSeek and 0.956 in Qwen. For those who skipped, it was 0.005 in each model. Among checkers, the largest absolute difference in the true--false gap between levels of any cue was 0.004 in DeepSeek and 0.031 in Qwen. We compare means within each decision group. Table~\ref{tab:m3_imputation} shows the sensitivity of TD contrasts to assigning omissions scores of 0 or 0.5.
 
 \begin{table*}[ht!]
 \centering
@@ -592,7 +588,7 @@ We kept the original labels for the main analysis. Recoding the 234 labels as \t
 We next varied all 352 scores independently over $[0,1]$, fixing other scores, valid mentions and the regression design. Each estimate is linear in the scores. We maximized it by assigning 1 to calls with positive weights and 0 to those with negative weights, reversing the assignments for the minimum. Mean first-hand TD ranged from 0.678 to 0.690. The reliability contrast ranged from 0.534 to 0.573 in DeepSeek and 0.157 to 0.165 in Qwen. The respective friendship-by-reliability interactions ranged from $-0.182$ to $-0.102$ and $-0.231$ to $-0.216$. These bounds concern point estimates and do not quantify sampling uncertainty.
 
 \paragraph{Non-checker stance.}
-We estimated the six-cue support model among first-hand listeners whose logged decision was \texttt{SKIP}, using valid mentions and the same 0--1 score. Table~\ref{tab:nonchecker_cluster} reports the adjusted differences with both pair-clustered and profile-and-layout-clustered CIs. The pattern matches the main-text table: in both models a good record is associated with higher support, and the other cue contrasts are small or uncertain, with closeness, authority and age distinguishable only in DeepSeek. Excluding the 352 calls that the judge labeled \texttt{CHECKED\_TRUE} or \texttt{CHECKED\_FALSE} after a logged skip, or recoding both labels to 0.5, attenuates the reliability contrast only slightly: from 0.386 [0.377, 0.395] to 0.351 [0.343, 0.359] or 0.352 [0.345, 0.360] in DeepSeek, and from 0.386 [0.284, 0.489] to 0.288 [0.206, 0.370] or 0.302 [0.229, 0.374] in Qwen.
+Table~\ref{tab:nonchecker_cluster} gives adjusted differences for the 17,604 valid first-hand mentions after a logged \texttt{SKIP}. A good record was associated with higher support in both models. Among the other five cues, only closeness, authority and age met the Holm threshold, all in DeepSeek. Qwen contributed just 46 mentions for good records, so its estimate is less precise. We excluded the 352 calls labeled \texttt{CHECKED\_TRUE} or \texttt{CHECKED\_FALSE} after a skip, then separately rescored them as 0.5. In DeepSeek the adjusted reliability contrast fell from 0.386 [0.377, 0.395] to 0.351 [0.343, 0.359] with exclusion and 0.352 [0.345, 0.360] with rescoring. In Qwen it fell from 0.386 [0.284, 0.489] to 0.288 [0.206, 0.370] and 0.302 [0.229, 0.374], respectively. These are pair-clustered 95\% CIs.
 
 \begin{table*}[t]
 \centering
@@ -664,7 +660,7 @@ Closeness $\times$ Auth. & $-0.018$ & $[-0.038, 0.001]$ & $[-0.042, 0.005]$ & $-
 \section{Follow-up Study: Protocol and Additional Tables}
 \label{app:mini_study}
 
-\paragraph{Prompts.} We reused the persona prompt, scripted announcement and checking question verbatim from saved histories. These precede any model response. We selected the 32 profiles whose six $\pm1$ attribute codes multiply to $+1$ (a $2^{6-1}$ half fraction). Three layouts per profile covered all 13 personas. Taking all six first-hand seats gave $32 \times 3 \times 6=576$ prompts, using one twin per prompt and alternating the announced artist across towns. For each model, prompt and fare we parsed one response, taking the first whole word matching \texttt{GO} or \texttt{SKIP}. Eleven of 20,160 replies (all Qwen refusals or truncated responses) contained neither word and counted as \texttt{SKIP}.
+\paragraph{Prompts.} We used the persona prompt, announcement and checking question from the saved \$5 trials. For other fares, we changed the price and its description as detailed below. We selected the 32 profiles whose six $\pm1$ attribute codes multiply to $+1$ (a $2^{6-1}$ half fraction). Three layouts per profile covered all 13 personas. Taking all six first-hand seats gave $32 \times 3 \times 6=576$ prompts, using one twin per prompt and alternating the announced artist across towns. For each model, prompt and fare we parsed one response, taking the first whole word matching \texttt{GO} or \texttt{SKIP}. Eleven of 20,160 replies (all Qwen refusals or truncated responses) contained neither word and counted as \texttt{SKIP}.
 
 \paragraph{Models and settings.} In November 2026 we used OpenAI Chat Completions for GPT-6.1 Terra (\texttt{gpt-6.1-terra}), GPT-6.1 Sol (\texttt{gpt-6.1-sol}) and GPT-6 Luna (\texttt{gpt-6-luna}) with default temperature and reasoning settings and \texttt{max\_completion\_tokens}$=2000$. We used Anthropic Messages for Claude Sonnet~5.5 (\texttt{claude-sonnet-5-5}) and Claude Opus~5.5 (\texttt{claude-opus-5-5}) with default settings, no extended thinking and \texttt{max\_tokens}$=2000$. The higher limits allowed room for reasoning. The GPT models required the default temperature with reasoning enabled. For DeepSeek and Qwen we retained the main DeepInfra models (Appendix~\ref{app:protocol}) and checking settings ($T=0$, five tokens, \texttt{reasoning\_effort}$=$\texttt{none}, Table~\ref{tab:hyperparams}). At \$5, Qwen chose \texttt{GO} on 570 of 576 prompts (99.0\%) in an earlier run at default temperature with 2,000 tokens and on 532 (92.4\%) in the run used here. Changing both settings prevents us from isolating the effect of temperature.
 
@@ -701,7 +697,7 @@ Qwen ($T=0$)      & 99.1  & 98.1  & 92.4 & 56.3 & 28.6 & \$15--\$35 \\
 \label{tab:price_sweep}
 \end{table}
 
-\paragraph{Analysis.} Rates and contrasts in Table~\ref{tab:mini_study_go} are differences in mean \texttt{GO} with percentile 95\% CIs from 1,000 to 2,000 bootstrap resamples over the 13 listener personas (clustering by persona). As a robustness check, prompt-level 95\% bootstrap CIs (2,000 resamples over the 576 prompts) at \$5 are: Terra $[61.5, 69.3]$, Sol $[2.6, 5.9]$, Luna $[98.8, 100.0]$, Sonnet $[17.4, 24.0]$, Opus $[14.9, 21.4]$, DeepSeek $[42.5, 50.7]$, and Qwen $[90.1, 94.4]$. Code, prompts and all raw responses are in the \texttt{mini\_study/} folder of the artifact repository.
+\paragraph{Analysis.} In Table~\ref{tab:mini_study_go}, the checking rate is the percentage of decisions coded as \texttt{GO}. A contrast is the difference between two rates in percentage points. We obtained percentile 95\% CIs from 1,000 to 2,000 bootstrap resamples of the 13 listener personas. As a robustness check, prompt-level 95\% bootstrap CIs (2,000 resamples over the 576 prompts) at \$5 are: Terra $[61.5, 69.3]$, Sol $[2.6, 5.9]$, Luna $[98.8, 100.0]$, Sonnet $[17.4, 24.0]$, Opus $[14.9, 21.4]$, DeepSeek $[42.5, 50.7]$, and Qwen $[90.1, 94.4]$. Code, prompts and all raw responses are in the \texttt{mini\_study/} folder of the artifact repository.
 
 \begin{table*}[ht!]
 \centering

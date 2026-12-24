@@ -1,4 +1,4 @@
-# Do Agents Look for Truth or Comfort?
+# Whose Word Is Worth Checking? Verification and Expressed Support in LLM Agent Societies
 
 [Read the camera-ready paper](main.pdf) · [Download the overview figure](figures/overview.pdf) · [Reproduce the additional analyses](../result_analysis/camera_ready/README.md)
 

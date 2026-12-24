@@ -1,6 +1,8 @@
-# Do Agents Look for Truth or Comfort?
+# Whose Word Is Worth Checking? Verification and Expressed Support in LLM Agent Societies
 
-This project studies how source traits and verification affect belief in LLM agent societies. The experimental specification and pilot configuration live in `docs/` and `configs/`.
+[Read the camera-ready paper](paper/main.pdf) · [Reproduce the analyses](result_analysis/camera_ready/README.md)
+
+We study whose claims LLM agents pay to verify and how strongly they support claims they leave unchecked. The experimental specification and pilot configuration live in `docs/` and `configs/`.
 
 The runner implements the five-scene pilot with synthetic fixtures and explicitly authorized provider execution. It records prompts, responses, isolated agent histories, checking decisions and usage receipts. The offline checks below make no model calls. Fixture and mocked scores are software checks, not empirical findings.
 

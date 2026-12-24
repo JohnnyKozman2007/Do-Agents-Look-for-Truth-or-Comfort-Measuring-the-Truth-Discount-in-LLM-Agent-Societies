@@ -12,12 +12,13 @@ out="$(mktemp -d)"
 python3 result_analysis/camera_ready/verify_results.py --out "$out"
 python3 result_analysis/camera_ready/verify_repetitions.py --out "$out"
 python3 result_analysis/camera_ready/skip_sensitivity.py --out "$out"
+python3 result_analysis/camera_ready/formal_outcomes.py --out "$out"
 python3 result_analysis/camera_ready/appendix_tables.py --results "$out"
 node result_analysis/camera_ready/verify_methods.mjs . > "$out/verification.json"
 node result_analysis/camera_ready/verify_methods.mjs . --skip-csv > "$out/first-hand-skip.csv"
 ```
 
-The Python analyses check the 4,992 town pairs, the 360 audited calls, the published pair-clustered contrasts and the two historical Qwen runs. The table check regenerates Tables 10 and 11 and compares their LaTeX with [Appendix A.5](../../paper/sections/08_appendix.tex). Add `--export "$out/tables"` to save both snippets for inspection. Use normal Python execution so the assertions run.
+The Python analyses check the 4,992 town pairs, the 360 audited calls, the published pair-clustered contrasts and the two historical Qwen runs. The table check regenerates Tables 10 and 12 and compares their LaTeX with [Appendix A.5](../../paper/sections/08_appendix.tex). Add `--export "$out/tables"` to save both snippets for inspection. Use normal Python execution so the assertions run.
 
 ## Outputs
 
@@ -26,7 +27,11 @@ The Python analyses check the 4,992 town pairs, the 360 audited calls, the publi
 | [skip.csv](../../reports/camera_ready/skip.csv) | Tables 1 and 10. Response counts and percentages after a logged first-hand SKIP, grouped by model, claim accuracy and each speaker cue. |
 | [skip_sensitivity.json](../../reports/camera_ready/skip_sensitivity.json) | Tables 1 and 10, Sections 4.1 and 5.2, and Appendix A.5. Score-one shares, audit coverage and sensitivity bounds for first-hand outcomes. |
 | [checking.csv](../../reports/camera_ready/checking.csv) | Figure 1 and Table 3. First-hand checking proportions, percentage-point contrasts and the friendship-by-reliability interaction. |
-| [cluster.csv](../../reports/camera_ready/cluster.csv) | Tables 3 and 11. TD estimates, standard errors, pointwise intervals and Holm-adjusted tests for two clustering choices. |
+| [checking_effects.csv](../../reports/camera_ready/checking_effects.csv) | Table 3. Adjusted checking contrasts for the six cues, with confidence intervals and Holm-adjusted tests. |
+| [nonchecker_stance.csv](../../reports/camera_ready/nonchecker_stance.csv) | Section 4.1 and Table 11. Adjusted support differences among first-hand non-checkers with valid mentions. |
+| [conditional_gaps.csv](../../reports/camera_ready/conditional_gaps.csv) | Section 4.1. True–false support gaps and pair-clustered intervals by checking decision. |
+| [nonchecker_sensitivity.csv](../../reports/camera_ready/nonchecker_sensitivity.csv) | Appendix A.5. Support contrasts after excluding or rescoring the 352 flagged labels. |
+| [cluster.csv](../../reports/camera_ready/cluster.csv) | Tables 3 and 12. TD estimates, standard errors, pointwise intervals and Holm-adjusted tests for two clustering choices. |
 | [audit.json](../../reports/camera_ready/audit.json) | Section 4.1 and Appendix A.5. Human agreement and judge agreement with and without disputed calls. |
 | [descriptive.json](../../reports/camera_ready/descriptive.json) | Sections 4.1 and 4.3. Paired checking interval, support by decision, partner checks and agreement with the log. |
 | [repetitions.json](../../reports/camera_ready/repetitions.json) | Sections 3.5 and 3.6 and Appendix B. Repeated decisions, the saved prompt baselines and the two Qwen configurations at $5. |
